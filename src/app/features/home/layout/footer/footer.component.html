@@ -1,127 +1,36 @@
-<footer
-  class="
-    bg-linear-to-b
-    from-[#2b2b2b]
-    via-[#1f1f1f]
-    to-black
-    text-white
-  "
->
-  <!-- Separador superior sutil -->
-  <div class="h-px bg-white/10"></div>
+<footer class="bg-[var(--color-ink)] text-white/80">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-4">
 
-  <div class="max-w-7xl mx-auto px-6 py-16">
-
-    <!-- Grid principal -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
-
-      <!-- Marca -->
-      <div class="space-y-4">
-        <h2 class="text-xl font-semibold tracking-wide">
-          Osen
-        </h2>
-        <p class="text-sm text-white/70 leading-relaxed">
-          Tecnología seleccionada para quienes buscan diseño, calidad y
-          rendimiento en cada detalle.
+      <div class="space-y-3 md:col-span-2">
+        <h2 class="text-xl font-bold !text-white">Osen<span class="font-light text-white/60">Shop</span></h2>
+        <p class="max-w-sm text-sm leading-relaxed text-white/70">
+          Tecnología seleccionada para quienes buscan diseño, calidad y rendimiento en cada detalle.
         </p>
       </div>
 
-      <!-- Shop -->
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">
-          Shop
-        </h3>
-        <ul class="space-y-3 text-sm text-white/70">
-          <li>
-            <a routerLink="/shop" class="hover:text-white transition">
-              Todos los productos
-            </a>
-          </li>
-          <li>
-            <a routerLink="/brands" class="hover:text-white transition">
-              Marcas
-            </a>
-          </li>
-          <li>
-            <a routerLink="/categories" class="hover:text-white transition">
-              Categorías
-            </a>
-          </li>
+      <nav aria-label="Tienda">
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider !text-white">Tienda</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a routerLink="/home/index" class="text-white/70 no-underline hover:text-white">Todos los productos</a></li>
+          <li><a routerLink="/home/brands" class="text-white/70 no-underline hover:text-white">Marcas</a></li>
+          <li><a routerLink="/home/about" class="text-white/70 no-underline hover:text-white">Nosotros</a></li>
         </ul>
-      </div>
+      </nav>
 
-      <!-- Cuenta -->
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">
-          Cuenta
-        </h3>
-        <ul class="space-y-3 text-sm text-white/70">
-          <li>
-            <a routerLink="/profile" class="hover:text-white transition">
-              Mi perfil
-            </a>
-          </li>
-          <li>
-            <a routerLink="/orders" class="hover:text-white transition">
-              Mis compras
-            </a>
-          </li>
-          <li>
-            <a routerLink="/login" class="hover:text-white transition">
-              Iniciar sesión
-            </a>
-          </li>
+      <nav aria-label="Cuenta">
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider !text-white">Mi cuenta</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a routerLink="/order" class="text-white/70 no-underline hover:text-white">Mis órdenes</a></li>
+          <li><a routerLink="/cart" class="text-white/70 no-underline hover:text-white">Carrito</a></li>
+          <li><a routerLink="/auth/login" class="text-white/70 no-underline hover:text-white">Iniciar sesión</a></li>
         </ul>
-      </div>
-
-      <!-- Info -->
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">
-          Información
-        </h3>
-        <ul class="space-y-3 text-sm text-white/70">
-          <li>
-            <a routerLink="/blog" class="hover:text-white transition">
-              Blog
-            </a>
-          </li>
-          <li>
-            <a routerLink="/about" class="hover:text-white transition">
-              Sobre nosotros
-            </a>
-          </li>
-          <li>
-            <a routerLink="/contact" class="hover:text-white transition">
-              Contacto
-            </a>
-          </li>
-        </ul>
-      </div>
-
+      </nav>
     </div>
 
-    <!-- Footer bottom -->
-    <div
-      class="
-        mt-16
-        pt-6
-        border-t border-white/10
-        flex flex-col md:flex-row
-        items-center
-        justify-between
-        gap-4
-        text-sm text-white/50
-      "
-    >
-      <span>
-        © {{ currentYear }} Osen. Todos los derechos reservados.
-      </span>
-
-      <span>
-        Desarrollado por
-        <span class="text-white/70 font-medium">Osen</span>
-      </span>
+    <div class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-sm text-white/50 md:flex-row">
+      <span>© {{ currentYear }} OsenShop. Todos los derechos reservados.</span>
+      <span>Desarrollado por <span class="font-medium text-white/70">Osen</span></span>
     </div>
-
   </div>
 </footer>

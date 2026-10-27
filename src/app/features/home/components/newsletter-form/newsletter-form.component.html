@@ -1,40 +1,22 @@
-<section class="bg-black py-10 border-t border-zinc-900">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
-
-      <div class="flex items-center gap-6">
-        <div class="hidden sm:block">
-          <div class="w-10 h-10 rounded-full border border-zinc-800 flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-        </div>
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-[0.3em] text-white">Osen NewsLetter</h3>
-          <p class="text-[10px] text-zinc-500 uppercase tracking-widest mt-1 italic">Updates sin ruido. Solo arquitectura y diseño.</p>
-        </div>
-      </div>
-
-      <form class="w-full lg:w-auto flex items-center gap-2">
-        <div class="relative">
-          <input
-            type="email"
-            placeholder="EMAIL ADDRESS"
-            class="bg-transparent border-b border-zinc-800 py-2 px-0 w-full lg:w-64 text-[10px] tracking-widest text-zinc-300 placeholder-zinc-700 focus:outline-none focus:border-white transition-all duration-500 font-mono"
-          >
-        </div>
-        <button
-          type="submit"
-          class="group flex items-center gap-2 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400 hover:text-white transition-colors"
-        >
-          <span>Subscríbete</span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </button>
-      </form>
-
+<section class="border-y border-[var(--color-border)] bg-white py-10">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row">
+    <div class="text-center lg:text-left">
+      <h2 class="text-lg font-semibold">Recibe las novedades de OsenShop</h2>
+      <p class="mt-1 text-sm text-[var(--color-muted)]">Lanzamientos y ofertas, sin ruido.</p>
     </div>
+
+    <form class="flex w-full max-w-md gap-2" (submit)="$event.preventDefault(); subscribe()" novalidate>
+      <div class="flex-1">
+        <label for="newsletter-email" class="sr-only">Correo electrónico</label>
+        <input id="newsletter-email" type="email" [formControl]="email" placeholder="tu@correo.com" autocomplete="email"
+               class="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"
+               [class.border-[var(--color-danger)]]="email.touched && email.invalid"
+               [class.border-[var(--color-border)]]="!(email.touched && email.invalid)" />
+        @if (email.touched && email.invalid) {
+          <p class="mt-1 text-xs text-[var(--color-danger)]" role="alert">Ingresa un correo válido</p>
+        }
+      </div>
+      <button type="submit" class="btn btn-primary self-start">Suscribirme</button>
+    </form>
   </div>
 </section>
