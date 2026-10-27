@@ -17,15 +17,15 @@ export class CategoryService {
     return this.http.get<CategoryResponse[]>(`${this.baseUrl}`);
   }
 
-  getCategoryById(id: number) {
-    return this.http.get<CategoryResponse>(`${this.baseUrl}/${id}`);
-  }
-
   createCategory(category: CategoryRequest) {
     return this.http.post<CategoryResponse>(`${this.baseUrl}`, category);
   }
 
   updateCategory(id: number, category: CategoryRequest) {
-    return this.http.put<CategoryResponse>(`${this.baseUrl}/${id}`, category);
+    return this.http.patch<CategoryResponse>(`${this.baseUrl}/${id}`, category);
+  }
+
+  deleteCategory(id: number) {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }

@@ -5,7 +5,9 @@ import { ChangeDetectionStrategy, Component, inject, computed } from '@angular/c
 import { rxResource } from '@angular/core/rxjs-interop';
 
 import { NotificationService } from '../../../../services/notification.service';
-import { OrderResponse } from '../../../../interfaces/order/order-response.interface';
+import {
+  ORDER_STATUS_LABELS, ORDER_TRANSITIONS, OrderResponse, OrderStatus
+} from '../../../../interfaces/order/order-response.interface';
 
 @Component({
   selector: 'app-admin-orders-list',
@@ -25,24 +27,22 @@ export class OrderListComponent {
 
   orders = computed(() => { return this.ordersResource.value() ?? [] });
 
-  isLoading = this.ordersResource.isLoading();
-  error = this.ordersResource.error();
+  isLoading = this.ordersResource.isLoading;
+  error = this.ordersResource.error;
 
+  readonly statusLabels = ORDER_STATUS_LABELS;
 
-
-  viewDetails(orderId: number) {
-    const order = this.orders().find(o => o.id === orderId);
-    if (order) {
-      alert(`Order Details:\nID: ${order.id}\nTotal: $${order.total}\nStatus: ${order.status}\nItems: ${order.items.length}\nShipping: ${order.shippingAddress}`);
-    }
+  nextStatuses(order: OrderResponse): OrderStatus[] {
+    return ORDER_TRANSITIONS[order.status] ?? [];
   }
 
-  changeStatus(orderId: number) {
-    this.orderService.updateStatus(orderId).subscribe({
+  changeStatus(orderId: number, status: OrderStatus) {
+    this.orderService.updateStatus(orderId, status).subscribe({
       next: () => {
+        this.notificationService.success(`Pedido actualizado a ${ORDER_STATUS_LABELS[status]}`);
         this.ordersResource.reload();
       },
-      error: (err) => {
+      error: () => {
         this.notificationService.error('Error al actualizar el estado del pedido. Por favor, inténtalo de nuevo.');
       }
     });
