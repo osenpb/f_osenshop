@@ -1,6 +1,8 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { NotificationService } from '../../services/notification.service';
 import { UserResponse } from '../../interfaces/auth/user-response.interface';
 import { catchError, switchMap, throwError, BehaviorSubject, filter, take } from 'rxjs';
 
@@ -13,6 +15,8 @@ const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
+  const notifications = inject(NotificationService);
+  const router = inject(Router);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -41,6 +45,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         catchError((refreshError) => {
           isRefreshing = false;
           authService.logoutLocal();
+          notifications.error('Tu sesión expiró. Inicia sesión nuevamente.');
+          router.navigate(['/auth/login'], { queryParams: { returnUrl: router.url } });
           return throwError(() => refreshError);
         })
       );

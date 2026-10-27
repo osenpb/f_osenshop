@@ -2,7 +2,7 @@ import { FormUtils } from '../../../../helpers/utils';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../../services/auth.service';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -19,6 +19,7 @@ export class LoginPageComponent {
   private fb = inject(FormBuilder)
   private authService = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   errorMessage = signal('');
 
@@ -40,12 +41,13 @@ export class LoginPageComponent {
       .subscribe({
         next: () => {
           this.loading.set(false)
-          if (this.authService.user()?.role === "ROLE_ADMIN") {
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+          if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
+            this.router.navigateByUrl(returnUrl);
+          } else if (this.authService.user()?.role === "ROLE_ADMIN") {
             this.router.navigate(['/admin/dashboard']);
-
-          } else if (this.authService.user()?.role === "ROLE_USER") {
+          } else {
             this.router.navigate(['/home/index']);
-
           }
         },
         error: (err) => {
