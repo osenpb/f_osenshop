@@ -1,59 +1,134 @@
-
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
 
 /*
-:root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
+ * Sistema de diseño de OsenShop (estilo editorial / WordPress):
+ * fondo claro, tipografía legible, un solo color de acento y sombras suaves.
+ * Los tokens se declaran con `static` para que existan como variables CSS
+ * aunque ninguna utilidad de Tailwind las use directamente.
+ */
+@theme static {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-primary: #2271b1;
+  --color-primary-hover: #135e96;
+  --color-primary-soft: #e8f1f8;
+  --color-ink: #1d2327;
+  --color-text: #1e1e1e;
+  --color-muted: #646970;
+  --color-border: #dcdcde;
+  --color-surface: #ffffff;
+  --color-canvas: #f6f7f7;
+  --color-success: #00a32a;
+  --color-danger: #d63638;
+  --color-warning: #dba617;
+
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.1);
+  --header-height: 4rem;
 }
-*/
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html {
+  scroll-behavior: smooth;
+}
 
-html, body {
+body {
+  margin: 0;
   font-family: var(--font-sans);
-}
-/* src/styles.css */
-body {
-  @apply bg-black text-zinc-100;
-  margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;;
-}
-
-
-:root {
-  /* Escala de grises neutros para evitar el tinte azul */
-  --background: 0 0% 0%;       /* Negro absoluto #000000 */
-  --foreground: 0 0% 98%;      /* Blanco casi puro */
-  --card: 0 0% 3%;             /* Gris casi negro para tarjetas */
-  --border: 0 0% 15%;          /* Bordes sutiles */
-}
-
-body {
-  background-color: black;
-  color: #f4f4f5; /* zinc-100 */
-  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Mejora el scrollbar para que no sea blanco y rompa el diseño */
+h1, h2, h3, h4 {
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a; /* zinc-800 */
+  background: #c3c4c7;
   border-radius: 5px;
 }
 
+/* Transición suave entre rutas (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
 
-
-
+/* Componentes reutilizables */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+  }
+  .btn-outline {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .btn-danger {
+    background-color: var(--color-danger);
+    color: #fff;
+  }
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .widget-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-primary);
+  }
+}
 
 @layer utilities {
   .bg-grid-pattern {
@@ -61,45 +136,22 @@ body {
     background-size: 32px 32px;
   }
 
-  .animate-shimmer {
-    animation: shimmer 2s infinite linear;
+  .skeleton {
+    background: linear-gradient(90deg, #ececec 25%, #f6f6f6 37%, #ececec 63%);
+    background-size: 400% 100%;
+    animation: skeleton-wave 1.4s ease infinite;
+    border-radius: var(--radius);
   }
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+@keyframes skeleton-wave {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
 }
 
-
-/* SNACKBAR NOFITICATION */
-.snackbar-success {
-  background-color: #16a34a; /* verde */
-  color: #ffffff;
-}
-
-.snackbar-error {
-  background-color: #dc2626; /* rojo */
-  color: #ffffff;
-}
-
-.snackbar-info {
-  background-color: #2563eb;
-  color: #ffffff;
-}
-
-.snackbar-success::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 4px;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.7);
-  animation: snackbar-timer 3s linear forwards;
-}
-
-@keyframes snackbar-timer {
-  from { width: 100%; }
-  to   { width: 0%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skeleton { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
 }
