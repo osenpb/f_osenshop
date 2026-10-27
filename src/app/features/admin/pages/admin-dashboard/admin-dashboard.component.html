@@ -26,10 +26,14 @@
 
     <div class="mt-8 text-center text-zinc-400 text-sm">
       <p>Distribución de órdenes por estado</p>
-      <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4">
         <div class="text-center">
-          <div class="text-2xl font-bold text-blue-400">{{ pendingOrders() }}</div>
+          <div class="text-2xl font-bold text-yellow-400">{{ pendingOrders() }}</div>
           <div class="text-xs uppercase tracking-wider">PENDIENTES</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-bold text-sky-400">{{ paidOrders() }}</div>
+          <div class="text-xs uppercase tracking-wider">PAGADAS</div>
         </div>
         <div class="text-center">
           <div class="text-2xl font-bold text-green-400">{{ shippedOrders() }}</div>

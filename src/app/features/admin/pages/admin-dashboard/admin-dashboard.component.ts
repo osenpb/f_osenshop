@@ -32,6 +32,11 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
     return orders.filter(o => o.status === 'PENDING').length;
   });
 
+  paidOrders = computed(() => {
+    const orders = this.orders();
+    return orders.filter(o => o.status === 'PAID').length;
+  });
+
   shippedOrders = computed(() => {
     const orders = this.orders();
     return orders.filter(o => o.status === 'SHIPPED').length;
@@ -60,11 +65,11 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
 public pieChartType: ChartType = 'pie';
 public pieChartData = computed<ChartData<'pie'>>(() => {
   return {
-    labels: ['PENDIENTES', 'ENVIADAS', 'ENTREGADAS', 'CANCELADAS'],
+    labels: ['PENDIENTES', 'PAGADAS', 'ENVIADAS', 'ENTREGADAS', 'CANCELADAS'],
     datasets: [
       {
-        data: [this.pendingOrders(), this.shippedOrders(), this.deliveredOrders(), this.cancelledOrders()],
-        backgroundColor: ['#42A5F5', '#66BB6A', '#4CAF50', '#F44336'],
+        data: [this.pendingOrders(), this.paidOrders(), this.shippedOrders(), this.deliveredOrders(), this.cancelledOrders()],
+        backgroundColor: ['#FBC02D', '#42A5F5', '#66BB6A', '#4CAF50', '#F44336'],
       },
     ],
   };
