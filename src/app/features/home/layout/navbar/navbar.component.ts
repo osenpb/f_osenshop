@@ -32,7 +32,6 @@ export class NavBarComponent {
   ];
 
   constructor() {
-    // Cualquier navegación cierra los menús abiertos
     this.router.events
       .pipe(filter(e => e instanceof NavigationStart), takeUntilDestroyed())
       .subscribe(() => this.closeAll());

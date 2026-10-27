@@ -24,7 +24,6 @@ export class CategoriesListComponent {
   isLoading = this.categoriesResource.isLoading;
   error = this.categoriesResource.error;
 
-  /** Id de la categoría en edición, 0 para la fila de alta y null si no hay edición. */
   editingId = signal<number | null>(null);
   draftName = signal('');
   deleteTarget = signal<CategoryResponse | null>(null);

@@ -19,7 +19,6 @@ export class CartService {
   private readonly notifications = inject(NotificationService);
 
   // === RESOURCE ===
-  // Solo se consulta con sesión iniciada: evita un 401 (y un intento de refresh) a los visitantes.
   cartResource = rxResource<CartResponse | undefined, boolean | undefined>({
     params: () => (this.authService.isAuthenticated() ? true : undefined),
     stream: () => this.http.get<CartResponse>(this.baseUrl),

@@ -14,7 +14,6 @@ const adminRoutes: Routes = [
         path: '',
         component: AdminLayoutComponent,
         canActivate: [authGuard(['ROLE_ADMIN'])],
-        // Chart.js solo se carga con el panel de administración
         providers: [provideCharts(withDefaultRegisterables())],
         children: [
             {

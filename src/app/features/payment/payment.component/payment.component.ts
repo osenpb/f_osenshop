@@ -92,7 +92,6 @@ export class PaymentComponent implements OnInit, OnDestroy {
               token: data.token,
               payment_method_id: data.paymentMethodId,
               issuer_id: data.issuerId,
-              // Referencial: el backend recalcula el total desde el carrito
               transaction_amount: this.cartService.total(),
               installments: Number(data.installments ?? 1),
               description: 'Compra en OsenShop',

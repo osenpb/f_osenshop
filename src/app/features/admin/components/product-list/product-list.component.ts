@@ -66,7 +66,6 @@ export class ProductListComponent {
     this.selectedProductId.set(null);
   }
 
-  /** Producto pendiente de confirmar su eliminación. */
   deleteTarget = signal<ProductResponse | null>(null);
 
   onDelete(product: ProductResponse) {

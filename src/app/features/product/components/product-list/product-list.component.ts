@@ -22,7 +22,6 @@ export class ProductListComponent {
   pageInfo = this.productService.pageInfo;
   emptySearchMessage = this.productService.emptySearchMessage;
 
-  /** Páginas a mostrar: primera, última y una ventana alrededor de la actual (null = hueco "…"). */
   pageItems = computed<(number | null)[]>(() => {
     const total = this.pageInfo().totalPages;
     const current = this.page();

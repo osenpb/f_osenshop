@@ -15,9 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(
       routes,
-      // Precarga los chunks lazy en segundo plano: la navegación entre secciones se siente inmediata
       withPreloading(PreloadAllModules),
-      // Transición suave entre vistas y scroll arriba al cambiar de ruta
       withViewTransitions(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),

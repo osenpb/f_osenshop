@@ -4,7 +4,6 @@ import { CategoryService } from '../../../../services/category.service';
 import { ProductService } from '../../../../services/product.service';
 import { CategoryResponse } from '../../../product/interfaces/category-response.interface';
 
-/** Sidebar de filtros del catálogo (estilo "widgets" de WordPress): categorías y rango de precio. */
 @Component({
   selector: 'app-category-list',
   imports: [],
@@ -28,7 +27,6 @@ export class CategoryListComponent {
   maxPrice = signal<string>('');
 
   constructor() {
-    // Mantiene los inputs sincronizados cuando los filtros se limpian desde otro lugar
     effect(() => {
       const min = this.productService.minPrice();
       const max = this.productService.maxPrice();
@@ -44,7 +42,6 @@ export class CategoryListComponent {
   applyPrice() {
     const min = this.toNumber(this.minPrice());
     const max = this.toNumber(this.maxPrice());
-    // Si el rango viene invertido lo corregimos en lugar de devolver una lista vacía
     const [from, to] = min !== null && max !== null && min > max ? [max, min] : [min, max];
     this.productService.setPriceRange(from, to);
   }

@@ -41,14 +41,12 @@ export class ProductDetailComponent {
   isLoading = computed(() => this.productResource.isLoading());
   isAuthenticated = this.authService.isAuthenticated;
 
-  /** Unidades de este producto que ya están en el carrito. */
   productQuantityInCart = computed(() => {
     const product = this.product();
     if (!product) return 0;
     return this.cartService.cartItems().find(i => i.productResponse.id === product.id)?.quantity ?? 0;
   });
 
-  /** Unidades que todavía se pueden agregar sin superar el stock. */
   remainingStock = computed(() => {
     const product = this.product();
     return product ? Math.max(0, product.stock - this.productQuantityInCart()) : 0;
