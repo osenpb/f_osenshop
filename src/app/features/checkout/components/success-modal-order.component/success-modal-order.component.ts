@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { CheckoutStateService } from '../../../../services/checkout-state.service';
 
 @Component({
   selector: 'app-order-success-modal',
-  imports: [],
+  imports: [RouterLink],
   styles: [
     `
     @keyframes progress-bar {
@@ -39,14 +40,21 @@ import { Router } from '@angular/router';
   templateUrl: './success-modal-order.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SuccessModalOrderComponent {
+export class SuccessModalOrderComponent implements OnInit, OnDestroy {
 
   private router = inject(Router);
+  private checkoutState = inject(CheckoutStateService);
+  private redirectTimer?: ReturnType<typeof setTimeout>;
 
   ngOnInit() {
-    setTimeout(() => {
+    this.redirectTimer = setTimeout(() => {
+      this.checkoutState.showSuccessModal.set(false);
       this.router.navigate(['/home/index']);
     }, 4000);
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.redirectTimer);
   }
 
 }

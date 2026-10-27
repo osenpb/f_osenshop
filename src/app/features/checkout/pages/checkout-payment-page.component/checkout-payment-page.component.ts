@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, ViewChild, signal, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PaymentComponent } from "../../../payment/payment.component/payment.component";
 import { SuccessModalOrderComponent } from "../../components/success-modal-order.component/success-modal-order.component";
 import { CheckoutStateService } from '../../../../services/checkout-state.service';
 
 @Component({
   selector: 'app-checkout-payment-page.component',
-  imports: [PaymentComponent, SuccessModalOrderComponent],
+  imports: [PaymentComponent, SuccessModalOrderComponent, RouterLink],
   templateUrl: './checkout-payment-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

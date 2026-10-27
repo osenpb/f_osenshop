@@ -5,6 +5,7 @@ import { MercadoPagoPaymentRequest } from '../interfaces/payment/payment-request
 import { CheckoutRequest } from '../interfaces/checkout/checkout-request.interface';
 import { OrderFormRequest } from '../interfaces/order/order-form-request.interface';
 import { LoggingService } from './logging.service';
+import { NotificationService } from './notification.service';
 
 @Injectable({ providedIn: 'root' })
 export class CheckoutStateService {
@@ -12,6 +13,7 @@ export class CheckoutStateService {
   private cartService = inject(CartService);
   private paymentService = inject(PaymentService);
   private loggingService = inject(LoggingService);
+  private notifications = inject(NotificationService);
 
   shippingAddress = signal<string>('');
   showSuccessModal = signal<boolean>(false);
@@ -52,13 +54,15 @@ export class CheckoutStateService {
     this.paymentService.processPayment(checkoutRequest)
       .subscribe({
         next: (res) => {
-          this.loggingService.info(`Payment and order status: ${JSON.stringify(res)}`, 'CheckoutStateService');
+          this.loggingService.info('Pago confirmado', 'CheckoutStateService');
           this.cartService.cartResource.reload();
           this.onPaymentSuccess();
           if (onComplete) onComplete();
         },
         error: (err) => {
           this.loggingService.error('Payment error', err, 'CheckoutStateService');
+          this.cartService.cartResource.reload();
+          this.notifications.error(err?.error?.message ?? 'No se pudo procesar el pago. Inténtalo nuevamente.');
           if (onComplete) onComplete();
         }
       });

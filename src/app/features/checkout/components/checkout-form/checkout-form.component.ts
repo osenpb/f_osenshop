@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../../services/auth.service';
 import { CheckoutStateService } from '../../../../services/checkout-state.service';
-import { LoggingService } from '../../../../services/logging.service';
 
 
 @Component({
@@ -16,8 +16,6 @@ export class CheckoutComponent {
 
   private authService = inject(AuthService);
   private fb = inject(FormBuilder);
-  private cdr = inject(ChangeDetectorRef);
-  private loggingService = inject(LoggingService);
   readonly user = this.authService.user;
   private checkoutState = inject(CheckoutStateService);
 
@@ -27,19 +25,18 @@ export class CheckoutComponent {
 
   constructor() {
 
-    this.loggingService.debug(`CheckoutComponent - form.valid inicial: ${this.form.valid}`, 'CheckoutComponent');
     this.checkoutState.setCheckoutFormValid(this.form.valid);
 
-    this.form.statusChanges.subscribe(() => {
-      this.loggingService.debug(`statusChanges - form.valid: ${this.form.valid}, form.value: ${JSON.stringify(this.form.value)}`, 'CheckoutComponent');
-      this.checkoutState.setCheckoutFormValid(this.form.valid);
-      this.cdr.markForCheck();
-    });
+    this.form.statusChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.checkoutState.setCheckoutFormValid(this.form.valid));
 
-    this.form.valueChanges.subscribe(value => {
-      if (value.shippingAddress) {
-        this.checkoutState.setShippingAddress(value.shippingAddress);
-      }
-    });
+    this.form.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(value => {
+        if (value.shippingAddress) {
+          this.checkoutState.setShippingAddress(value.shippingAddress);
+        }
+      });
   }
 }

@@ -1,83 +1,67 @@
-<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
-  <div class="flex items-center justify-between mb-8">
-    <h2 class="text-sm font-bold uppercase tracking-[0.2em] text-zinc-400">
-      03. Método de Pago
-    </h2>
-    <!-- Iconos de tarjetas -->
-    <div class="flex items-center gap-2">
-      <span class="text-[10px] bg-zinc-800 text-zinc-500 px-2 py-1 rounded">VISA</span>
-      <span class="text-[10px] bg-zinc-800 text-zinc-500 px-2 py-1 rounded">MASTERCARD</span>
+<div class="card p-6">
+  <div class="mb-6 flex items-center justify-between">
+    <h2 class="widget-title !mb-0 !border-b-0 !pb-0">Datos de la tarjeta</h2>
+    <div class="flex items-center gap-2 text-[11px] text-[var(--color-muted)]">
+      <span class="rounded bg-[var(--color-canvas)] px-2 py-1">VISA</span>
+      <span class="rounded bg-[var(--color-canvas)] px-2 py-1">MASTERCARD</span>
     </div>
   </div>
 
+  @if (!isFormReady()) {
+    <div class="mb-4 space-y-3" aria-busy="true" aria-label="Cargando formulario de pago">
+      <div class="skeleton h-12"></div>
+      <div class="skeleton h-12"></div>
+    </div>
+  }
+
   <form id="form-checkout" class="space-y-4">
 
-    <!-- Número de tarjeta (iframe de MP) -->
     <div class="flex flex-col gap-1">
-      <label class="text-[10px] uppercase tracking-widest text-zinc-500">Número de tarjeta</label>
+      <label class="text-xs font-medium text-[var(--color-muted)]">Número de tarjeta</label>
       <div id="form-checkout__cardNumber"
-        class="h-12 w-full bg-gray-500 border border-zinc-800 rounded-xl px-4
-               focus-within:border-zinc-500 transition-all">
-      </div>
+           class="h-12 w-full rounded-md border border-[var(--color-border)] bg-white px-3 transition focus-within:border-[var(--color-primary)]"></div>
     </div>
 
-    <!-- Expiración y CVV -->
     <div class="grid grid-cols-2 gap-4">
       <div class="flex flex-col gap-1">
-        <label class="text-[10px] uppercase tracking-widest text-zinc-500 ">Vencimiento</label>
+        <label class="text-xs font-medium text-[var(--color-muted)]">Vencimiento</label>
         <div id="form-checkout__expirationDate"
-          class="h-12 bg-gray-500 border-zinc-800 rounded-xl px-4
-                 focus-within:border-zinc-500 transition-all">
-        </div>
+             class="h-12 rounded-md border border-[var(--color-border)] bg-white px-3 transition focus-within:border-[var(--color-primary)]"></div>
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-[10px] uppercase tracking-widest text-zinc-500">CVV</label>
+        <label class="text-xs font-medium text-[var(--color-muted)]">CVV</label>
         <div id="form-checkout__securityCode"
-          class="h-12 bg-gray-500 border border-zinc-800 rounded-xl px-4
-                 focus-within:border-zinc-500 transition-all">
-        </div>
+             class="h-12 rounded-md border border-[var(--color-border)] bg-white px-3 transition focus-within:border-[var(--color-primary)]"></div>
       </div>
     </div>
 
-    <!-- Nombre del titular -->
     <div class="flex flex-col gap-1">
-      <label class="text-[10px] uppercase tracking-widest text-zinc-500">Nombre del titular</label>
-      <input id="form-checkout__cardholderName" type="text"
-        placeholder="Como aparece en la tarjeta"
-        class="h-12 w-full bg-black/60 border border-zinc-800 rounded-xl px-4 text-sm text-white
-               placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-all" />
+      <label for="form-checkout__cardholderName" class="text-xs font-medium text-[var(--color-muted)]">Nombre del titular</label>
+      <input id="form-checkout__cardholderName" type="text" placeholder="Como aparece en la tarjeta" autocomplete="cc-name"
+             class="h-12 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm focus:border-[var(--color-primary)] focus:outline-none" />
     </div>
 
-    <!-- Tipo y número de documento -->
     <div class="grid grid-cols-3 gap-4">
       <div class="flex flex-col gap-1">
-        <label class="text-[10px] uppercase tracking-widest text-zinc-500">Tipo doc.</label>
+        <label for="form-checkout__identificationType" class="text-xs font-medium text-[var(--color-muted)]">Tipo doc.</label>
         <select id="form-checkout__identificationType"
-          class="h-12 bg-black/60 border border-zinc-800 rounded-xl px-4 text-sm text-zinc-400
-                 focus:outline-none focus:border-zinc-500 transition-all">
-        </select>
+                class="h-12 rounded-md border border-[var(--color-border)] bg-white px-3 text-sm focus:border-[var(--color-primary)] focus:outline-none"></select>
       </div>
       <div class="col-span-2 flex flex-col gap-1">
-        <label class="text-[10px] uppercase tracking-widest text-zinc-500">Número de documento</label>
-        <input id="form-checkout__identificationNumber" type="text"
-          placeholder="Ej: 12345678"
-          class="h-12 bg-black/60 border border-zinc-800 rounded-xl px-4 text-sm text-white
-                 placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-all" />
+        <label for="form-checkout__identificationNumber" class="text-xs font-medium text-[var(--color-muted)]">Número de documento</label>
+        <input id="form-checkout__identificationNumber" type="text" placeholder="Ej: 12345678"
+               class="h-12 rounded-md border border-[var(--color-border)] bg-white px-3 text-sm focus:border-[var(--color-primary)] focus:outline-none" />
       </div>
     </div>
 
-    <!-- Email -->
     <div class="flex flex-col gap-1">
-      <label class="text-[10px] uppercase tracking-widest text-zinc-500">Email</label>
-      <input id="form-checkout__cardholderEmail" type="email"
-        placeholder="correo@ejemplo.com"
-        class="h-12 w-full bg-black/60 border border-zinc-800 rounded-xl px-4 text-sm text-white
-               placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-all" />
+      <label for="form-checkout__cardholderEmail" class="text-xs font-medium text-[var(--color-muted)]">Correo</label>
+      <input id="form-checkout__cardholderEmail" type="email" placeholder="correo@ejemplo.com" autocomplete="email"
+             class="h-12 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm focus:border-[var(--color-primary)] focus:outline-none" />
     </div>
 
-    <!-- Hidden fields requeridos por el SDK -->
+    <!-- Campos ocultos requeridos por el SDK -->
     <select id="form-checkout__issuer" class="hidden"></select>
     <select id="form-checkout__installments" class="hidden"></select>
-
   </form>
 </div>
