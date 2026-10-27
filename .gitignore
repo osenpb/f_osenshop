@@ -46,3 +46,7 @@ Thumbs.db
 # extra
 AGENTS.md
 TECHNICAL_DEBT.md
+
+# Playwright
+/test-results
+/playwright-report
