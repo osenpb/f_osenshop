@@ -8,6 +8,7 @@ import { provideHttpClient, withFetch, withInterceptors, withXsrfConfiguration }
 
 
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { credentialsInterceptor } from './core/interceptors/credentials.interceptor';
 import { GlobalErrorHandler } from './core/error-handler/global-error.handler';
 
@@ -24,6 +25,7 @@ export const appConfig: ApplicationConfig = {
       //withFetch(),
       withInterceptors([
         credentialsInterceptor,
+        authInterceptor,
       ]
     )),
     provideCharts(withDefaultRegisterables()),
