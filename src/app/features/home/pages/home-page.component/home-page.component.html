@@ -1,25 +1,39 @@
-<app-home-image-header title="Tienda" />
+<app-home-image-header title="Tienda" subtitle="Tecnología seleccionada: audífonos, celulares, teclados y más." />
 
-<div class="max-w-7xl mx-auto px-4 py-10">
-  <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-4">
 
-    <aside class="lg:col-span-1">
+    <aside class="lg:col-span-1" aria-label="Filtros">
       <app-category-list />
     </aside>
 
-    <section class="lg:col-span-3">
-       <div class="flex justify-end mr-7">
-        <app-product-search-by-word />
+    <section class="space-y-5 lg:col-span-3">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="sm:w-80">
+          <app-product-search-by-word />
+        </div>
+
+        <div class="flex items-center gap-3 text-sm text-[var(--color-muted)]">
+          <span aria-live="polite">{{ totalElements() }} {{ totalElements() === 1 ? 'producto' : 'productos' }}</span>
+          <label class="flex items-center gap-2">
+            <span class="sr-only sm:not-sr-only">Ordenar por</span>
+            <select [value]="sort()" (change)="onSortChange($any($event.target).value)"
+                    class="rounded-md border border-[var(--color-border)] bg-white px-2 py-1.5 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none">
+              @for (option of sortOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </label>
+        </div>
       </div>
 
       <app-home-product-list />
-
     </section>
-
-    <section class="lg:col-span-4">
-       <app-home-newsletter-form />
-    </section>
-
   </div>
 </div>
 
+@defer (on viewport) {
+  <app-home-newsletter-form />
+} @placeholder {
+  <div class="h-40"></div>
+}
