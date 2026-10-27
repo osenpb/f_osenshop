@@ -43,17 +43,26 @@ export class AuthService {
       .pipe(
         tap(user => this.setAuthentication(user)),
         catchError((error: HttpErrorResponse) => {
-          const message = error.status === 403
+          const message = error.status === 401 || error.status === 403
             ? 'Credenciales incorrectas'
-            : 'Error de conexión con el servidor';
+            : error.status === 429
+              ? 'Demasiados intentos, espera un momento'
+              : 'Error de conexión con el servidor';
           return throwError(() => new Error(message));
         })
       );
   }
 
-  register(registerRequest: RegisterRequest): Observable<UserResponse> {
-    return this.http.post<UserResponse>(`${this.baseUrl}/register`, registerRequest)
-      .pipe(tap(user => this.setAuthentication(user)));
+  register(registerRequest: RegisterRequest): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/register`, registerRequest)
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          const message = error.status === 429
+            ? 'Demasiados intentos, espera un momento'
+            : error.error?.message ?? 'No se pudo completar el registro';
+          return throwError(() => new Error(message));
+        })
+      );
   }
 
   /**

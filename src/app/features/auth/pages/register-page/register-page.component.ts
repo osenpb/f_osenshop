@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../../services/auth.service';
 import { Router, RouterLink } from '@angular/router';
 import { FormUtils } from '../../../../helpers/utils';
+import { NotificationService } from '../../../../services/notification.service';
 
 @Component({
   selector: 'app-register-page.component',
@@ -15,6 +16,10 @@ export class RegisterPageComponent {
   private fb = inject(FormBuilder)
   private authService = inject(AuthService);
   private router = inject(Router);
+  private notifications = inject(NotificationService);
+
+  loading = signal(false);
+  errorMessage = signal('');
 
   formUtils = FormUtils;
 
@@ -28,14 +33,20 @@ export class RegisterPageComponent {
   onSubmit() {
     if (this.form.invalid) return;
 
-    const value = this.form.getRawValue();
+    this.loading.set(true);
+    this.errorMessage.set('');
 
-    this.authService.register(value).subscribe({
-      next: () => this.router.navigate(['/auth/login']),
-      error: () => this.router.navigate(['/auth/register'])
+    this.authService.register(this.form.getRawValue()).subscribe({
+      next: () => {
+        this.loading.set(false);
+        this.notifications.success('Cuenta creada. Ya puedes iniciar sesión');
+        this.router.navigate(['/auth/login']);
+      },
+      error: (err: Error) => {
+        this.loading.set(false);
+        this.errorMessage.set(err.message);
+      }
     });
-
-
   }
 
 

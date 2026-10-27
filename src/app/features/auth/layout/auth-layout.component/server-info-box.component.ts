@@ -4,16 +4,12 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'app-server-info-box',
   standalone: true,
   template: `
-    <div class="bg-zinc-900/50 border border-zinc-800 rounded-lg p-3 backdrop-blur-xl shadow-xl">
-      <div class="flex items-start gap-2">
-        <svg class="w-4 h-4 text-zinc-400 mt-0.5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <p class="text-zinc-400 text-xs leading-relaxed">
-          En caso de que el servidor no se encuentre disponible, puedes ver una preview en el repositorio dando
-          <a href="https://github.com/osenpb/f_osenshop" target="_blank" class="text-zinc-200 hover:underline underline-offset-2">click aquí</a>
-        </p>
-      </div>
+    <div class="flex items-start gap-2 rounded-[var(--radius)] border border-[var(--color-border)] bg-white p-3 text-xs text-[var(--color-muted)]">
+      <i class="pi pi-info-circle mt-0.5 text-[var(--color-primary)]"></i>
+      <p class="leading-relaxed">
+        Si el servidor no está disponible, puedes ver una vista previa en el
+        <a href="https://github.com/osenpb/f_osenshop" target="_blank" rel="noopener noreferrer">repositorio</a>.
+      </p>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
