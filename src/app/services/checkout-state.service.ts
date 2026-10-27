@@ -1,4 +1,5 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { CartService } from './cart.service';
 import { PaymentService } from './payment.service';
 import { MercadoPagoPaymentRequest } from '../interfaces/payment/payment-request.interface';
@@ -14,6 +15,7 @@ export class CheckoutStateService {
   private paymentService = inject(PaymentService);
   private loggingService = inject(LoggingService);
   private notifications = inject(NotificationService);
+  private router = inject(Router);
 
   shippingAddress = signal<string>('');
   showSuccessModal = signal<boolean>(false);
@@ -53,10 +55,15 @@ export class CheckoutStateService {
 
     this.paymentService.processPayment(checkoutRequest)
       .subscribe({
-        next: (res) => {
-          this.loggingService.info('Pago confirmado', 'CheckoutStateService');
+        next: (order) => {
           this.cartService.cartResource.reload();
-          this.onPaymentSuccess();
+          if (order.status === 'PAID') {
+            this.loggingService.info('Pago confirmado', 'CheckoutStateService');
+            this.onPaymentSuccess();
+          } else {
+            this.notifications.info('Tu pago está en revisión. Te avisaremos en "Mis órdenes" cuando se confirme.');
+            this.router.navigate(['/order']);
+          }
           if (onComplete) onComplete();
         },
         error: (err) => {
