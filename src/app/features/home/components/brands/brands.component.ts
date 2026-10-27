@@ -6,4 +6,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   templateUrl: './brands.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BrandsComponent { }
+export class BrandsComponent {
+  readonly brands = ['Xiaomi', 'Logitech', 'iPhone', 'JBL', 'Samsung', 'Redragon'];
+}
