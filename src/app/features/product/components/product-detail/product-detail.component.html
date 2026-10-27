@@ -1,168 +1,106 @@
-<section class="min-h-screen bg-black text-white py-20 px-6">
-  <div class="max-w-7xl mx-auto">
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
 
-    @if (isLoading()) {
-    <!-- <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 animate-pulse">
-        <div class="aspect-square bg-zinc-900 rounded-3xl border border-zinc-800"></div>
-        <div class="space-y-6 py-8">
-          <div class="h-4 bg-zinc-900 rounded w-1/4"></div>
-          <div class="h-12 bg-zinc-900 rounded w-3/4"></div>
-          <div class="h-8 bg-zinc-900 rounded w-1/4"></div>
-          <div class="h-32 bg-zinc-900 rounded w-full"></div>
-        </div>
-      </div> -->
-    <app-loading-spinner />
-    }
+  <nav aria-label="Ruta de navegación" class="mb-6 text-sm text-[var(--color-muted)]">
+    <ol class="flex flex-wrap items-center gap-2">
+      <li><a routerLink="/home/index" class="no-underline hover:underline">Tienda</a></li>
+      @if (product(); as p) {
+        <li aria-hidden="true">/</li>
+        <li>{{ p.category.name }}</li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-[var(--color-ink)]" aria-current="page">{{ p.name }}</li>
+      }
+    </ol>
+  </nav>
 
-    @else if (product()) {
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+  @if (isLoading()) {
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-2" aria-busy="true" aria-label="Cargando producto">
+      <div class="skeleton aspect-square"></div>
+      <div class="space-y-4 py-4">
+        <div class="skeleton h-4 w-1/4"></div>
+        <div class="skeleton h-10 w-3/4"></div>
+        <div class="skeleton h-8 w-1/4"></div>
+        <div class="skeleton h-28 w-full"></div>
+      </div>
+    </div>
+  } @else if (product(); as p) {
+    <div class="card grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-2">
 
-      <div class="relative group">
-        <div
-          class="absolute -inset-1 bg-linear-to-b from-zinc-700 to-black rounded-[2rem] blur opacity-20 group-hover:opacity-40 transition duration-1000">
-        </div>
-        <div
-          class="relative aspect-square rounded-4xl overflow-hidden border border-zinc-800 bg-zinc-950 flex items-center justify-center">
-          <img [src]="product()!.imageUrl" [alt]="product()!.name"
-            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-        </div>
+      <div class="aspect-square overflow-hidden rounded-[var(--radius)] bg-[var(--color-canvas)]">
+        <img [src]="p.imageUrl" [alt]="p.name" width="640" height="640" decoding="async"
+             class="h-full w-full object-cover" />
       </div>
 
       <div class="flex flex-col">
-
-        <div class="flex items-center gap-4 mb-6">
-          <span
-            class="px-3 py-1 bg-zinc-900 border border-zinc-800 text-[10px] uppercase tracking-[0.3em] text-zinc-400 rounded-full">
-            {{ product()!.category.name }}
+        <div class="mb-3 flex flex-wrap items-center gap-3">
+          <span class="rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-medium text-[var(--color-primary)]">
+            {{ p.category.name }}
           </span>
-          @if(product()!.stock > 0) {
-          <span class="text-[10px] uppercase tracking-widest text-emerald-500 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
-            En Stock <span class="text-xs text-zinc-500">| Cantidad: {{ product()!.stock }}</span>
-          </span>
+          @if (p.stock > 0) {
+            <span class="flex items-center gap-1.5 text-xs font-medium text-[var(--color-success)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-success)]"></span>
+              En stock ({{ p.stock }} disponibles)
+            </span>
+          } @else {
+            <span class="text-xs font-medium text-[var(--color-danger)]">Agotado</span>
           }
         </div>
 
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tighter uppercase italic mb-4 leading-none">
-          {{ product()!.name }}
-        </h1>
+        <h1 class="text-3xl font-bold leading-tight">{{ p.name }}</h1>
+        <p class="mt-3 text-3xl font-semibold text-[var(--color-ink)]">S/ {{ p.price | number:'1.2-2' }}</p>
 
-        <p class="text-3xl font-light tracking-tight text-zinc-100 mb-8">
-          s/.{{ product()!.price | number:'1.2-2' }}
-        </p>
+        <div class="my-6 border-t border-[var(--color-border)]"></div>
 
-        <div class="h-px w-full bg-zinc-900 mb-8"></div>
+        <h2 class="widget-title !border-b-0 !pb-0">Descripción</h2>
+        <p class="max-w-prose text-sm leading-relaxed text-[var(--color-muted)]">{{ p.description }}</p>
 
-        <div class="mb-10">
-          <h3 class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-3 font-bold">Descripción</h3>
-          <p class="text-zinc-400 leading-relaxed text-sm font-light max-w-xl">
-            {{ product()!.description }}
-          </p>
-        </div>
-   @if (isAuthenticated()) {
-        <div class="flex flex-col gap-4 mb-10">
-          <h3 class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Seleccionar Cantidad</h3>
-          <div class="flex items-center border border-zinc-800 w-fit rounded-full p-1 bg-zinc-950">
-            <button (click)="decrease()" [disabled]="quantity() <= 1" class="w-10 h-10 flex items-center justify-center rounded-full
-         hover:bg-zinc-900 transition-colors text-zinc-400 hover:text-white
-         disabled:opacity-40">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-              </svg>
-            </button>
-
-            <input #qty type="number" class="w-12 text-center bg-transparent border-none focus:ring-0 text-sm font-bold"
-              [value]="quantity()" (input)="setQuantity(qty.valueAsNumber)" [disabled]="!canAddMore()" min="1"
-              [max]="product()!.stock" />
-
-            <button (click)="increase()" [disabled]="!canAddSelectedQuantity()" class="w-10 h-10 flex items-center justify-center rounded-full
-         hover:bg-zinc-900 transition-colors text-zinc-400 hover:text-white
-         disabled:opacity-40">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-4 pt-4 border-t border-zinc-900">
-          <button (click)="addToCart()" [disabled]="isAddingToCart() || !canAddSelectedQuantity()" class="flex-1 bg-white text-black h-14 rounded-full font-bold uppercase tracking-widest text-xs
-         hover:bg-zinc-200 transition-all active:scale-95 disabled:opacity-50 disabled:text-black">
-
-            @if (isAddingToCart()) {
-            Producto agregado
-            } @else if (!canAddMore()) {
-            Stock máximo alcanzado
-            } @else {
-            Agregar al carrito
+        <div class="mt-8">
+          @if (p.stock <= 0) {
+            <p class="text-sm text-[var(--color-muted)]">Este producto no está disponible por el momento.</p>
+          } @else if (isAuthenticated()) {
+            @if (productQuantityInCart() > 0) {
+              <p class="mb-3 text-sm text-[var(--color-muted)]">Ya tienes {{ productQuantityInCart() }} en tu carrito.</p>
             }
-          </button>
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex items-center rounded-md border border-[var(--color-border)]" role="group" aria-label="Cantidad">
+                <button type="button" (click)="decrease()" [disabled]="quantity() <= 1" aria-label="Disminuir cantidad"
+                        class="h-10 w-10 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">−</button>
+                <input #qty type="number" min="1" [max]="remainingStock()" [value]="quantity()"
+                       (input)="setQuantity(qty.valueAsNumber)" aria-label="Cantidad a agregar"
+                       class="w-12 border-0 bg-transparent text-center text-sm font-semibold focus:outline-none" />
+                <button type="button" (click)="increase()" [disabled]="quantity() >= remainingStock()" aria-label="Aumentar cantidad"
+                        class="h-10 w-10 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">+</button>
+              </div>
+
+              <button type="button" (click)="addToCart()" [disabled]="isAddingToCart() || !canAddSelectedQuantity()"
+                      class="btn btn-primary !px-6 !py-2.5">
+                @if (isAddingToCart()) {
+                  <i class="pi pi-spin pi-spinner"></i> Agregando…
+                } @else if (remainingStock() === 0) {
+                  Stock máximo en tu carrito
+                } @else {
+                  <i class="pi pi-shopping-cart"></i> Agregar al carrito
+                }
+              </button>
+            </div>
+          } @else {
+            <div class="rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-canvas)] p-4 text-sm">
+              <i class="pi pi-lock mr-2 text-[var(--color-muted)]"></i>
+              <a routerLink="/auth/login">Inicia sesión</a> para agregar este producto al carrito.
+            </div>
+          }
         </div>
 
-        }@else {
-        <div class="flex flex-col items-center gap-4 pt-6 border-t border-zinc-900">
-          <div
-            class="flex items-center gap-3 px-4 py-3 bg-zinc-950 border border-zinc-800 rounded-2xl w-full justify-center group transition-all hover:border-zinc-700">
-            <svg xmlns="http://www.w3.org/2000/svg"
-              class="w-5 h-5 text-zinc-500 group-hover:text-zinc-300 transition-colors" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-            <p
-              class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold group-hover:text-zinc-300 transition-colors">
-              Debes iniciar sesión para comprar
-            </p>
-          </div>
-
-          <a
-            routerLink="/auth/login"
-            class="text-[11px] text-zinc-500 hover:text-white underline underline-offset-8 transition-colors uppercase tracking-widest cursor-pointer">
-            Ir al Login
-          </a>
-        </div>
-        }
-
-        <div class="mt-12 grid grid-cols-2 gap-4">
-          <div class="flex items-center gap-3 p-4 border border-zinc-900 rounded-2xl">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-zinc-500" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-            <span class="text-[10px] uppercase tracking-tighter text-zinc-500">Envío Express Global</span>
-          </div>
-          <div class="flex items-center gap-3 p-4 border border-zinc-900 rounded-2xl">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-zinc-500" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span class="text-[10px] uppercase tracking-tighter text-zinc-500">Garantía de Autenticidad</span>
-          </div>
-        </div>
-
+        <ul class="mt-8 grid grid-cols-1 gap-3 text-sm text-[var(--color-muted)] sm:grid-cols-2">
+          <li class="flex items-center gap-2"><i class="pi pi-truck"></i> Envío a todo el país</li>
+          <li class="flex items-center gap-2"><i class="pi pi-shield"></i> Garantía de autenticidad</li>
+        </ul>
       </div>
     </div>
-    }
-
-    @else {
-    <div class="flex flex-col items-center justify-center py-40 border border-dashed border-zinc-800 rounded-[3rem]">
-      <div class="w-16 h-16 bg-zinc-900 rounded-full flex items-center justify-center mb-6">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-red-900" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-      </div>
-      <h2 class="text-xl font-bold uppercase tracking-widest text-zinc-200">Producto no encontrado</h2>
-      <a routerLink="/home/index"
-        class="mt-6 text-sm text-zinc-500 hover:text-white underline underline-offset-8 transition-colors">Volver a la
-        colección</a>
+  } @else {
+    <div class="card flex flex-col items-center gap-3 py-20 text-center">
+      <i class="pi pi-exclamation-triangle text-3xl text-[var(--color-muted)]"></i>
+      <h2 class="text-lg font-semibold">Producto no encontrado</h2>
+      <a routerLink="/home/index" class="btn btn-outline no-underline">Volver a la tienda</a>
     </div>
-    }
-
-  </div>
+  }
 </section>
