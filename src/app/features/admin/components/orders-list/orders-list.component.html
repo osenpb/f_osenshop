@@ -10,9 +10,14 @@
       </div>
 
       <div class="flex gap-2">
-        <div class="px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/30 text-[10px] text-zinc-400 uppercase tracking-widest cursor-pointer hover:border-zinc-600 transition-all">
-          Filtrar por Fecha
-        </div>
+        <label class="sr-only" for="order-status-filter">Filtrar por estado</label>
+        <select id="order-status-filter" (change)="onStatusFilter($any($event.target).value)"
+                class="rounded-full border border-zinc-800 bg-zinc-900/30 px-4 py-2 text-[10px] uppercase tracking-widest text-zinc-300 focus:border-zinc-500 focus:outline-none">
+          <option value="">Todos los estados</option>
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ statusLabels[status] }}</option>
+          }
+        </select>
       </div>
     </div>
 
@@ -114,5 +119,8 @@
         </table>
       </div>
     </div>
+
+    <app-admin-pager [page]="page()" [totalPages]="pageInfo().totalPages" [totalElements]="pageInfo().totalElements"
+                     (pageChange)="page.set($event)" />
   </div>
 </div>

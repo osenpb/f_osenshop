@@ -1,6 +1,8 @@
 import { OrderService } from '../../../../services/order.service';
 import { DatePipe, DecimalPipe, NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, computed, signal } from '@angular/core';
+import { PageResponse } from '../../../product/interfaces/page-response.interface';
+import { AdminPagerComponent } from '../admin-pager/admin-pager.component';
 
 import { rxResource } from '@angular/core/rxjs-interop';
 
@@ -11,7 +13,7 @@ import {
 
 @Component({
   selector: 'app-admin-orders-list',
-  imports: [DatePipe, DecimalPipe, NgClass],
+  imports: [DatePipe, DecimalPipe, NgClass, AdminPagerComponent],
   templateUrl: './orders-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -20,12 +22,22 @@ export class OrderListComponent {
   private orderService = inject(OrderService);
   private notificationService = inject(NotificationService);
 
-  ordersResource = rxResource<OrderResponse[], void>({
-    stream: () => this.orderService.getAllOrders(),
+  page = signal(0);
+  statusFilter = signal<OrderStatus | null>(null);
+
+  ordersResource = rxResource<PageResponse<OrderResponse>, { page: number; status: OrderStatus | null }>({
+    params: () => ({ page: this.page(), status: this.statusFilter() }),
+    stream: ({ params }) => this.orderService.getOrdersPage(params.page, 20, params.status),
   });
 
+  orders = computed(() => this.ordersResource.value()?.content ?? []);
+  pageInfo = computed(() => this.ordersResource.value()?.page ?? { number: 0, size: 20, totalElements: 0, totalPages: 0 });
+  readonly statuses = Object.keys(ORDER_STATUS_LABELS) as OrderStatus[];
 
-  orders = computed(() => { return this.ordersResource.value() ?? [] });
+  onStatusFilter(value: string) {
+    this.statusFilter.set((value || null) as OrderStatus | null);
+    this.page.set(0);
+  }
 
   isLoading = this.ordersResource.isLoading;
   error = this.ordersResource.error;

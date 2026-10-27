@@ -105,9 +105,10 @@ export class ProductService {
   }
 
   // === HTTP ===
-  /** Listado completo (incluye inactivos), solo para el panel de administracion. */
-  getProducts() {
-    return this.http.get<ProductResponse[]>(`${this.baseUrl}`);
+  getAdminProducts(page: number, size: number, q: string | null) {
+    const params: Record<string, string | number> = { page, size };
+    if (q) params['q'] = q;
+    return this.http.get<PageResponse<ProductResponse>>(`${this.baseUrl}`, { params });
   }
 
   getProductsPageable(params: CatalogParams) {

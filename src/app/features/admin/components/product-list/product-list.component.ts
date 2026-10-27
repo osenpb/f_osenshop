@@ -1,4 +1,8 @@
-import { rxResource } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { PageResponse } from '../../../product/interfaces/page-response.interface';
+import { AdminPagerComponent } from '../admin-pager/admin-pager.component';
 import { ProductService } from '../../../../services/product.service';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 
@@ -12,7 +16,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-admin-product-list',
-  imports: [DecimalPipe, EditProductModalComponent, LoadingSpinnerComponent],
+  imports: [DecimalPipe, EditProductModalComponent, LoadingSpinnerComponent, ReactiveFormsModule, AdminPagerComponent],
   templateUrl: './product-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -24,13 +28,26 @@ export class ProductListComponent {
   selectedProductId = signal<number | null>(null);
   modalMode = signal<'edit' | 'add'>('edit');
 
-  productoResource = rxResource<ProductResponse[], void>({
-    stream: () => this.productService.getProducts(),
+  page = signal(0);
+  search = signal<string | null>(null);
+  searchControl = new FormControl('', { nonNullable: true });
 
+  productoResource = rxResource<PageResponse<ProductResponse>, { page: number; q: string | null }>({
+    params: () => ({ page: this.page(), q: this.search() }),
+    stream: ({ params }) => this.productService.getAdminProducts(params.page, 20, params.q),
+  });
 
-  })
+  products = computed(() => this.productoResource.value()?.content ?? []);
+  pageInfo = computed(() => this.productoResource.value()?.page ?? { number: 0, size: 20, totalElements: 0, totalPages: 0 });
 
-  products = computed(() => this.productoResource.value() ?? []);
+  constructor() {
+    this.searchControl.valueChanges
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed())
+      .subscribe(value => {
+        this.search.set(value.trim() || null);
+        this.page.set(0);
+      });
+  }
 
   isLoading = this.productoResource.isLoading;
   error = this.productoResource.error;

@@ -4,6 +4,7 @@ import { inject, Injectable } from '@angular/core';
 
 import { environment } from '../../environments/environment';
 import { OrderResponse, OrderStatus } from '../interfaces/order/order-response.interface';
+import { PageResponse } from '../features/product/interfaces/page-response.interface';
 import { OrderFormRequest } from '../interfaces/order/order-form-request.interface';
 
 
@@ -15,8 +16,14 @@ export class OrderService {
   private readonly baseUrl = `${environment.apiUrl}/orders`;
   private http = inject(HttpClient);
 
-  getAllOrders() {
-    return this.http.get<OrderResponse[]>(`${this.baseUrl}`);
+  getOrdersPage(page: number, size: number, status: OrderStatus | null) {
+    const params: Record<string, string | number> = { page, size };
+    if (status) params['status'] = status;
+    return this.http.get<PageResponse<OrderResponse>>(`${this.baseUrl}`, { params });
+  }
+
+  getOrderStats() {
+    return this.http.get<Record<OrderStatus, number>>(`${this.baseUrl}/stats`);
   }
 
   getOrdersByUserId() {

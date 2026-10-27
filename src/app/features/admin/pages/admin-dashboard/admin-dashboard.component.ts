@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, AfterVie
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ChartConfiguration, ChartData, ChartType, Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
-import { OrderResponse } from '../../../../interfaces/order/order-response.interface';
+import { OrderStatus } from '../../../../interfaces/order/order-response.interface';
 
 
 @Component({
@@ -18,39 +18,19 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
 
   private OrderService = inject(OrderService);
 
-  private orderResource = rxResource<OrderResponse[], void>({
-    stream: () => this.OrderService.getAllOrders(),
+  private statsResource = rxResource<Record<OrderStatus, number>, void>({
+    stream: () => this.OrderService.getOrderStats(),
   });
 
+  stats = computed(() => this.statsResource.value());
+  isLoading = this.statsResource.isLoading;
+  error = this.statsResource.error;
 
-  orders = computed(() => this.orderResource.value() ?? []);
-  isLoading = this.orderResource.isLoading;
-  error = this.orderResource.error;
-
-  pendingOrders = computed(() => {
-    const orders = this.orders();
-    return orders.filter(o => o.status === 'PENDING').length;
-  });
-
-  paidOrders = computed(() => {
-    const orders = this.orders();
-    return orders.filter(o => o.status === 'PAID').length;
-  });
-
-  shippedOrders = computed(() => {
-    const orders = this.orders();
-    return orders.filter(o => o.status === 'SHIPPED').length;
-  });
-
-  deliveredOrders = computed(() => {
-    const orders = this.orders();
-    return orders.filter(o => o.status === 'DELIVERED').length;
-  });
-
-  cancelledOrders = computed(() => {
-    const orders = this.orders();
-    return orders.filter(o => o.status === 'CANCELLED').length;
-  });
+  pendingOrders = computed(() => this.stats()?.PENDING ?? 0);
+  paidOrders = computed(() => this.stats()?.PAID ?? 0);
+  shippedOrders = computed(() => this.stats()?.SHIPPED ?? 0);
+  deliveredOrders = computed(() => this.stats()?.DELIVERED ?? 0);
+  cancelledOrders = computed(() => this.stats()?.CANCELLED ?? 0);
 
   ngOnInit() {
     // Register Chart.js components
