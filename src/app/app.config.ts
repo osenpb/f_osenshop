@@ -4,7 +4,6 @@ import { PreloadAllModules, provideRouter, withInMemoryScrolling, withPreloading
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
-import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { credentialsInterceptor } from './core/interceptors/credentials.interceptor';
 import { GlobalErrorHandler } from './core/error-handler/global-error.handler';
@@ -27,6 +26,5 @@ export const appConfig: ApplicationConfig = {
         authInterceptor,
       ])
     ),
-    provideCharts(withDefaultRegisterables()),
     { provide: ErrorHandler, useClass: GlobalErrorHandler }],
 };

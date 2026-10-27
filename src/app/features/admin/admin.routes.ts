@@ -6,6 +6,7 @@ import { ProductManagementPageComponent } from './pages/product-management-page/
 import { CategoriesManagementPageComponent } from './pages/categories-management-page/categories-management-page.component';
 import { OrderManagementPageComponent } from './pages/order-management-page.component/order-management-page.component';
 import { authGuard } from '../../core/guards/auth.guard';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 
 const adminRoutes: Routes = [
@@ -13,6 +14,8 @@ const adminRoutes: Routes = [
         path: '',
         component: AdminLayoutComponent,
         canActivate: [authGuard(['ROLE_ADMIN'])],
+        // Chart.js solo se carga con el panel de administración
+        providers: [provideCharts(withDefaultRegisterables())],
         children: [
             {
                 path: '',
