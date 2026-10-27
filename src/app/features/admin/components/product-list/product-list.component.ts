@@ -6,8 +6,9 @@ import { DecimalPipe } from '@angular/common';
 import { EditProductModalComponent } from "../edit-product-modal.component/edit-product-modal.component";
 
 import { LoadingSpinnerComponent } from "../../../home/components/loading-spinner/loading-spinner.component";
-//import { PageResponse } from '../../../product/interfaces/page-response.interface'; // luego agregamos paginacion, cuando sean muchos mas pr
 import { ProductResponse } from '../../../product/interfaces/product-response.interface';
+import { NotificationService } from '../../../../services/notification.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-admin-product-list',
@@ -17,15 +18,14 @@ import { ProductResponse } from '../../../product/interfaces/product-response.in
 })
 export class ProductListComponent {
 
-  private ProductService = inject(ProductService);
+  private productService = inject(ProductService);
+  private notifications = inject(NotificationService);
 
   selectedProductId = signal<number | null>(null);
   modalMode = signal<'edit' | 'add'>('edit');
-  // page = signal<number>(0);
-  // size = signal<number>(10);
 
   productoResource = rxResource<ProductResponse[], void>({
-    stream: () => this.ProductService.getProducts(),
+    stream: () => this.productService.getProducts(),
 
 
   })
@@ -49,8 +49,32 @@ export class ProductListComponent {
     this.selectedProductId.set(null);
   }
 
-  onDelete(id: number) {
+  /** Producto pendiente de confirmar su eliminación. */
+  deleteTarget = signal<ProductResponse | null>(null);
 
+  onDelete(product: ProductResponse) {
+    this.deleteTarget.set(product);
+  }
+
+  cancelDelete() {
+    this.deleteTarget.set(null);
+  }
+
+  confirmDelete() {
+    const target = this.deleteTarget();
+    if (!target) return;
+
+    this.productService.deleteProduct(target.id).subscribe({
+      next: () => {
+        this.notifications.success(`"${target.name}" fue desactivado`);
+        this.deleteTarget.set(null);
+        this.productoResource.reload();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.deleteTarget.set(null);
+        this.notifications.error(err.error?.message ?? 'No se pudo eliminar el producto');
+      },
+    });
   }
 
 
