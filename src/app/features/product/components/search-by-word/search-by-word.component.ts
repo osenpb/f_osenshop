@@ -1,50 +1,38 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { ProductService } from '../../../../services/product.service';
-
 
 @Component({
   selector: 'app-product-search-by-word',
-  imports: [],
-   template: `
-    <input
-      #input
-      type="text"
-      placeholder="BUSCAR PRODUCTO..."
-      (keyup.enter)="searchProducts(input.value)"
-      class="w-full bg-zinc-[#f2f2f2] border border-zinc-900 rounded-full
-             py-3 pl-12 pr-4 text-[10px] tracking-[0.2em] text-black
-             placeholder-zinc-700 focus:outline-none focus:ring-1
-             focus:ring-zinc-800 transition-all duration-500
-             font-mono uppercase"
-    />
-
-    <button (click)="searchProducts(input.value)">
-      Buscar
-    </button>
+  imports: [ReactiveFormsModule],
+  template: `
+    <form role="search" class="relative" (submit)="$event.preventDefault()">
+      <label for="catalog-search" class="sr-only">Buscar productos</label>
+      <i class="pi pi-search absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-muted)]"></i>
+      <input
+        id="catalog-search"
+        type="search"
+        [formControl]="term"
+        placeholder="Buscar productos…"
+        class="w-full rounded-[var(--radius)] border border-[var(--color-border)] bg-white py-2.5 pl-11 pr-4 text-sm
+               shadow-[var(--shadow-sm)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)]
+               focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition"
+      />
+    </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchByWordComponent {
 
-
   private productService = inject(ProductService);
 
+  term = new FormControl(this.productService.search() ?? '', { nonNullable: true });
 
-  // signal compartido con el service
-  products = this.productService.products;
-  search = this.productService.search;
-  page = this.productService.page;
-
-
-  searchProducts(value: string) {
-    const normalized = value.trim();
-      this.page.set(0);
-
-        if (normalized === '') {
-          this.search.set(null); // ← vuelve a listado completo
-        } else {
-          this.search.set(normalized);
-        }
+  constructor() {
+    this.term.valueChanges
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(inject(DestroyRef)))
+      .subscribe(value => this.productService.setSearch(value));
   }
-
 }

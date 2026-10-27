@@ -1,18 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal, } from '@angular/core';
-
-import { rxResource } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { LoadingSpinnerComponent } from '../../../home/components/loading-spinner/loading-spinner.component';
-import { PageResponse } from '../../interfaces/page-response.interface';
-import { ProductResponse } from '../../interfaces/product-response.interface';
-import { tap } from 'rxjs';
 import { ProductService } from '../../../../services/product.service';
-
-interface ProductPageRequest {
-  page: number;
-  size: number;
-}
 
 @Component({
   selector: 'app-home-product-list',
@@ -24,8 +14,6 @@ export class ProductListComponent {
 
 
 
-
-  totalPages: any;
 
   private productService = inject(ProductService);
   page = this.productService.page;
@@ -39,7 +27,6 @@ export class ProductListComponent {
   emptySearchMessage = this.productService.emptySearchMessage;
 
   prevPage() {
-
     const current = this.pageInfo().number ?? 0;
     if (current > 0) this.page.set(current - 1);
   }
@@ -49,7 +36,6 @@ export class ProductListComponent {
     const total = this.pageInfo()?.totalPages ?? 1;
     if (current + 1 < total) this.page.set(current + 1);
   }
-;
 
 
 }
