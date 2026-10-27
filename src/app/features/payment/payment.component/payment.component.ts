@@ -7,6 +7,7 @@ import { CheckoutStateService } from '../../../services/checkout-state.service';
 import { CartService } from '../../../services/cart.service';
 import { LoggingService } from '../../../services/logging.service';
 import { environment } from '../../../../environments/environment';
+import { MercadoPagoLoaderService } from '../../../services/mercadopago-loader.service';
 
 
 declare const MercadoPago: { new(publicKey: string, options: { locale: string }): MercadoPagoInstance; };
@@ -28,6 +29,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
   private checkoutState = inject(CheckoutStateService);
   private cartService = inject(CartService);
   private loggingService = inject(LoggingService);
+  private mpLoader = inject(MercadoPagoLoaderService);
 
   isFormReady = signal<boolean>(false);
   isSubmitting = signal<boolean>(false);
@@ -40,11 +42,18 @@ export class PaymentComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    try {
+      await this.mpLoader.load();
+    } catch (error) {
+      this.loggingService.error('No se pudo cargar Mercado Pago', error, 'PaymentComponent');
+      return;
+    }
+
     this.mp = new MercadoPago(environment.mercadoPagoPublicKey, { locale: 'es-PE' });
 
     this.cardForm = this.mp.cardForm({
-      amount: "100.00",
+      amount: this.cartService.total().toFixed(2),
       iframe: true,
       form: {
         id: "form-checkout",
@@ -75,8 +84,6 @@ export class PaymentComponent implements OnInit, OnDestroy {
           try {
             const data = this.cardForm.getCardFormData();
 
-            this.loggingService.debug(`CardForm data: ${JSON.stringify(data)}`, 'PaymentComponent');
-
             if (!data.token) {
               throw new Error("Token no generado");
             }
@@ -85,9 +92,10 @@ export class PaymentComponent implements OnInit, OnDestroy {
               token: data.token,
               payment_method_id: data.paymentMethodId,
               issuer_id: data.issuerId,
-              transaction_amount: 100.00,
+              // Referencial: el backend recalcula el total desde el carrito
+              transaction_amount: this.cartService.total(),
               installments: Number(data.installments ?? 1),
-              description: 'Portfolio product',
+              description: 'Compra en OsenShop',
               payer: { email: data.cardholderEmail }
             }, () => this.isSubmitting.set(false));
 
