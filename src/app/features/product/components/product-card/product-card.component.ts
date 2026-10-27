@@ -1,16 +1,28 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ProductResponse } from '../../interfaces/product-response.interface';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { ProductResponse } from '../../interfaces/product-response.interface';
+import { AuthService } from '../../../../services/auth.service';
+import { CartService } from '../../../../services/cart.service';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './product-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductCardComponent {
 
-  product = input.required<ProductResponse | undefined>();
+  private authService = inject(AuthService);
+  private cartService = inject(CartService);
 
+  product = input.required<ProductResponse>();
+
+  isAuthenticated = this.authService.isAuthenticated;
+  outOfStock = computed(() => this.product().stock <= 0);
+  isAdding = computed(() => this.cartService.isPending(this.product().id));
+
+  addToCart() {
+    this.cartService.addToCart(this.product().id, 1, `${this.product().name} agregado al carrito`);
+  }
 }

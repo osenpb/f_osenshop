@@ -1,42 +1,56 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
 import { ProductCardComponent } from '../product-card/product-card.component';
-import { LoadingSpinnerComponent } from '../../../home/components/loading-spinner/loading-spinner.component';
 import { ProductService } from '../../../../services/product.service';
 
 @Component({
   selector: 'app-home-product-list',
-  imports: [ProductCardComponent, LoadingSpinnerComponent],
+  imports: [ProductCardComponent],
   templateUrl: './product-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListComponent {
 
-
-
-
   private productService = inject(ProductService);
-  page = this.productService.page;
-  size = this.productService.size;
 
+  readonly skeletons = Array.from({ length: 6 }, (_, i) => i);
+
+  page = this.productService.page;
   products = this.productService.products;
   isLoading = this.productService.isLoading;
   error = this.productService.error;
   pageInfo = this.productService.pageInfo;
-
   emptySearchMessage = this.productService.emptySearchMessage;
 
+  /** Páginas a mostrar: primera, última y una ventana alrededor de la actual (null = hueco "…"). */
+  pageItems = computed<(number | null)[]>(() => {
+    const total = this.pageInfo().totalPages;
+    const current = this.page();
+    const pages = new Set<number>([0, total - 1, current - 1, current, current + 1]);
+    const sorted = [...pages].filter(p => p >= 0 && p < total).sort((a, b) => a - b);
+
+    const items: (number | null)[] = [];
+    sorted.forEach((p, i) => {
+      if (i > 0 && p - sorted[i - 1] > 1) items.push(null);
+      items.push(p);
+    });
+    return items;
+  });
+
   prevPage() {
-    const current = this.pageInfo().number ?? 0;
-    if (current > 0) this.page.set(current - 1);
+    if (this.page() > 0) this.goTo(this.page() - 1);
   }
 
   nextPage() {
-    const current = this.pageInfo()?.number ?? 0;
-    const total = this.pageInfo()?.totalPages ?? 1;
-    if (current + 1 < total) this.page.set(current + 1);
+    if (this.page() + 1 < this.pageInfo().totalPages) this.goTo(this.page() + 1);
   }
 
+  goTo(page: number) {
+    this.page.set(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
+  clearFilters() {
+    this.productService.clearFilters();
+  }
 }
-

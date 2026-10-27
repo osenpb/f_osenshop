@@ -59,8 +59,13 @@ export class CartService {
     this.run(productId, this.http.delete(`${this.baseUrl}/remove/${cartItemId}`), 'No se pudo quitar el producto del carrito');
   }
 
-  addToCart(productId: number, quantity: number) {
-    this.run(productId, this.http.post(`${this.baseUrl}/add`, { productId, quantity }), 'No se pudo agregar el producto al carrito');
+  addToCart(productId: number, quantity: number, successMessage?: string) {
+    this.run(
+      productId,
+      this.http.post(`${this.baseUrl}/add`, { productId, quantity }),
+      'No se pudo agregar el producto al carrito',
+      successMessage
+    );
   }
 
   updateQuantity(cartItemId: number, productId: number, quantity: number) {
@@ -71,7 +76,7 @@ export class CartService {
     );
   }
 
-  private run(productId: number, request: Observable<unknown>, errorMessage: string) {
+  private run(productId: number, request: Observable<unknown>, errorMessage: string, successMessage?: string) {
     this.setPending(productId, true);
     request
       .pipe(
@@ -79,7 +84,10 @@ export class CartService {
         finalize(() => this.setPending(productId, false))
       )
       .subscribe({
-        next: () => this.cartResource.reload(),
+        next: () => {
+          if (successMessage) this.notifications.success(successMessage);
+          this.cartResource.reload();
+        },
         error: () => this.cartResource.reload(),
       });
   }

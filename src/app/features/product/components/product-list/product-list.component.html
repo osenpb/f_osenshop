@@ -1,69 +1,63 @@
-<section class="max-w-7xl mx-auto px-6 py-8">
+<section aria-label="Listado de productos" [attr.aria-busy]="isLoading()">
 
-  @if (isLoading()) {
-  <div class="absolute inset-0 bg-black/40 backdrop-blur-sm z-10 flex justify-center items-center">
-    <app-loading-spinner />
-  </div>
-  }
+  @if (isLoading() && products().length === 0) {
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      @for (n of skeletons; track n) {
+        <div class="card overflow-hidden" aria-hidden="true">
+          <div class="skeleton aspect-square !rounded-none"></div>
+          <div class="space-y-2 p-4">
+            <div class="skeleton h-3 w-1/3"></div>
+            <div class="skeleton h-4 w-4/5"></div>
+            <div class="skeleton h-3 w-full"></div>
+            <div class="skeleton mt-4 h-8 w-1/2"></div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="card border-[var(--color-danger)] p-6 text-center text-[var(--color-danger)]" role="alert">
+      No pudimos cargar los productos. Inténtalo nuevamente.
+    </div>
+  } @else if (emptySearchMessage()) {
+    <div class="card flex flex-col items-center gap-3 py-14 text-center">
+      <i class="pi pi-search text-3xl text-[var(--color-muted)]"></i>
+      <p class="text-[var(--color-muted)]">{{ emptySearchMessage() }}</p>
+      <button type="button" class="btn btn-outline" (click)="clearFilters()">Quitar filtros</button>
+    </div>
+  } @else if (products().length === 0) {
+    <div class="card py-14 text-center text-[var(--color-muted)]">No hay productos disponibles.</div>
+  } @else {
+    <div class="grid grid-cols-1 gap-5 transition-opacity duration-200 sm:grid-cols-2 xl:grid-cols-3"
+         [class.opacity-60]="isLoading()" [class.pointer-events-none]="isLoading()">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
 
-  @else if (emptySearchMessage()) {
-  <div class="bg-red-100 text-red-700 px-4 py-3 rounded mb-6">
-    {{ emptySearchMessage() }}
-  </div>
-  }
-  @else if (error()) {
-  <div class="bg-red-100 text-red-700 px-4 py-3 rounded mb-6">
-    {{ error()?.message}}
-  </div>
-  }
-  @else if ((products().length) === 0) {
-  <div class="text-center text-gray-500 py-10">
-    No hay productos disponibles.
-  </div>
-  }
+    @if (pageInfo().totalPages > 1) {
+      <nav class="mt-8 flex flex-wrap items-center justify-center gap-1" aria-label="Paginación">
+        <button type="button" class="btn btn-outline !px-3" (click)="prevPage()" [disabled]="page() === 0"
+                aria-label="Página anterior">
+          <i class="pi pi-angle-left"></i>
+        </button>
 
-  @else {
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+        @for (item of pageItems(); track $index) {
+          @if (item === null) {
+            <span class="px-2 text-[var(--color-muted)]" aria-hidden="true">…</span>
+          } @else {
+            <button type="button" (click)="goTo(item)" [attr.aria-current]="item === page() ? 'page' : null"
+                    class="btn !px-3.5"
+                    [class.btn-primary]="item === page()" [class.btn-outline]="item !== page()">
+              {{ item + 1 }}
+            </button>
+          }
+        }
 
-    @for (product of products(); track product.id) {
-    <app-product-card [product]="product" />
+        <button type="button" class="btn btn-outline !px-3" (click)="nextPage()"
+                [disabled]="page() + 1 >= pageInfo().totalPages" aria-label="Página siguiente">
+          <i class="pi pi-angle-right"></i>
+        </button>
+      </nav>
     }
-
-  </div>
   }
-<div class="flex items-center justify-center gap-6 mt-10 py-6 bg-black border border-white/10 rounded-2xl shadow-2xl">
-
-  <button
-    (click)="prevPage()"
-    [disabled]="page() === 0"
-    class="flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-xs uppercase tracking-widest transition-all duration-300
-           enabled:bg-white enabled:text-black enabled:hover:bg-gray-200
-           disabled:bg-transparent disabled:text-gray-600 disabled:border disabled:border-gray-800 disabled:cursor-not-allowed">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-    </svg>
-    Anterior
-  </button>
-
-  <div class="flex flex-col items-center">
-    <span class="text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-1">Navegación</span>
-    <span class="text-sm font-light text-gray-400">
-      <span class="text-white font-bold">{{ page() + 1 }}</span>
-      <span class="mx-2 text-gray-700">/</span>
-      <span>{{ pageInfo().totalPages || 1 }}</span>
-    </span>
-  </div>
-
-  <button
-    (click)="nextPage()"
-    [disabled]="page() + 1 >= (pageInfo().totalPages || 1)"
-    class="flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-xs uppercase tracking-widest transition-all duration-300
-           enabled:bg-white enabled:text-black enabled:hover:bg-gray-200
-           disabled:bg-transparent disabled:text-gray-600 disabled:border disabled:border-gray-800 disabled:cursor-not-allowed">
-    Siguiente
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-    </svg>
-  </button>
-
-</div>
+</section>
