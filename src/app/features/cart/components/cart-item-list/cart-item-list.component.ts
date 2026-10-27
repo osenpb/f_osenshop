@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../../../services/cart.service';
-
+import { CartItemResponse } from '../../../../interfaces/cart/cart-item-response.interface';
 
 @Component({
   selector: 'app-cart-item-list',
-  imports: [],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './cart-item-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -14,8 +16,13 @@ export class CartItemListComponent {
 
   cartItems = this.cartService.cartItems;
 
-  removeFromCart(id: number) {
-    this.cartService.removeFromCart(id);
+  removeFromCart(item: CartItemResponse) {
+    this.cartService.removeFromCart(item.id, item.productResponse.id);
   }
 
+  changeQuantity(item: CartItemResponse, delta: number) {
+    const quantity = item.quantity + delta;
+    if (quantity < 1 || quantity > item.productResponse.stock) return;
+    this.cartService.updateQuantity(item.id, item.productResponse.id, quantity);
+  }
 }

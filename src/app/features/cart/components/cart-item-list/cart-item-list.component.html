@@ -1,81 +1,43 @@
-   <div class="lg:col-span-2 space-y-6">
+<div class="space-y-4 lg:col-span-2">
+  @for (item of cartItems(); track item.id) {
+    <article class="card flex flex-wrap items-center gap-4 p-4 sm:flex-nowrap"
+             [class.opacity-60]="cartService.isPending(item.productResponse.id)"
+             [attr.aria-busy]="cartService.isPending(item.productResponse.id)">
 
-          @for (item of cartService.cartItems(); track item.id) {
-   <div
-              class="
-                flex gap-5 items-center
-                bg-white dark:bg-neutral-900
-                border border-neutral-200 dark:border-neutral-800
-                rounded-2xl p-5
-                hover:shadow-sm
-                transition
-              "
-            >
+      <a [routerLink]="['/home/product/detail', item.productResponse.id]"
+         class="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-[var(--color-canvas)]">
+        <img [src]="item.productResponse.imageUrl" [alt]="item.productResponse.name"
+             width="80" height="80" loading="lazy" class="h-full w-full object-cover" />
+      </a>
 
-              <!-- Imagen -->
-              <div
-                class="
-                  w-24 h-24
-                  rounded-xl overflow-hidden
-                  bg-neutral-100 dark:bg-neutral-800
-                "
-              >
-                <img
-                  [src]="item.productResponse.imageUrl"
-                  [alt]="item.productResponse.name"
-                  class="w-full h-full object-cover"
-                />
-              </div>
+      <div class="min-w-0 flex-1">
+        <h3 class="truncate text-sm font-semibold text-[var(--color-ink)]">{{ item.productResponse.name }}</h3>
+        <p class="text-xs text-[var(--color-muted)]">{{ item.productResponse.category.name }}</p>
+        <p class="mt-1 text-sm">S/ {{ item.productResponse.price | number:'1.2-2' }}</p>
+      </div>
 
-              <!-- Info -->
-              <div class="flex-1">
-                <h3 class="font-medium text-neutral-900 dark:text-white">
-                  {{ item.productResponse.name }}
-                </h3>
+      <div class="flex items-center rounded-md border border-[var(--color-border)]" role="group" aria-label="Cantidad">
+        <button type="button" (click)="changeQuantity(item, -1)"
+                [disabled]="item.quantity <= 1 || cartService.isPending(item.productResponse.id)"
+                class="h-9 w-9 cursor-pointer text-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Disminuir cantidad">−</button>
+        <span class="w-8 text-center text-sm font-medium" aria-live="polite">{{ item.quantity }}</span>
+        <button type="button" (click)="changeQuantity(item, 1)"
+                [disabled]="item.quantity >= item.productResponse.stock || cartService.isPending(item.productResponse.id)"
+                class="h-9 w-9 cursor-pointer text-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Aumentar cantidad">+</button>
+      </div>
 
-                <p class="text-sm text-neutral-500">
-                  {{ item.productResponse.category.name }}
-                </p>
+      <p class="w-24 text-right text-sm font-semibold text-[var(--color-ink)]">
+        S/ {{ item.productResponse.price * item.quantity | number:'1.2-2' }}
+      </p>
 
-                <p class="mt-1 text-neutral-900 dark:text-white">
-                  s/. {{ item.productResponse.price }}
-                </p>
-              </div>
-
-              <!-- Cantidad -->
-              <div class="text-center min-w-[80px]">
-                <p class="text-xs text-neutral-500">Cantidad</p>
-                <p class="font-medium text-neutral-900 dark:text-white">
-                  {{ item.quantity }}
-                </p>
-              </div>
-
-              <!-- Subtotal -->
-              <div class="text-right min-w-[100px]">
-                <p class="text-xs text-neutral-500">Subtotal</p>
-                <p class="font-semibold text-neutral-900 dark:text-white">
-                  s/. {{ item.productResponse.price * item.quantity }}
-                </p>
-              </div>
-
-              <!-- Eliminar -->
-              <div class="ml-2">
-                <button
-                  type="button"
-                  (click)="removeFromCart(item.id)"
-                  class="
-                    p-2
-                    text-neutral-400 hover:text-red-600
-                    rounded-lg
-                    transition
-                  "
-                >
-                  ✕
-                </button>
-              </div>
-
-            </div>
-
-          }
-
-        </div>
+      <button type="button" (click)="removeFromCart(item)"
+              [disabled]="cartService.isPending(item.productResponse.id)"
+              class="cursor-pointer rounded-md p-2 text-[var(--color-muted)] hover:text-[var(--color-danger)] disabled:opacity-40"
+              [attr.aria-label]="'Quitar ' + item.productResponse.name">
+        <i class="pi pi-trash"></i>
+      </button>
+    </article>
+  }
+</div>

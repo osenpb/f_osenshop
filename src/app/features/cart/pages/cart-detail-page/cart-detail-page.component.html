@@ -1,47 +1,32 @@
-<!-- TÍTULO -->
-<section class="py-10 text-center">
-  <h1 class="text-4xl md:text-5xl font-semibold text-neutral-900 dark:text-black">
-    Mi carrito
-  </h1>
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold">Mi carrito</h1>
+    <p class="mt-1 text-sm text-[var(--color-muted)]">Revisa tus productos antes de pagar</p>
+  </header>
 
-  <p class="mt-2 text-neutral-500">
-    Revisa tus productos antes de pagar
-  </p>
-</section>
-
-<!-- CONTENIDO -->
-<section class="max-w-6xl mx-auto px-6 pb-16">
-
-  @if (isLoading()) {
-
-    <div class="text-center text-neutral-500">
-      <app-loading-spinner />
+  @if (isLoading() && cartItems().length === 0) {
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3" aria-busy="true" aria-label="Cargando carrito">
+      <div class="space-y-4 lg:col-span-2">
+        @for (n of [1, 2, 3]; track n) {
+          <div class="skeleton h-28"></div>
+        }
+      </div>
+      <div class="skeleton h-64"></div>
     </div>
-
+  } @else if (error()) {
+    <div class="card border-[var(--color-danger)] p-6 text-center" role="alert">
+      <p class="text-[var(--color-danger)]">No pudimos cargar tu carrito. Inténtalo nuevamente.</p>
+    </div>
   } @else if (cartItems().length === 0) {
-
-    <div class="text-center text-neutral-500">
-      Tu carrito está vacío
+    <div class="card flex flex-col items-center gap-4 py-16 text-center">
+      <i class="pi pi-shopping-cart text-4xl text-[var(--color-muted)]"></i>
+      <p class="text-[var(--color-muted)]">Tu carrito está vacío</p>
+      <a routerLink="/home/index" class="btn btn-primary no-underline !text-white">Ir a la tienda</a>
     </div>
-
   } @else {
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-      <!-- LISTA DE ITEMS -->
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
       <app-cart-item-list class="lg:col-span-2" />
-
-      <!-- RESUMEN / PAGO -->
       <app-cart-summary />
-
-    </div>
-
-  }
-
-  @if (error()) {
-    <div class="text-center text-red-500 mt-4">
-      {{ error() }}
     </div>
   }
-
 </section>
