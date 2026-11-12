@@ -1,20 +1,20 @@
-<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/95 backdrop-blur">
-  <div class="mx-auto flex h-[var(--header-height)] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+<header class="sticky top-0 z-40 rounded-t-[var(--radius-sheet)] bg-white/90 backdrop-blur-md">
+  <div class="mx-auto grid h-[var(--header-height)] max-w-[88rem] grid-cols-[auto_1fr_auto] items-center gap-6 px-4 sm:px-6">
 
-    <a routerLink="/home/index" class="flex items-center gap-2 no-underline" aria-label="OsenShop, ir al inicio">
-      <img src="/img/logo_osenshop.jpg" alt="" width="32" height="32" class="h-8 w-8 rounded-md object-cover" />
-      <span class="text-lg font-bold tracking-tight text-[var(--color-ink)]">
+    <a routerLink="/home/index" class="flex items-center gap-2.5 no-underline" aria-label="OsenShop, ir al inicio">
+      <img src="/img/logo_osenshop.jpg" alt="" width="36" height="36" class="h-9 w-9 rounded-full object-cover" />
+      <span class="text-xl font-bold tracking-tight text-[var(--color-ink)]">
         Osen<span class="font-light text-[var(--color-muted)]">Shop</span>
       </span>
     </a>
 
-    <nav class="hidden lg:block" aria-label="Principal">
-      <ul class="flex items-center gap-1 text-sm font-medium">
+    <nav class="hidden justify-center lg:flex" aria-label="Principal">
+      <ul class="flex items-center gap-8 text-sm font-medium">
         @for (link of links; track link.path) {
           <li>
             <a [routerLink]="link.path"
-               routerLinkActive="!text-[var(--color-primary)] bg-[var(--color-primary-soft)]"
-               class="rounded-md px-3 py-2 text-[var(--color-text)] no-underline transition-colors hover:bg-[var(--color-canvas)]">
+               routerLinkActive="!border-[var(--color-ink)]"
+               class="border-b-2 border-transparent py-1.5 text-[var(--color-ink)] no-underline transition-colors hover:border-[var(--color-border)]">
               {{ link.label }}
             </a>
           </li>
@@ -22,14 +22,14 @@
       </ul>
     </nav>
 
-    <div class="flex items-center gap-1 sm:gap-2">
+    <div class="col-start-3 flex items-center gap-1 sm:gap-2">
       @if (isAuthenticated()) {
         <a routerLink="/cart"
-           class="relative rounded-md p-2 text-[var(--color-text)] no-underline transition-colors hover:bg-[var(--color-canvas)]"
+           class="relative rounded-full p-2.5 text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-canvas)]"
            [attr.aria-label]="'Carrito, ' + cartCount() + ' productos'">
-          <i class="pi pi-shopping-cart text-lg"></i>
+          <i class="pi pi-shopping-bag text-lg"></i>
           @if (cartCount() > 0) {
-            <span class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full
+            <span class="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full
                          bg-[var(--color-primary)] px-1 text-[11px] font-semibold text-white">
               {{ cartCount() }}
             </span>
@@ -39,9 +39,8 @@
         <div class="relative hidden lg:block">
           <button type="button" (click)="toggleUserMenu()" [attr.aria-expanded]="isUserMenuOpen()"
                   aria-haspopup="menu"
-                  class="flex cursor-pointer items-center gap-2 rounded-md border border-[var(--color-border)] py-1 pl-1 pr-3
-                         text-sm transition-colors hover:border-[var(--color-primary)]">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-primary)] text-xs font-semibold uppercase text-white">
+                  class="flex cursor-pointer items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm transition-colors hover:bg-[var(--color-canvas)]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-ink)] text-xs font-semibold uppercase text-white">
               {{ user()?.firstName?.charAt(0) }}
             </span>
             <span class="font-medium">{{ user()?.firstName }}</span>
@@ -49,25 +48,28 @@
           </button>
 
           @if (isUserMenuOpen()) {
-            <div role="menu" class="card absolute right-0 mt-2 w-52 overflow-hidden py-1 shadow-[var(--shadow-md)]">
+            <div role="menu" class="card absolute right-0 mt-2 w-56 overflow-hidden p-1.5 shadow-[var(--shadow-md)]">
               @if (user()?.role === 'ROLE_ADMIN') {
-                <a role="menuitem" routerLink="/admin" class="block px-4 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">Panel de administración</a>
+                <a role="menuitem" routerLink="/admin" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">Panel de administración</a>
               }
-              <a role="menuitem" routerLink="/order" class="block px-4 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">Mis órdenes</a>
+              <a role="menuitem" routerLink="/order" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">Mis órdenes</a>
               <button role="menuitem" type="button" (click)="logout()"
-                      class="block w-full cursor-pointer border-t border-[var(--color-border)] px-4 py-2 text-left text-sm text-[var(--color-danger)] hover:bg-[var(--color-canvas)]">
+                      class="mt-1 block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-[var(--color-danger)] hover:bg-[var(--color-canvas)]">
                 Cerrar sesión
               </button>
             </div>
           }
         </div>
       } @else {
-        <a routerLink="/auth/login" class="btn btn-primary hidden no-underline lg:inline-flex !text-white">Iniciar sesión</a>
+        <a routerLink="/auth/login" aria-label="Iniciar sesión"
+           class="rounded-full p-2.5 text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-canvas)]">
+          <i class="pi pi-user text-lg"></i>
+        </a>
       }
 
       <button type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()"
               aria-label="Abrir menú"
-              class="cursor-pointer rounded-md p-2 text-[var(--color-text)] hover:bg-[var(--color-canvas)] lg:hidden">
+              class="cursor-pointer rounded-full p-2.5 text-[var(--color-ink)] hover:bg-[var(--color-canvas)] lg:hidden">
         <i class="pi text-lg" [class.pi-bars]="!mobileMenuOpen()" [class.pi-times]="mobileMenuOpen()"></i>
       </button>
     </div>
@@ -78,19 +80,19 @@
       <ul class="space-y-1">
         @for (link of links; track link.path) {
           <li>
-            <a [routerLink]="link.path" routerLinkActive="!text-[var(--color-primary)] bg-[var(--color-primary-soft)]"
-               class="block rounded-md px-3 py-2 text-base font-medium text-[var(--color-text)] no-underline">
+            <a [routerLink]="link.path" routerLinkActive="!bg-[var(--color-canvas)] !text-[var(--color-ink)]"
+               class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">
               {{ link.label }}
             </a>
           </li>
         }
         @if (isAuthenticated()) {
           @if (user()?.role === 'ROLE_ADMIN') {
-            <li><a routerLink="/admin" class="block rounded-md px-3 py-2 text-base font-medium text-[var(--color-text)] no-underline">Administración</a></li>
+            <li><a routerLink="/admin" class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">Administración</a></li>
           }
-          <li><a routerLink="/order" class="block rounded-md px-3 py-2 text-base font-medium text-[var(--color-text)] no-underline">Mis órdenes</a></li>
+          <li><a routerLink="/order" class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">Mis órdenes</a></li>
           <li>
-            <button type="button" (click)="logout()" class="block w-full cursor-pointer rounded-md px-3 py-2 text-left text-base font-medium text-[var(--color-danger)]">
+            <button type="button" (click)="logout()" class="block w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-base font-medium text-[var(--color-danger)]">
               Cerrar sesión
             </button>
           </li>

@@ -17,7 +17,7 @@ export class CheckoutStateService {
   private notifications = inject(NotificationService);
   private router = inject(Router);
 
-  shippingAddress = signal<string>('');
+  orderForm = signal<OrderFormRequest | null>(null);
   showSuccessModal = signal<boolean>(false);
   isSubmitting = signal<boolean>(false);
 
@@ -26,8 +26,8 @@ export class CheckoutStateService {
 
   isFormValid = computed(() => this.checkoutFormValid() && this.paymentFormValid());
 
-  setShippingAddress(address: string) {
-    this.shippingAddress.set(address);
+  setOrderForm(form: OrderFormRequest) {
+    this.orderForm.set(form);
   }
 
   setCheckoutFormValid(isValid: boolean) {
@@ -44,9 +44,12 @@ export class CheckoutStateService {
   }
 
   createOrderAndPay(paymentRequest: MercadoPagoPaymentRequest, onComplete?: () => void) {
-    const orderRequest: OrderFormRequest = {
-      shippingAddress: this.shippingAddress()
-    };
+    const orderRequest = this.orderForm();
+    if (!orderRequest) {
+      this.router.navigate(['/checkout']);
+      if (onComplete) onComplete();
+      return;
+    }
 
     const checkoutRequest: CheckoutRequest = {
       payment: paymentRequest,

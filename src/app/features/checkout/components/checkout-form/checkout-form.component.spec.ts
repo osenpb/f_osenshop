@@ -7,12 +7,13 @@ import { CheckoutStateService } from '../../../../services/checkout-state.servic
 describe('CheckoutComponent', () => {
   const checkoutState = {
     setCheckoutFormValid: jasmine.createSpy('setCheckoutFormValid'),
-    setShippingAddress: jasmine.createSpy('setShippingAddress'),
+    setOrderForm: jasmine.createSpy('setOrderForm'),
+    orderForm: () => null,
   };
 
   beforeEach(() => {
     checkoutState.setCheckoutFormValid.calls.reset();
-    checkoutState.setShippingAddress.calls.reset();
+    checkoutState.setOrderForm.calls.reset();
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
@@ -33,8 +34,16 @@ describe('CheckoutComponent', () => {
     component.form.controls.shippingAddress.setValue('Av. 1');
     expect(checkoutState.setCheckoutFormValid).toHaveBeenCalledWith(false);
 
-    component.form.controls.shippingAddress.setValue('Av. Siempre Viva 742, Springfield');
+    component.form.patchValue({
+      shippingAddress: 'Av. Siempre Viva 742, Springfield',
+      contactPhone: '987654321',
+      documentType: 'DNI',
+      documentNumber: '12345678',
+      notificationEmail: 'ana@example.com',
+    });
     expect(checkoutState.setCheckoutFormValid).toHaveBeenCalledWith(true);
-    expect(checkoutState.setShippingAddress).toHaveBeenCalledWith('Av. Siempre Viva 742, Springfield');
+    expect(checkoutState.setOrderForm).toHaveBeenCalledWith(
+      jasmine.objectContaining({ shippingAddress: 'Av. Siempre Viva 742, Springfield' })
+    );
   });
 });

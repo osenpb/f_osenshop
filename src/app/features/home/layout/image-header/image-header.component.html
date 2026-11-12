@@ -1,11 +1,19 @@
-<section class="relative isolate flex h-48 items-center overflow-hidden bg-[var(--color-ink)] sm:h-60">
-  <img ngSrc="/img/image-header.jpg" alt="" fill priority class="-z-10 object-cover opacity-50" />
-  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[var(--color-ink)]/80 to-transparent"></div>
+<section class="px-3 pt-1 sm:px-5">
+  <div class="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-ink)] sm:min-h-[34rem]">
+    <img ngSrc="/img/image-header.jpg" alt="" fill priority class="-z-10 object-cover" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
 
-  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
-    <h1 class="text-3xl font-bold !text-white sm:text-5xl">{{ title() }}</h1>
-    @if (subtitle()) {
-      <p class="mt-2 max-w-xl text-sm text-white/80 sm:text-base">{{ subtitle() }}</p>
-    }
+    <div class="flex w-full flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-end sm:p-12">
+      <div>
+        <h1 class="display max-w-2xl text-4xl uppercase !text-white sm:text-6xl">{{ title() }}</h1>
+        @if (subtitle()) {
+          <p class="mt-4 max-w-md text-sm text-white/85 sm:text-base">{{ subtitle() }}</p>
+        }
+      </div>
+      <button type="button" (click)="scrollToCatalog()"
+              class="btn btn-lg shrink-0 bg-white text-[var(--color-ink)] hover:bg-[var(--color-canvas)]">
+        Ver productos <i class="pi pi-arrow-right text-xs"></i>
+      </button>
+    </div>
   </div>
 </section>

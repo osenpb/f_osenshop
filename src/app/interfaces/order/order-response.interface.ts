@@ -25,5 +25,9 @@ export interface OrderResponse {
   status: OrderStatus;
   shippingAddress: string;
   createdAt: Date;
+  contactPhone: string | null;
+  documentType: string | null;
+  documentNumber: string | null;
+  notificationEmail: string | null;
   orderItems: OrderItemResponse[];
 }

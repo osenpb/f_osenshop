@@ -1,32 +1,34 @@
-<app-home-image-header title="Tienda" subtitle="Tecnología seleccionada: audífonos, celulares, teclados y más." />
+<app-home-image-header title="Tecnología seleccionada" subtitle="Audífonos, celulares, teclados y más, con diseño y rendimiento en cada detalle." />
 
-<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-  <div class="grid grid-cols-1 gap-8 lg:grid-cols-4">
+<div class="py-3 sm:py-5">
+  <app-category-tiles />
+</div>
 
-    <aside class="lg:col-span-1" aria-label="Filtros">
+<div id="catalogo" class="mx-auto max-w-[88rem] scroll-mt-20 px-4 pb-16 pt-10 sm:px-6">
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <h2 class="display text-3xl sm:text-5xl">Nuestros <span class="hl">productos</span></h2>
+
+    <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--color-muted)]">
+      <span aria-live="polite">{{ totalElements() }} {{ totalElements() === 1 ? 'producto' : 'productos' }}</span>
+      <label class="flex items-center gap-2">
+        <span class="sr-only sm:not-sr-only">Ordenar por</span>
+        <select [value]="sort()" (change)="onSortChange($any($event.target).value)"
+                class="field !min-h-10 !w-auto !rounded-full !py-1.5">
+          @for (option of sortOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr] lg:gap-10">
+    <aside class="space-y-4" aria-label="Filtros">
+      <app-product-search-by-word />
       <app-category-list />
     </aside>
 
-    <section class="space-y-5 lg:col-span-3">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="sm:w-80">
-          <app-product-search-by-word />
-        </div>
-
-        <div class="flex items-center gap-3 text-sm text-[var(--color-muted)]">
-          <span aria-live="polite">{{ totalElements() }} {{ totalElements() === 1 ? 'producto' : 'productos' }}</span>
-          <label class="flex items-center gap-2">
-            <span class="sr-only sm:not-sr-only">Ordenar por</span>
-            <select [value]="sort()" (change)="onSortChange($any($event.target).value)"
-                    class="rounded-md border border-[var(--color-border)] bg-white px-2 py-1.5 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none">
-              @for (option of sortOptions; track option.value) {
-                <option [value]="option.value">{{ option.label }}</option>
-              }
-            </select>
-          </label>
-        </div>
-      </div>
-
+    <section>
       <app-home-product-list />
     </section>
   </div>

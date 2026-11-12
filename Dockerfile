@@ -1,13 +1,15 @@
 # Stage 1: Build the application
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# production (por defecto, API en Railway) | docker (API por proxy de nginx en el mismo origen)
+ARG BUILD_CONFIG=production
+RUN npm run build -- --configuration ${BUILD_CONFIG}
 
 # Stage 2: Serve with nginx
-FROM nginx:1.25-alpine
+FROM nginx:stable-alpine
 COPY --from=build /app/dist/osenshop/browser /usr/share/nginx/html
 
 # Copia la config de nginx

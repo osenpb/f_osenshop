@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
+import { CategoryTilesComponent } from "../../components/category-tiles/category-tiles.component";
 import { CategoryListComponent } from "../../components/category-list/category-list.component";
 import { NewsletterFormComponent } from "../../components/newsletter-form/newsletter-form.component";
 import { ImageHeaderComponent } from "../../layout/image-header/image-header.component";
@@ -10,7 +11,7 @@ import { ProductService, ProductSort } from '../../../../services/product.servic
 
 @Component({
   selector: 'app-home-page',
-  imports: [ProductListComponent, CategoryListComponent, NewsletterFormComponent, ImageHeaderComponent, SearchByWordComponent],
+  imports: [ProductListComponent, CategoryListComponent, CategoryTilesComponent, NewsletterFormComponent, ImageHeaderComponent, SearchByWordComponent],
   templateUrl: './home-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -75,10 +75,17 @@ export class AuthService {
         map(response => response.user),
         tap(user => this.setAuthentication(user)),
         map(() => true),
-        catchError(() => {
-          this.logoutLocal();
-          return of(false);
-        })
+        // El access token (30 min) puede haber expirado aunque el refresh token siga vigente:
+        // se intenta renovar antes de dar la sesión por perdida.
+        catchError(() =>
+          this.refreshToken().pipe(
+            map(() => true),
+            catchError(() => {
+              this.logoutLocal();
+              return of(false);
+            })
+          )
+        )
       );
   }
 

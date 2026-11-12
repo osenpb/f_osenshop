@@ -4,10 +4,11 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
 import { UserResponse } from '../../interfaces/auth/user-response.interface';
-import { catchError, switchMap, throwError, BehaviorSubject, filter, take } from 'rxjs';
+import { Observable, catchError, finalize, shareReplay, switchMap, throwError } from 'rxjs';
 
-let isRefreshing = false;
-const refreshTokenSubject = new BehaviorSubject<UserResponse | null>(null);
+// Renovación en curso, compartida por todas las peticiones que reciban un 401 mientras tanto.
+// Si falla, el error llega a todas (antes las que esperaban se quedaban colgadas).
+let refresh$: Observable<UserResponse> | null = null;
 
 const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout', '/auth/check-status'];
 
@@ -20,33 +21,22 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
 
-      if (isRefreshing) {
-        return refreshTokenSubject.pipe(
-          filter((user): user is UserResponse => user !== null),
-          take(1),
-          switchMap(() => next(req))
+      if (!refresh$) {
+        const authService = injector.get(AuthService);
+        refresh$ = authService.refreshToken().pipe(
+          catchError((refreshError) => {
+            authService.logoutLocal();
+            const router = injector.get(Router);
+            injector.get(NotificationService).error('Tu sesión expiró. Inicia sesión nuevamente.');
+            router.navigate(['/auth/login'], { queryParams: { returnUrl: router.url } });
+            return throwError(() => refreshError);
+          }),
+          finalize(() => (refresh$ = null)),
+          shareReplay({ bufferSize: 1, refCount: false })
         );
       }
 
-      isRefreshing = true;
-      refreshTokenSubject.next(null);
-      const authService = injector.get(AuthService);
-
-      return authService.refreshToken().pipe(
-        switchMap((user) => {
-          isRefreshing = false;
-          refreshTokenSubject.next(user);
-          return next(req);
-        }),
-        catchError((refreshError) => {
-          isRefreshing = false;
-          authService.logoutLocal();
-          const router = injector.get(Router);
-          injector.get(NotificationService).error('Tu sesión expiró. Inicia sesión nuevamente.');
-          router.navigate(['/auth/login'], { queryParams: { returnUrl: router.url } });
-          return throwError(() => refreshError);
-        })
-      );
+      return refresh$.pipe(switchMap(() => next(req)));
     })
   );
 };

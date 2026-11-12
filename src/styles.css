@@ -2,8 +2,9 @@
 @import "primeicons/primeicons.css";
 
 /*
- * Sistema de diseño de OsenShop (estilo editorial / WordPress):
- * fondo claro, tipografía legible, un solo color de acento y sombras suaves.
+ * Sistema de diseño de OsenShop (estilo tienda moderna tipo Shopify):
+ * fondo blanco, imágenes protagonistas, tarjetas sin borde, esquinas amplias,
+ * un solo color de acento y sombras casi imperceptibles.
  * Los tokens se declaran con `static` para que existan como variables CSS
  * aunque ninguna utilidad de Tailwind las use directamente.
  */
@@ -19,14 +20,19 @@
   --color-border: #dcdcde;
   --color-surface: #ffffff;
   --color-canvas: #f6f7f7;
+  --color-tile: #f7f7f7;
+  --color-frame: #131313;
+  --color-accent-line: #f3cdb4;
   --color-success: #00a32a;
   --color-danger: #d63638;
   --color-warning: #dba617;
 
-  --radius: 0.5rem;
-  --radius-lg: 0.75rem;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.1);
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-sheet: 2rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 10px 30px -8px rgb(0 0 0 / 0.14);
   --header-height: 4rem;
 }
 
@@ -37,18 +43,22 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: var(--color-canvas);
+  background-color: var(--color-frame);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  color: var(--color-ink);
-  letter-spacing: -0.01em;
-}
+/* En @layer base para que las utilidades de Tailwind (text-*, !text-*) puedan sobrescribirlas */
+@layer base {
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
 
-a {
-  color: var(--color-primary);
+  a {
+    color: var(--color-primary);
+  }
 }
 
 :focus-visible {
@@ -60,10 +70,10 @@ a {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-canvas);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c3c4c7;
+  background: #cfd0d3;
   border-radius: 5px;
 }
 
@@ -80,33 +90,55 @@ a {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: var(--radius);
-    padding: 0.5rem 1rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    padding: 0.5rem 1.5rem;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.25rem;
     cursor: pointer;
-    transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms;
+    transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms, transform 100ms;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
   }
   .btn:disabled {
     cursor: not-allowed;
     opacity: 0.55;
   }
   .btn-primary {
-    background-color: var(--color-primary);
+    background-color: #151515;
     color: #fff;
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--color-primary-hover);
+    background-color: var(--color-primary);
   }
   .btn-outline {
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
   }
   .btn-outline:hover:not(:disabled) {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    background-color: var(--color-ink);
+    color: #fff;
+  }
+  .btn-lg {
+    min-height: 3.25rem;
+    padding: 0.75rem 2rem;
+    font-size: 0.9375rem;
+  }
+  /* Titular con subrayado de acento a mano alzada */
+  .hl {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C 20 1, 40 7, 60 4 S 100 2, 119 5' fill='none' stroke='%23f3cdb4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.35em;
+    padding-bottom: 0.2em;
+  }
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
   }
   .btn-danger {
     background-color: var(--color-danger);
@@ -116,17 +148,37 @@ a {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
   }
   .widget-title {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.9375rem;
+    font-weight: 700;
     color: var(--color-ink);
-    padding-bottom: 0.5rem;
     margin-bottom: 0.75rem;
-    border-bottom: 2px solid var(--color-primary);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text);
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(34 113 177 / 0.15);
   }
 }
 

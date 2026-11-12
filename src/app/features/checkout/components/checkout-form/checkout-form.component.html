@@ -1,19 +1,60 @@
-<div class="card p-6">
+<div class="card p-6" [formGroup]="form">
   <h2 class="widget-title">1. Datos personales</h2>
-  <div class="grid grid-cols-1 gap-6 text-sm md:grid-cols-2">
+
+  <div class="grid grid-cols-1 gap-5 text-sm md:grid-cols-2">
     @if (user()) {
       <div>
         <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Nombre</p>
         <p class="text-base font-medium">{{ user()!.firstName }} {{ user()!.lastName }}</p>
       </div>
       <div>
-        <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Correo</p>
+        <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Correo de la cuenta</p>
         <p class="text-base font-medium">{{ user()!.email }}</p>
       </div>
     } @else {
       <div class="skeleton h-12"></div>
       <div class="skeleton h-12"></div>
     }
+
+    <div>
+      <label for="document-type" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Tipo de documento</label>
+      <select id="document-type" formControlName="documentType" class="field mt-1">
+        @for (type of documentTypes; track type) {
+          <option [value]="type">{{ documentTypeLabels[type] }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="document-number" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Número de documento</label>
+      <input id="document-number" type="text" formControlName="documentNumber" inputmode="numeric" autocomplete="off"
+             [attr.aria-invalid]="showError('documentNumber')" class="field mt-1" />
+      @if (showError('documentNumber')) {
+        <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">
+          {{ form.controls.documentType.value === 'DNI' ? 'El DNI debe tener 8 dígitos' : 'Ingresa entre 6 y 12 letras o números' }}
+        </p>
+      }
+    </div>
+
+    <div>
+      <label for="contact-phone" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Teléfono de contacto</label>
+      <input id="contact-phone" type="tel" formControlName="contactPhone" autocomplete="tel" placeholder="987 654 321"
+             [attr.aria-invalid]="showError('contactPhone')" class="field mt-1" />
+      @if (showError('contactPhone')) {
+        <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">Ingresa un teléfono válido (7 a 15 dígitos)</p>
+      }
+    </div>
+
+    <div>
+      <label for="notification-email" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Correo para notificaciones</label>
+      <input id="notification-email" type="email" formControlName="notificationEmail" autocomplete="email"
+             [attr.aria-invalid]="showError('notificationEmail')" class="field mt-1" />
+      @if (showError('notificationEmail')) {
+        <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">Ingresa un correo válido</p>
+      } @else {
+        <p class="mt-1 text-xs text-[var(--color-muted)]">Aquí te avisaremos del estado de tu pedido</p>
+      }
+    </div>
   </div>
 </div>
 
@@ -26,7 +67,7 @@
             class="w-full resize-none rounded-md border border-[var(--color-border)] bg-white p-3 text-sm
                    placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"></textarea>
 
-  @if (form.controls.shippingAddress.touched && form.controls.shippingAddress.invalid) {
+  @if (showError('shippingAddress')) {
     <p class="mt-2 text-sm text-[var(--color-danger)]" role="alert">
       Ingresa una dirección de al menos 10 caracteres para el envío
     </p>

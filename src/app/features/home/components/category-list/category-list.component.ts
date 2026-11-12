@@ -1,8 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { CategoryService } from '../../../../services/category.service';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { ProductService } from '../../../../services/product.service';
-import { CategoryResponse } from '../../../product/interfaces/category-response.interface';
 
 @Component({
   selector: 'app-category-list',
@@ -12,15 +9,8 @@ import { CategoryResponse } from '../../../product/interfaces/category-response.
 })
 export class CategoryListComponent {
 
-  private categoryService = inject(CategoryService);
   private productService = inject(ProductService);
 
-  categoriesResource = rxResource<CategoryResponse[], void>({
-    stream: () => this.categoryService.getAllCategories(),
-  });
-
-  categories = computed(() => this.categoriesResource.value() ?? []);
-  selectedCategoryId = this.productService.categoryId;
   hasActiveFilters = this.productService.hasActiveFilters;
 
   minPrice = signal<string>('');
@@ -33,10 +23,6 @@ export class CategoryListComponent {
       this.minPrice.set(min === null ? '' : String(min));
       this.maxPrice.set(max === null ? '' : String(max));
     });
-  }
-
-  selectCategory(id: number | null) {
-    this.productService.setCategory(id);
   }
 
   applyPrice() {

@@ -12,4 +12,8 @@ export class ImageHeaderComponent {
   title = input<string>('Tienda');
   subtitle = input<string>('');
 
+  scrollToCatalog(): void {
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
 }

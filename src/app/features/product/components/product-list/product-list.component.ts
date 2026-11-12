@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { ProductService } from '../../../../services/product.service';
+import { smoothScrollToElement } from '../../../../shared/utils/smooth-scroll';
 
 @Component({
   selector: 'app-home-product-list',
@@ -46,7 +47,11 @@ export class ProductListComponent {
 
   goTo(page: number) {
     this.page.set(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  scrollToCatalogStart() {
+    const catalog = document.getElementById('catalogo');
+    if (catalog) smoothScrollToElement(catalog);
   }
 
   clearFilters() {

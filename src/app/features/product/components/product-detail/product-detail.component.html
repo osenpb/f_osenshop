@@ -1,4 +1,4 @@
-<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+<section class="mx-auto max-w-[88rem] px-4 py-8 sm:px-6">
 
   <nav aria-label="Ruta de navegación" class="mb-6 text-sm text-[var(--color-muted)]">
     <ol class="flex flex-wrap items-center gap-2">
@@ -23,16 +23,16 @@
       </div>
     </div>
   } @else if (product(); as p) {
-    <div class="card grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
 
-      <div class="aspect-square overflow-hidden rounded-[var(--radius)] bg-[var(--color-canvas)]">
+      <div class="aspect-square overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-tile)] p-6 sm:p-10">
         <img [src]="p.imageUrl" [alt]="p.name" width="640" height="640" decoding="async"
-             class="h-full w-full object-cover" />
+             class="h-full w-full object-contain mix-blend-multiply" />
       </div>
 
       <div class="flex flex-col">
         <div class="mb-3 flex flex-wrap items-center gap-3">
-          <span class="rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-medium text-[var(--color-primary)]">
+          <span class="badge bg-[var(--color-tile)] !px-3 !py-1.5 text-[var(--color-ink)]">
             {{ p.category.name }}
           </span>
           @if (p.stock > 0) {
@@ -45,13 +45,22 @@
           }
         </div>
 
-        <h1 class="text-3xl font-bold leading-tight">{{ p.name }}</h1>
-        <p class="mt-3 text-3xl font-semibold text-[var(--color-ink)]">S/ {{ p.price | number:'1.2-2' }}</p>
+        <h1 class="display text-3xl sm:text-5xl">{{ p.name }}</h1>
+        <p class="mt-3 text-2xl font-semibold text-[var(--color-ink)]">S/ {{ p.price | number:'1.2-2' }}</p>
 
         <div class="my-6 border-t border-[var(--color-border)]"></div>
 
-        <h2 class="widget-title !border-b-0 !pb-0">Descripción</h2>
+        <h2 class="widget-title">Descripción</h2>
         <p class="max-w-prose text-sm leading-relaxed text-[var(--color-muted)]">{{ p.description }}</p>
+
+        @if (p.stock > 0 && p.stock <= 10) {
+          <div class="mt-6" role="status">
+            <p class="mb-2 text-sm font-medium text-[var(--color-ink)]">¡Date prisa, quedan solo {{ p.stock }} unidades!</p>
+            <div class="h-1.5 overflow-hidden rounded-full bg-[var(--color-border)]">
+              <div class="h-full rounded-full bg-[var(--color-ink)]" [style.width.%]="p.stock * 10"></div>
+            </div>
+          </div>
+        }
 
         <div class="mt-8">
           @if (p.stock <= 0) {
@@ -61,38 +70,38 @@
               <p class="mb-3 text-sm text-[var(--color-muted)]">Ya tienes {{ productQuantityInCart() }} en tu carrito.</p>
             }
             <div class="flex flex-wrap items-center gap-4">
-              <div class="flex items-center rounded-md border border-[var(--color-border)]" role="group" aria-label="Cantidad">
+              <div class="flex items-center rounded-[var(--radius)] border border-[var(--color-border)]" role="group" aria-label="Cantidad">
                 <button type="button" (click)="decrease()" [disabled]="quantity() <= 1" aria-label="Disminuir cantidad"
-                        class="h-10 w-10 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">−</button>
+                        class="h-12 w-11 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">−</button>
                 <input #qty type="number" min="1" [max]="remainingStock()" [value]="quantity()"
                        (input)="setQuantity(qty.valueAsNumber)" aria-label="Cantidad a agregar"
                        class="w-12 border-0 bg-transparent text-center text-sm font-semibold focus:outline-none" />
                 <button type="button" (click)="increase()" [disabled]="quantity() >= remainingStock()" aria-label="Aumentar cantidad"
-                        class="h-10 w-10 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">+</button>
+                        class="h-12 w-11 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">+</button>
               </div>
 
               <button type="button" (click)="addToCart()" [disabled]="isAddingToCart() || !canAddSelectedQuantity()"
-                      class="btn btn-primary !px-6 !py-2.5">
+                      class="btn btn-primary btn-lg flex-1">
                 @if (isAddingToCart()) {
                   <i class="pi pi-spin pi-spinner"></i> Agregando…
                 } @else if (remainingStock() === 0) {
                   Stock máximo en tu carrito
                 } @else {
-                  <i class="pi pi-shopping-cart"></i> Agregar al carrito
+                  Agregar al carrito · S/ {{ p.price * quantity() | number:'1.2-2' }}
                 }
               </button>
             </div>
           } @else {
-            <div class="rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-canvas)] p-4 text-sm">
+            <div class="rounded-[var(--radius)] bg-[var(--color-tile)] p-4 text-sm">
               <i class="pi pi-lock mr-2 text-[var(--color-muted)]"></i>
               <a routerLink="/auth/login">Inicia sesión</a> para agregar este producto al carrito.
             </div>
           }
         </div>
 
-        <ul class="mt-8 grid grid-cols-1 gap-3 text-sm text-[var(--color-muted)] sm:grid-cols-2">
-          <li class="flex items-center gap-2"><i class="pi pi-truck"></i> Envío a todo el país</li>
-          <li class="flex items-center gap-2"><i class="pi pi-shield"></i> Garantía de autenticidad</li>
+        <ul class="mt-8 grid grid-cols-1 gap-3 border-t border-[var(--color-border)] pt-6 text-sm text-[var(--color-muted)] sm:grid-cols-2">
+          <li class="flex items-center gap-3 rounded-[var(--radius)] bg-[var(--color-tile)] px-4 py-3"><i class="pi pi-truck"></i> Envío a todo el país</li>
+          <li class="flex items-center gap-3 rounded-[var(--radius)] bg-[var(--color-tile)] px-4 py-3"><i class="pi pi-shield"></i> Garantía de autenticidad</li>
         </ul>
       </div>
     </div>

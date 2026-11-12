@@ -1,55 +1,20 @@
-<div class="space-y-6">
+<div class="space-y-4">
 
-  <section class="card p-5" aria-labelledby="widget-categories">
-    <h2 id="widget-categories" class="widget-title">Categorías</h2>
-
-    @if (categoriesResource.isLoading()) {
-      <div class="space-y-2" aria-hidden="true">
-        @for (n of [1, 2, 3, 4]; track n) {
-          <div class="skeleton h-5 w-full"></div>
-        }
-      </div>
-    } @else {
-      <ul class="space-y-1 text-sm">
-        <li>
-          <button type="button" (click)="selectCategory(null)"
-                  class="flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-left transition-colors hover:bg-[var(--color-canvas)]"
-                  [class.font-semibold]="selectedCategoryId() === null"
-                  [class.text-[var(--color-primary)]]="selectedCategoryId() === null"
-                  [attr.aria-pressed]="selectedCategoryId() === null">
-            Todos los productos
-          </button>
-        </li>
-        @for (category of categories(); track category.id) {
-          <li>
-            <button type="button" (click)="selectCategory(category.id)"
-                    class="flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-left transition-colors hover:bg-[var(--color-canvas)]"
-                    [class.font-semibold]="selectedCategoryId() === category.id"
-                    [class.text-[var(--color-primary)]]="selectedCategoryId() === category.id"
-                    [attr.aria-pressed]="selectedCategoryId() === category.id">
-              {{ category.name }}
-            </button>
-          </li>
-        }
-      </ul>
-    }
-  </section>
-
-  <section class="card p-5" aria-labelledby="widget-price">
-    <h2 id="widget-price" class="widget-title">Precio</h2>
+  <section aria-labelledby="widget-price">
+    <h2 id="widget-price" class="widget-title">Filtrar por precio</h2>
     <form class="space-y-3" (submit)="$event.preventDefault(); applyPrice()">
       <div class="grid grid-cols-2 gap-2">
         <label class="text-xs text-[var(--color-muted)]">
           Mínimo
           <input type="number" min="0" inputmode="decimal" placeholder="S/ 0"
                  [value]="minPrice()" (input)="minPrice.set($any($event.target).value)"
-                 class="mt-1 w-full rounded-md border border-[var(--color-border)] px-2 py-1.5 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none" />
+                 class="field mt-1" />
         </label>
         <label class="text-xs text-[var(--color-muted)]">
           Máximo
           <input type="number" min="0" inputmode="decimal" placeholder="S/ ∞"
                  [value]="maxPrice()" (input)="maxPrice.set($any($event.target).value)"
-                 class="mt-1 w-full rounded-md border border-[var(--color-border)] px-2 py-1.5 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none" />
+                 class="field mt-1" />
         </label>
       </div>
       <button type="submit" class="btn btn-outline w-full">Filtrar</button>

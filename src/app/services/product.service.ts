@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -61,8 +61,13 @@ export class ProductService {
   });
 
   // === ESTADO DERIVADO ===
-  readonly products = computed<ProductResponse[]>(() => this.productResource.value()?.content ?? []);
-  readonly pageInfo = computed<PageInfo>(() => this.productResource.value()?.page ?? EMPTY_PAGE);
+  private readonly lastPage = linkedSignal<PageResponse<ProductResponse> | undefined, PageResponse<ProductResponse> | undefined>({
+    source: () => this.productResource.value(),
+    computation: (value, previous) => value ?? previous?.value,
+  });
+
+  readonly products = computed<ProductResponse[]>(() => this.lastPage()?.content ?? []);
+  readonly pageInfo = computed<PageInfo>(() => this.lastPage()?.page ?? EMPTY_PAGE);
   readonly isLoading = this.productResource.isLoading;
   readonly error = this.productResource.error;
 
