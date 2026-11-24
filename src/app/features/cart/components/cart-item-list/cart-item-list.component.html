@@ -6,8 +6,8 @@
 
       <a [routerLink]="['/home/product/detail', item.productResponse.id]"
          class="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-[var(--color-canvas)]">
-        <img [src]="item.productResponse.imageUrl" [alt]="item.productResponse.name"
-             width="80" height="80" loading="lazy" class="h-full w-full object-cover" />
+        <img [src]="item.productResponse.imageUrl" [attr.srcset]="item.productResponse.imageUrl | imageSrcset" sizes="80px"
+             [alt]="item.productResponse.name" width="80" height="80" loading="lazy" class="h-full w-full object-cover" />
       </a>
 
       <div class="min-w-0 flex-1">

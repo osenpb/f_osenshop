@@ -128,8 +128,8 @@ export class AdminDashboardComponent {
       },
     },
     scales: {
-      x: { ticks: { color: '#71717a', maxTicksLimit: 8 }, grid: { display: false } },
-      y: { beginAtZero: true, ticks: { color: '#71717a' }, grid: { color: '#27272a' } },
+      x: { ticks: { color: '#646970', maxTicksLimit: 8 }, grid: { display: false } },
+      y: { beginAtZero: true, ticks: { color: '#646970' }, grid: { color: '#e5e7eb' } },
     },
   };
 
@@ -138,7 +138,7 @@ export class AdminDashboardComponent {
     datasets: [{
       data: this.statusCounts().map(item => item.count),
       backgroundColor: this.statusCounts().map(item => STATUS_COLORS[item.status]),
-      borderColor: '#18181b',
+      borderColor: '#ffffff',
       borderWidth: 3,
     }],
   }));

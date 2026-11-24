@@ -4,10 +4,12 @@ import { RouterLink } from '@angular/router';
 import { ProductResponse } from '../../interfaces/product-response.interface';
 import { AuthService } from '../../../../services/auth.service';
 import { CartService } from '../../../../services/cart.service';
+import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+
 
 @Component({
   selector: 'app-product-card',
-  imports: [DecimalPipe, RouterLink],
+  imports: [ImageSrcsetPipe, DecimalPipe, RouterLink],
   templateUrl: './product-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

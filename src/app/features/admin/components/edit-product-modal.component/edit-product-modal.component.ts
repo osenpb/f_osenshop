@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoryService } from '../../../../services/category.service';
 import { NotificationService } from '../../../../services/notification.service';
 import { ChangeDetectionStrategy, Component, inject, input, output, computed, signal, effect } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ProductResponse } from '../../../product/interfaces/product-response.interface';
 import { CategoryResponse } from '../../../product/interfaces/category-response.interface';
@@ -29,13 +30,16 @@ export class EditProductModalComponent {
   mode = input<'edit' | 'add'>('edit');
   saved = output<void>();
 
+  submitted = signal(false);
+  isSaving = signal(false);
+
 
   editForm = this.fb.nonNullable.group({
     name: ['', Validators.required],
     imageUrl: ['', Validators.required],
     categoryId: [0, Validators.required],
-    price: [0, Validators.required],
-    stock: [0, Validators.required],
+    price: [0, [Validators.required, Validators.min(0.01)]],
+    stock: [0, [Validators.required, Validators.min(0)]],
     description: ['', Validators.required],
     isActive: [true, Validators.required],
   });
@@ -102,10 +106,12 @@ export class EditProductModalComponent {
   });
 
   onSave() {
+    this.submitted.set(true);
     if (this.editForm.invalid) {
       this.editForm.markAllAsTouched();
       return;
     }
+    this.isSaving.set(true);
     const editFormControls = this.editForm.controls;
 
     if (this.mode() === 'add') {
@@ -122,12 +128,14 @@ export class EditProductModalComponent {
       this.productService
         .createProduct(payload)
         .subscribe({
-          next: (response) => {
+          next: () => {
+            this.isSaving.set(false);
             this.closeModal();
             this.saved.emit();
           },
-          error: (err) => {
-            this.notificationService.error('Error al crear el producto. Por favor, inténtalo de nuevo.');
+          error: (err: HttpErrorResponse) => {
+            this.isSaving.set(false);
+            this.notificationService.error(this.errorMessage(err, 'Error al crear el producto. Por favor, inténtalo de nuevo.'));
           },
         });
     } else {
@@ -146,17 +154,29 @@ export class EditProductModalComponent {
         .updateProduct(this.productId(), payload)
         .subscribe({
           next: () => {
+            this.isSaving.set(false);
             this.closeModal();
             this.saved.emit();
           },
-          error: (err) => {
-            this.notificationService.error('Error al actualizar el producto. Por favor, inténtalo de nuevo.');
+          error: (err: HttpErrorResponse) => {
+            this.isSaving.set(false);
+            const conflict = err.status === 409
+              ? 'El producto fue modificado por otra persona. Cierra el formulario y vuelve a abrirlo.'
+              : null;
+            this.notificationService.error(conflict ?? this.errorMessage(err, 'Error al actualizar el producto. Por favor, inténtalo de nuevo.'));
           },
         });
     }
   }
 
+  private errorMessage(err: HttpErrorResponse, fallback: string): string {
+    const detail = (err.error as { detail?: string; message?: string } | null)?.detail
+      ?? (err.error as { message?: string } | null)?.message;
+    return typeof detail === 'string' && detail.length > 0 ? detail : fallback;
+  }
+
   closeModal() {
+    this.submitted.set(false);
     this.close.emit();
   }
 }

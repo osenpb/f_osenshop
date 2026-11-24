@@ -1,23 +1,23 @@
 @if (open()) {
-<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
+<div (keydown.escape)="closeModal()" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 transition-opacity">
 
-  <div class="bg-zinc-950 border border-zinc-800 w-full max-w-2xl rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden transform transition-all max-h-[90vh] overflow-y-auto">
+  <div role="dialog" aria-modal="true" aria-labelledby="product-modal-title" class="bg-white border border-[var(--color-border)] w-full max-w-2xl rounded-3xl shadow-xl overflow-hidden transform transition-all max-h-[90vh] overflow-y-auto">
 
-    <div class="px-8 py-6 border-b border-zinc-900 flex justify-between items-center bg-zinc-900/20">
+    <div class="px-8 py-6 border-b border-[var(--color-border)] flex justify-between items-center bg-[var(--color-canvas)]">
       <div>
-        <h2 class="text-xl font-bold text-white uppercase italic tracking-tighter">
+        <h2 id="product-modal-title" class="text-xl font-bold text-[var(--color-ink)] tracking-tighter">
           @if (mode() === 'add') {
-            Agregar <span class="text-zinc-500 font-light">Producto</span>
+            Agregar <span class="text-[var(--color-muted)] font-light">Producto</span>
           } @else {
-            Editar <span class="text-zinc-500 font-light">Producto</span>
+            Editar <span class="text-[var(--color-muted)] font-light">Producto</span>
           }
         </h2>
         @if (mode() === 'edit') {
-          <p class="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Ref ID: #{{ product()?.id }}</p>
+          <p class="text-[10px] text-[var(--color-muted)] uppercase tracking-widest mt-1">Ref ID: #{{ product()?.id }}</p>
         }
       </div>
-      <button (click)="closeModal()" class="text-zinc-500 hover:text-white transition-colors p-2">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <button type="button" (click)="closeModal()" aria-label="Cerrar" class="text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors p-2">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -25,13 +25,13 @@
 
     <form [formGroup]="editForm" (ngSubmit)="onSave()" class="p-8 space-y-6">
 
-      <div class="flex flex-col md:flex-row gap-6 p-4 bg-zinc-900/20 border border-zinc-800 rounded-2xl">
-        <div class="w-full md:w-32 h-32 bg-black border border-zinc-800 rounded-xl overflow-hidden shrink-0 relative group">
+      <div class="flex flex-col md:flex-row gap-6 p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-2xl">
+        <div class="w-full md:w-32 h-32 bg-white border border-[var(--color-border)] rounded-xl overflow-hidden shrink-0 relative group">
           @if (editForm.get('imageUrl')?.value) {
             <img [src]="editForm.get('imageUrl')?.value" alt="Preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
           } @else {
             <div class="w-full h-full flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-zinc-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-[var(--color-border)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
@@ -39,32 +39,35 @@
         </div>
 
         <div class="flex-1 space-y-1.5 text-left">
-          <label class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Ruta o URL de Imagen</label>
+          <label for="product-image" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] ml-1">Ruta o URL de Imagen</label>
           <input
             type="text"
             formControlName="imageUrl"
+            id="product-image"
             placeholder="/img/products/celulares/modelo.jpg"
-            class="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-xs font-mono text-zinc-400 placeholder-zinc-700 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all"
+            class="w-full bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-xs font-mono text-[var(--color-muted)] placeholder:text-[var(--color-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] transition-all"
           >
-          <p class="text-[9px] text-zinc-600 italic mt-1">* Usa una ruta local (/img/products/...) o un enlace directo público.</p>
+          <p class="text-[9px] text-[var(--color-muted)] mt-1">* Usa una ruta local (/img/products/...) o un enlace directo público.</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="space-y-1.5 text-left">
-          <label class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Nombre del producto</label>
+          <label for="product-name" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] ml-1">Nombre del producto</label>
           <input
             type="text"
             formControlName="name"
-            class="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 placeholder-zinc-700 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all"
+            id="product-name"
+            class="w-full bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] transition-all"
           >
         </div>
 
         <div class="space-y-1.5 text-left">
-          <label class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Categoría</label>
+          <label for="product-category" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] ml-1">Categoría</label>
           <select
             formControlName="categoryId"
-            class="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all appearance-none"
+            id="product-category"
+            class="w-full bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm text-[var(--color-text)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] transition-all appearance-none"
           >
             @for (cat of categories(); track cat.id) {
               <option [value]="cat.id">{{ cat.name }}</option>
@@ -73,59 +76,74 @@
         </div>
 
         <div class="space-y-1.5 text-left">
-          <label class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Precio ($)</label>
+          <label for="product-price" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] ml-1">Precio (S/)</label>
           <input
             type="number"
             formControlName="price"
-            class="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all"
+            min="0.01"
+            step="0.01"
+            id="product-price"
+            class="w-full bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm text-[var(--color-text)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] transition-all"
           >
         </div>
 
         <div class="space-y-1.5 text-left">
-          <label class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Cantidad en Stock</label>
+          <label for="product-stock" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] ml-1">Cantidad en Stock</label>
           <input
             type="number"
             formControlName="stock"
-            class="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all"
+            min="0"
+            step="1"
+            id="product-stock"
+            class="w-full bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm text-[var(--color-text)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] transition-all"
           >
         </div>
       </div>
 
       <div class="space-y-1.5 text-left">
-        <label class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Descripción</label>
+        <label for="product-description" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] ml-1">Descripción</label>
         <textarea
           formControlName="description"
+            id="product-description"
           rows="3"
-          class="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all resize-none"
+          class="w-full bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm text-[var(--color-text)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] transition-all resize-none"
         ></textarea>
       </div>
 
-      <div class="flex items-center justify-between p-4 bg-zinc-900/30 border border-zinc-800 rounded-2xl">
+      <div class="flex items-center justify-between p-4 bg-white border border-[var(--color-border)] rounded-2xl">
         <div>
-          <p class="text-xs font-bold text-zinc-300 uppercase tracking-tighter">Estado de Visibilidad</p>
-          <p class="text-[10px] text-zinc-600 uppercase tracking-tighter">Define si el producto aparece en la tienda</p>
+          <p class="text-xs font-bold text-[var(--color-text)] uppercase tracking-tighter">Estado de Visibilidad</p>
+          <p class="text-[10px] text-[var(--color-muted)] uppercase tracking-tighter">Define si el producto aparece en la tienda</p>
         </div>
         <label class="relative inline-flex items-center cursor-pointer">
           <input
             type="checkbox"
             formControlName="isActive"
+            aria-label="Producto visible en la tienda"
             class="sr-only peer"
             >
-          <div class="w-11 h-6 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-zinc-400 after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-white peer-checked:after:bg-black"></div>
+          <div class="w-11 h-6 bg-[var(--color-border)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[var(--color-border)] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-primary)] peer-checked:after:bg-white"></div>
         </label>
       </div>
 
-      <div class="flex items-center justify-end gap-4 pt-4 border-t border-zinc-900">
+      @if (submitted() && editForm.invalid) {
+        <p class="text-sm text-[var(--color-danger)]" role="alert">
+          Completa todos los campos: el precio debe ser mayor que 0 y el stock no puede ser negativo.
+        </p>
+      }
+
+      <div class="flex items-center justify-end gap-4 pt-4 border-t border-[var(--color-border)]">
         <button
           type="button"
           (click)="closeModal()"
-          class="px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 hover:text-white transition-colors"
+          class="px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors"
         >
           Cancelar
         </button>
         <button
           type="submit"
-          class="bg-white text-black px-10 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-zinc-200 transition-all shadow-[0_10px_20px_rgba(255,255,255,0.05)] active:scale-95"
+          [disabled]="isSaving()"
+          class="bg-[#151515] text-white px-10 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[var(--color-primary)] transition-all active:scale-95"
         >
           @if (mode() === 'add') {
             Crear Producto

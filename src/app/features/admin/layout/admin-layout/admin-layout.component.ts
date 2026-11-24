@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { AdminSidebarComponent } from './components/admin-sidebar/admin-sidebar.component';
 import { RouterOutlet } from '@angular/router';
-import { NavBarComponent } from "../../../home/layout/navbar/navbar.component";
 
 @Component({
   selector: 'app-layout.component',
@@ -9,4 +8,6 @@ import { NavBarComponent } from "../../../home/layout/navbar/navbar.component";
   templateUrl: './admin-layout.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AdminLayoutComponent { }
+export class AdminLayoutComponent {
+  menuOpen = signal(false);
+}

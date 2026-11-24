@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, model } from '@angular/core';
 import { AuthService } from '../../../../../../services/auth.service';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -16,34 +16,14 @@ export class AdminSidebarComponent {
     this.authService.logout();
   }
 
-  // === UI STATE ===
-
-  // Sidebar visible (mobile)
-  readonly sidebarOpen = signal(false);
-
-  // Dropdowns
-  readonly productsOpen = signal(false);
-  readonly categoriesOpen = signal(false);
-
-  // === ACTIONS ===
+  // Visible en pantallas estrechas; lo abre la barra superior del layout
+  readonly sidebarOpen = model(false);
 
   toggleSidebar() {
     this.sidebarOpen.update(v => !v);
   }
 
-  toggleProducts() {
-    this.productsOpen.update(v => !v);
-  }
-
-  toggleCategories() {
-    this.categoriesOpen.update(v => !v);
-  }
-
-  // Optional helpers (si luego quieres cerrar al navegar)
   closeSidebar() {
     this.sidebarOpen.set(false);
   }
-
-
-
 }

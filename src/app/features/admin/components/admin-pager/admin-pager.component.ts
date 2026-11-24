@@ -4,15 +4,15 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
   selector: 'app-admin-pager',
   template: `
     @if (totalPages() > 1) {
-      <nav class="mt-6 flex items-center justify-between text-xs text-zinc-400" aria-label="Paginación">
+      <nav class="mt-6 flex items-center justify-between text-xs text-[var(--color-muted)]" aria-label="Paginación">
         <span>{{ totalElements() }} registros · página {{ page() + 1 }} de {{ totalPages() }}</span>
         <div class="flex gap-2">
           <button type="button" (click)="pageChange.emit(page() - 1)" [disabled]="!hasPrevious()"
-                  class="rounded-lg border border-zinc-700 px-4 py-2 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-40">
+                  class="rounded-lg border border-[var(--color-border)] px-4 py-2 hover:bg-[var(--color-canvas)] disabled:cursor-not-allowed disabled:opacity-40">
             Anterior
           </button>
           <button type="button" (click)="pageChange.emit(page() + 1)" [disabled]="!hasNext()"
-                  class="rounded-lg border border-zinc-700 px-4 py-2 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-40">
+                  class="rounded-lg border border-[var(--color-border)] px-4 py-2 hover:bg-[var(--color-canvas)] disabled:cursor-not-allowed disabled:opacity-40">
             Siguiente
           </button>
         </div>

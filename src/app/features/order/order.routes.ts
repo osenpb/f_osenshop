@@ -1,4 +1,5 @@
 import { MyOrdersComponent } from "./pages/my-orders-page/my-orders-page.component";
+import { OrderDetailPageComponent } from "./pages/order-detail-page/order-detail-page.component";
 import { authGuard } from '../../core/guards/auth.guard';
 
 const orderRoutes = [
@@ -9,6 +10,10 @@ const orderRoutes = [
       {
         path: '',
         component: MyOrdersComponent
+      },
+      {
+        path: ':id',
+        component: OrderDetailPageComponent
       },
     ],
   },

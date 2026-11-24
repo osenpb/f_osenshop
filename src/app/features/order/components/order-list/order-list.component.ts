@@ -4,11 +4,13 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
 import { OrderService } from '../../../../services/order.service';
-import { ORDER_STATUS_LABELS, OrderResponse, OrderStatus } from '../../../../interfaces/order/order-response.interface';
+import { ORDER_STATUS_LABELS, OrderResponse, orderStatusClass } from '../../../../interfaces/order/order-response.interface';
+import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+
 
 @Component({
   selector: 'app-order-list',
-  imports: [DatePipe, DecimalPipe, NgClass, RouterLink],
+  imports: [ImageSrcsetPipe, DatePipe, DecimalPipe, NgClass, RouterLink],
   templateUrl: './order-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -26,17 +28,5 @@ export class OrderListComponent {
 
   readonly statusLabels = ORDER_STATUS_LABELS;
 
-  statusClass(status: OrderStatus): string {
-    switch (status) {
-      case 'PAID':
-      case 'SHIPPED':
-        return 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]';
-      case 'DELIVERED':
-        return 'bg-green-100 text-[var(--color-success)]';
-      case 'CANCELLED':
-        return 'bg-red-100 text-[var(--color-danger)]';
-      default:
-        return 'bg-yellow-100 text-yellow-800';
-    }
-  }
+  readonly statusClass = orderStatusClass;
 }

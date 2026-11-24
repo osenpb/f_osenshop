@@ -180,6 +180,52 @@ body {
     border-color: var(--color-ink);
     box-shadow: 0 0 0 3px rgb(34 113 177 / 0.15);
   }
+
+  /* Tablas del panel admin: en pantallas estrechas cada fila pasa a ser una tarjeta */
+  .admin-table td[data-label] {
+    vertical-align: middle;
+  }
+  @media (max-width: 767px) {
+    .admin-table,
+    .admin-table tbody {
+      display: block;
+    }
+    .admin-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .admin-table tr {
+      display: block;
+      margin: 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-surface);
+    }
+    .admin-table td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.625rem 1rem !important;
+      text-align: right;
+    }
+    .admin-table td + td {
+      border-top: 1px solid var(--color-border);
+    }
+    .admin-table td[data-label]::before {
+      content: attr(data-label);
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      text-align: left;
+    }
+  }
 }
 
 @layer utilities {

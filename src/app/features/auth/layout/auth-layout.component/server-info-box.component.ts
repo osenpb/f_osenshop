@@ -8,7 +8,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <i class="pi pi-info-circle mt-0.5 text-[var(--color-primary)]"></i>
       <p class="leading-relaxed">
         Si el servidor no está disponible, puedes ver una vista previa en el
-        <a href="https://github.com/osenpb/f_osenshop" target="_blank" rel="noopener noreferrer">repositorio</a>.
+        <a href="https://github.com/osenpb/f_osenshop" target="_blank" rel="noopener noreferrer" class="underline">repositorio</a>.
       </p>
     </div>
   `,

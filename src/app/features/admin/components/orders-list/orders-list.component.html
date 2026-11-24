@@ -1,124 +1,140 @@
-<div class="bg-black min-h-screen w-full py-12 px-6">
-  <div class="max-w-7xl mx-auto">
+<div class="min-h-screen w-full px-4 py-8 sm:px-6">
+  <div class="mx-auto max-w-7xl">
 
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
-      <div>
-        <h1 class="text-3xl font-bold tracking-tighter text-white uppercase italic">
-          Gestión de <span class="text-zinc-500 font-light">Pedidos</span>
-        </h1>
-        <p class="text-zinc-500 text-[10px] mt-1 uppercase tracking-[0.3em]">Historial de ventas y logística OsenShop</p>
-      </div>
+    <div class="mb-6">
+      <h1 class="text-2xl font-bold text-[var(--color-ink)]">Gestión de pedidos</h1>
+      <p class="mt-1 text-sm text-[var(--color-muted)]">Historial de ventas y logística</p>
+    </div>
 
-      <div class="flex gap-2">
-        <label class="sr-only" for="order-status-filter">Filtrar por estado</label>
-        <select id="order-status-filter" (change)="onStatusFilter($any($event.target).value)"
-                class="rounded-full border border-zinc-800 bg-zinc-900/30 px-4 py-2 text-[10px] uppercase tracking-widest text-zinc-300 focus:border-zinc-500 focus:outline-none">
+    <form class="card mb-6 flex flex-wrap items-end gap-4 p-4" (submit)="$event.preventDefault()" aria-label="Filtros de pedidos">
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium text-[var(--color-muted)]" for="order-status-filter">Estado</label>
+        <select id="order-status-filter" class="field !min-h-10 w-48" [value]="statusFilter() ?? ''"
+                (change)="onStatusFilter($any($event.target).value)">
           <option value="">Todos los estados</option>
           @for (status of statuses; track status) {
             <option [value]="status">{{ statusLabels[status] }}</option>
           }
         </select>
       </div>
-    </div>
 
-    <div class="backdrop-blur-md bg-zinc-950/50 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-zinc-900 bg-zinc-900/30">
-              <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Orden ID</th>
-              <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Fecha</th>
-              <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Cliente ID</th>
-              <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Dirección de Envío</th>
-              <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Estado</th>
-              <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold text-right">Total</th>
-              <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold text-center">Acciones</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zinc-900/50">
-            @for (order of orders(); track order.id) {
-              <tr class="hover:bg-zinc-900/60 transition-all group">
-
-                <td class="px-8 py-5">
-                  <span class="font-mono text-xs text-white font-bold tracking-tighter">
-                    #ORD-{{ order.id }}
-                  </span>
-                </td>
-
-                <td class="px-8 py-5">
-                  <div class="flex flex-col">
-                    <span class="text-xs text-zinc-300 font-medium">
-                      {{ order.createdAt | date:'dd MMM, yyyy' }}
-                    </span>
-                    <span class="text-[10px] text-zinc-600 uppercase">
-                      {{ order.createdAt | date:'HH:mm' }}
-                    </span>
-                  </div>
-                </td>
-
-                <td class="px-8 py-5">
-                  <span class="text-xs text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-2 py-1 rounded">
-                    UID: {{ order.userId }}
-                  </span>
-                </td>
-
-                <td class="px-8 py-5">
-                  <p class="text-xs text-zinc-500 italic max-w-[200px] truncate" [title]="order.shippingAddress">
-                    {{ order.shippingAddress }}
-                  </p>
-                </td>
-
-                <td class="px-8 py-5">
-                  <div class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full"
-                      [ngClass]="{
-                        'bg-white animate-pulse shadow-[0_0_8px_white]': order.status === 'PENDING',
-                        'bg-zinc-500': order.status === 'SHIPPED' || order.status === 'PAID',
-                        'bg-zinc-800': order.status === 'CANCELLED',
-                        'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]': order.status === 'DELIVERED'
-                      }">
-                    </span>
-                    <span class="text-[10px] uppercase tracking-widest font-bold"
-                      [ngClass]="{
-                        'text-zinc-100': order.status === 'PENDING',
-                        'text-zinc-500': order.status !== 'PENDING'
-                      }">
-                      {{ statusLabels[order.status] }}
-                    </span>
-                  </div>
-                </td>
-
-                <td class="px-8 py-5 text-right">
-                  <span class="text-sm font-bold text-white tracking-tighter italic">
-                    ${{ order.total | number:'1.2-2' }}
-                  </span>
-                </td>
-
-                <td class="px-8 py-5">
-                  <div class="flex items-center justify-center gap-2">
-                    @if (nextStatuses(order).length) {
-                      <select
-                        #next
-                        (change)="changeStatus(order.id, $any(next.value)); next.value = ''"
-                        class="rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs px-3 py-2"
-                        aria-label="Cambiar estado del pedido"
-                      >
-                        <option value="" selected disabled>Cambiar a…</option>
-                        @for (status of nextStatuses(order); track status) {
-                          <option [value]="status">{{ statusLabels[status] }}</option>
-                        }
-                      </select>
-                    } @else {
-                      <span class="text-[10px] uppercase tracking-widest text-zinc-600">Sin acciones</span>
-                    }
-                  </div>
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium text-[var(--color-muted)]" for="order-date-from">Desde</label>
+        <input id="order-date-from" type="date" class="field !min-h-10 w-44" [value]="dateFrom() ?? ''"
+               [max]="dateTo() ?? ''" (change)="onDateFrom($any($event.target).value)"
+               [attr.aria-invalid]="rangeInvalid()" />
       </div>
-    </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-medium text-[var(--color-muted)]" for="order-date-to">Hasta</label>
+        <input id="order-date-to" type="date" class="field !min-h-10 w-44" [value]="dateTo() ?? ''"
+               [min]="dateFrom() ?? ''" (change)="onDateTo($any($event.target).value)"
+               [attr.aria-invalid]="rangeInvalid()" />
+      </div>
+
+      @if (hasFilters()) {
+        <button type="button" (click)="clearFilters()" class="btn btn-outline !min-h-10 !px-4 !py-1 text-xs">
+          Limpiar filtros
+        </button>
+      }
+    </form>
+
+    @if (rangeInvalid()) {
+      <p class="mb-4 text-sm text-[var(--color-danger)]" role="alert">
+        La fecha "Desde" no puede ser posterior a "Hasta".
+      </p>
+    }
+
+    @if (error()) {
+      <div class="card p-6 text-center text-sm text-[var(--color-danger)]" role="alert">
+        No pudimos cargar los pedidos.
+        <button type="button" (click)="ordersResource.reload()" class="ml-2 underline">Reintentar</button>
+      </div>
+    } @else {
+      <div class="card overflow-hidden" [attr.aria-busy]="isLoading()">
+        <div class="overflow-x-auto">
+          <table class="admin-table w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-[var(--color-border)] bg-[var(--color-canvas)]">
+                <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Orden</th>
+                <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Fecha</th>
+                <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Cliente</th>
+                <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Dirección de envío</th>
+                <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Estado</th>
+                <th scope="col" class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Total</th>
+                <th scope="col" class="px-6 py-4 text-center text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--color-border)]">
+              @for (order of orders(); track order.id) {
+                <tr class="transition-colors hover:bg-[var(--color-canvas)]">
+                  <td class="whitespace-nowrap px-6 py-4" data-label="Orden">
+                    <a [routerLink]="['/admin/ordenes', order.id]"
+                       class="font-mono text-sm font-bold text-[var(--color-ink)] no-underline hover:underline">
+                      #ORD-{{ order.id }}
+                    </a>
+                  </td>
+
+                  <td class="whitespace-nowrap px-6 py-4" data-label="Fecha">
+                    <div class="flex flex-col">
+                      <span class="text-sm text-[var(--color-text)]">{{ order.createdAt | date:'dd MMM, yyyy' }}</span>
+                      <span class="text-xs text-[var(--color-muted)]">{{ order.createdAt | date:'HH:mm' }}</span>
+                    </div>
+                  </td>
+
+                  <td class="px-6 py-4" data-label="Cliente">
+                    <span class="rounded border border-[var(--color-border)] bg-[var(--color-canvas)] px-2 py-1 text-xs text-[var(--color-muted)]">
+                      UID {{ order.userId }}
+                    </span>
+                  </td>
+
+                  <td class="px-6 py-4" data-label="Dirección de envío">
+                    <p class="max-w-[220px] truncate text-sm text-[var(--color-muted)]" [title]="order.shippingAddress">
+                      {{ order.shippingAddress }}
+                    </p>
+                  </td>
+
+                  <td class="px-6 py-4" data-label="Estado">
+                    <span class="badge" [ngClass]="statusClass(order.status)">{{ statusLabels[order.status] }}</span>
+                  </td>
+
+                  <td class="whitespace-nowrap px-6 py-4 text-right" data-label="Total">
+                    <span class="text-sm font-bold text-[var(--color-ink)]">S/ {{ order.total | number:'1.2-2' }}</span>
+                  </td>
+
+                  <td class="whitespace-nowrap px-6 py-4" data-label="Acciones">
+                    <div class="flex items-center justify-center gap-2">
+                      <a [routerLink]="['/admin/ordenes', order.id]" class="text-xs font-medium">Ver detalle</a>
+                      @if (nextStatuses(order).length) {
+                        <select
+                          #next
+                          (change)="changeStatus(order.id, $any(next.value)); next.value = ''"
+                          class="field !min-h-9 !w-auto !py-1 text-xs"
+                          [attr.aria-label]="'Cambiar estado del pedido ' + order.id"
+                        >
+                          <option value="" selected disabled>Cambiar a…</option>
+                          @for (status of nextStatuses(order); track status) {
+                            <option [value]="status">{{ statusLabels[status] }}</option>
+                          }
+                        </select>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                @if (!isLoading()) {
+                  <tr>
+                    <td colspan="7" class="px-6 py-12 text-center text-sm text-[var(--color-muted)]">
+                      {{ hasFilters() ? 'Ningún pedido coincide con los filtros.' : 'Todavía no hay pedidos.' }}
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
 
     <app-admin-pager [page]="page()" [totalPages]="pageInfo().totalPages" [totalElements]="pageInfo().totalElements"
                      (pageChange)="page.set($event)" />

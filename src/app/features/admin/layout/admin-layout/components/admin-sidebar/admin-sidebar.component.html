@@ -11,8 +11,8 @@
   class="
     fixed lg:static inset-y-0 left-0 z-50
     h-screen w-64
-    bg-neutral-950 text-neutral-200
-    border-r border-neutral-800
+    bg-[var(--color-ink)] text-neutral-200
+    border-r border-white/10
     transition-transform duration-300
     lg:translate-x-0
   "
@@ -23,89 +23,96 @@
     <!-- Header -->
     <div
       class="px-6 py-4 text-lg font-semibold
-             border-b border-neutral-800
+             border-b border-white/10
              flex items-center justify-between"
     >
       <span>Admin Panel</span>
 
       <button
+        type="button"
+        aria-label="Cerrar menú"
         class="lg:hidden text-neutral-400 hover:text-white"
         (click)="toggleSidebar()"
       >
-        <i class="pi pi-times"></i>
+        <i class="pi pi-times" aria-hidden="true"></i>
       </button>
     </div>
 
     <!-- Navigation -->
-    <nav class="flex-1 px-3 py-4 text-sm overflow-y-auto space-y-6">
+    <nav aria-label="Administración" class="flex-1 px-3 py-4 text-sm overflow-y-auto space-y-6">
 
       <!-- HOME -->
       <section>
-        <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+        <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
           Home
         </p>
 
         <a
+          (click)="closeSidebar()"
           routerLink="/admin/dashboard"
-          routerLinkActive="bg-neutral-800 text-white"
-          class="flex items-center gap-3 px-3 py-2 rounded-lg
-                 hover:bg-neutral-800 transition"
+          routerLinkActive="bg-white/10 text-white"
+          class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
+                 hover:bg-white/10 transition"
         >
-          <i class="pi pi-home"></i>
+          <i class="pi pi-home" aria-hidden="true"></i>
           Dashboard
         </a>
       </section>
 
       <!-- GESTIÓN -->
       <section>
-        <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+        <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
           Gestión
         </p>
 
         <a
+          (click)="closeSidebar()"
           routerLink="/admin/usuarios"
-          routerLinkActive="bg-neutral-800 text-white"
-          class="flex items-center gap-3 px-3 py-2 rounded-lg
-                 hover:bg-neutral-800 transition"
+          routerLinkActive="bg-white/10 text-white"
+          class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
+                 hover:bg-white/10 transition"
         >
-          <i class="pi pi-users"></i>
+          <i class="pi pi-users" aria-hidden="true"></i>
           Usuarios
         </a>
 
         <a
+          (click)="closeSidebar()"
           routerLink="/admin/productos"
-          routerLinkActive="bg-neutral-800 text-white"
-          class="flex items-center gap-3 px-3 py-2 rounded-lg
-                 hover:bg-neutral-800 transition"
+          routerLinkActive="bg-white/10 text-white"
+          class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
+                 hover:bg-white/10 transition"
         >
-          <i class="pi pi-box"></i>
+          <i class="pi pi-box" aria-hidden="true"></i>
           Productos
         </a>
 
         <a
+          (click)="closeSidebar()"
           routerLink="/admin/categorias"
-          routerLinkActive="bg-neutral-800 text-white"
-          class="flex items-center gap-3 px-3 py-2 rounded-lg
-                 hover:bg-neutral-800 transition"
+          routerLinkActive="bg-white/10 text-white"
+          class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
+                 hover:bg-white/10 transition"
         >
-          <i class="pi pi-tags"></i>
+          <i class="pi pi-tags" aria-hidden="true"></i>
           Categorías
         </a>
       </section>
 
       <!-- ÓRDENES -->
       <section>
-        <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+        <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
           Órdenes
         </p>
 
         <a
+          (click)="closeSidebar()"
           routerLink="/admin/ordenes"
-          routerLinkActive="bg-neutral-800 text-white"
-          class="flex items-center gap-3 px-3 py-2 rounded-lg
-                 hover:bg-neutral-800 transition"
+          routerLinkActive="bg-white/10 text-white"
+          class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
+                 hover:bg-white/10 transition"
         >
-          <i class="pi pi-shopping-cart"></i>
+          <i class="pi pi-shopping-cart" aria-hidden="true"></i>
           Listado
         </a>
       </section>
@@ -113,7 +120,7 @@
     </nav>
 
     <!-- Footer -->
-    <div class="px-3 py-4 border-t border-neutral-800">
+    <div class="px-3 py-4 border-t border-white/10">
       <button
       (click)="logout()"
       routerLink="/auth/login"
@@ -121,7 +128,7 @@
                text-red-400 hover:bg-red-500/10 hover:text-red-300
                transition cursor-pointer"
       >
-        <i class="pi pi-sign-out"></i>
+        <i class="pi pi-sign-out" aria-hidden="true"></i>
         Cerrar sesión
       </button>
     </div>

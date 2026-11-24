@@ -26,7 +26,7 @@
         <li class="card overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-canvas)] px-5 py-3">
             <div>
-              <p class="text-sm font-semibold text-[var(--color-ink)]">Orden #{{ order.id }}</p>
+              <a [routerLink]="['/order', order.id]" class="text-sm font-semibold text-[var(--color-ink)] no-underline hover:underline">Orden #{{ order.id }}</a>
               <p class="text-xs text-[var(--color-muted)]">{{ order.createdAt | date:'dd MMM yyyy, HH:mm' }}</p>
             </div>
             <span class="rounded-full px-3 py-1 text-xs font-medium"
@@ -38,7 +38,7 @@
           <ul class="divide-y divide-[var(--color-border)] px-5">
             @for (item of order.orderItems; track item.id) {
               <li class="flex items-center gap-4 py-3">
-                <img [src]="item.productResponse.imageUrl" [alt]="item.productResponse.name"
+                <img [src]="item.productResponse.imageUrl" [attr.srcset]="item.productResponse.imageUrl | imageSrcset" sizes="48px" [alt]="item.productResponse.name"
                      width="48" height="48" loading="lazy" class="h-12 w-12 rounded-md object-cover" />
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-sm font-medium">{{ item.productResponse.name }}</p>
@@ -51,7 +51,8 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] px-5 py-3 text-sm">
             <p class="text-[var(--color-muted)]"><i class="pi pi-map-marker mr-1"></i>{{ order.shippingAddress }}</p>
-            <p class="font-semibold text-[var(--color-ink)]">Total: S/ {{ order.total | number:'1.2-2' }}</p>
+            <p class="font-semibold text-[var(--color-ink)]">Total: S/ {{ order.total | number:'1.2-2' }}
+              <a [routerLink]="['/order', order.id]" class="ml-3 text-xs font-medium">Ver detalle</a></p>
           </div>
         </li>
       }

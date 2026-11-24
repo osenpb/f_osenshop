@@ -1,84 +1,84 @@
-<div class="min-h-screen w-full bg-black px-6 py-12">
+<div class="min-h-screen w-full px-4 py-8 sm:px-6">
   <div class="mx-auto max-w-4xl">
 
     <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-center">
       <div>
-        <h1 class="text-3xl font-bold uppercase italic tracking-tighter text-white">
-          Gestión <span class="font-light text-zinc-500">Categorías</span>
+        <h1 class="text-3xl font-bold tracking-tighter text-[var(--color-ink)]">
+          Gestión <span class="font-light text-[var(--color-muted)]">Categorías</span>
         </h1>
-        <p class="mt-1 text-[10px] uppercase tracking-[0.3em] text-zinc-500">Clasificación de inventario OsenShop</p>
+        <p class="mt-1 text-[10px] uppercase tracking-[0.3em] text-[var(--color-muted)]">Clasificación de inventario OsenShop</p>
       </div>
 
       <button type="button" (click)="startCreate()" [disabled]="editingId() !== null"
-              class="rounded-full bg-white px-8 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-zinc-200 active:scale-95 disabled:opacity-40">
+              class="rounded-full bg-[#151515] px-8 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-[var(--color-primary)] active:scale-95 disabled:opacity-40">
         + Nueva categoría
       </button>
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/50 shadow-2xl">
-      <table class="w-full border-collapse text-left">
+    <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-2xl">
+      <table class="admin-table w-full border-collapse text-left">
         <thead>
-          <tr class="border-b border-zinc-900 bg-zinc-900/30">
-            <th class="px-8 py-5 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">ID</th>
-            <th class="px-8 py-5 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">Nombre</th>
-            <th class="px-8 py-5 text-right text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">Acciones</th>
+          <tr class="border-b border-[var(--color-border)] bg-[var(--color-canvas)]">
+            <th class="px-8 py-5 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-muted)]">ID</th>
+            <th class="px-8 py-5 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-muted)]">Nombre</th>
+            <th class="px-8 py-5 text-right text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-muted)]">Acciones</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-zinc-900/50">
+        <tbody class="divide-y divide-[var(--color-border)]">
 
           @if (editingId() === NEW) {
-            <tr class="bg-zinc-900/40">
-              <td class="px-8 py-4 font-mono text-[11px] text-zinc-600">nueva</td>
-              <td class="px-8 py-4">
+            <tr class="bg-[var(--color-canvas)]">
+              <td class="px-8 py-4 font-mono text-[11px] text-[var(--color-muted)]" data-label="ID">nueva</td>
+              <td class="px-8 py-4" data-label="Nombre">
                 <label class="sr-only" for="new-category">Nombre de la nueva categoría</label>
                 <input id="new-category" type="text" maxlength="80" autofocus placeholder="Nombre de la categoría"
                        [value]="draftName()" (input)="draftName.set($any($event.target).value)"
                        (keydown.enter)="save()" (keydown.escape)="cancelEdit()"
-                       class="w-full rounded-lg border border-zinc-700 bg-black px-3 py-2 text-sm text-white focus:border-zinc-400 focus:outline-none" />
+                       class="w-full rounded-lg border border-[var(--color-border)] bg-white px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-border)] focus:outline-none" />
               </td>
-              <td class="px-8 py-4">
+              <td class="px-8 py-4" data-label="Acciones">
                 <div class="flex justify-end gap-2">
                   <button type="button" (click)="save()" [disabled]="!draftName().trim() || isSaving()"
-                          class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-black disabled:opacity-40">Guardar</button>
+                          class="rounded-lg bg-[#151515] px-4 py-2 text-xs font-bold text-white disabled:opacity-40">Guardar</button>
                   <button type="button" (click)="cancelEdit()"
-                          class="rounded-lg border border-zinc-700 px-4 py-2 text-xs text-zinc-300 hover:bg-zinc-900">Cancelar</button>
+                          class="rounded-lg border border-[var(--color-border)] px-4 py-2 text-xs text-[var(--color-text)] hover:bg-[var(--color-canvas)]">Cancelar</button>
                 </div>
               </td>
             </tr>
           }
 
           @for (category of categories(); track category.id) {
-            <tr class="group transition-all hover:bg-zinc-900/40">
-              <td class="px-8 py-5">
-                <span class="rounded border border-zinc-800 bg-zinc-900/80 px-2 py-1 font-mono text-[11px] text-zinc-600">#{{ category.id }}</span>
+            <tr class="group transition-all hover:bg-[var(--color-canvas)]">
+              <td class="px-8 py-5" data-label="ID">
+                <span class="rounded border border-[var(--color-border)] bg-[var(--color-canvas)] px-2 py-1 font-mono text-[11px] text-[var(--color-muted)]">#{{ category.id }}</span>
               </td>
 
-              <td class="px-8 py-5">
+              <td class="px-8 py-5" data-label="Nombre">
                 @if (editingId() === category.id) {
                   <label class="sr-only" [for]="'category-' + category.id">Nombre de la categoría</label>
                   <input [id]="'category-' + category.id" type="text" maxlength="80"
                          [value]="draftName()" (input)="draftName.set($any($event.target).value)"
                          (keydown.enter)="save()" (keydown.escape)="cancelEdit()"
-                         class="w-full rounded-lg border border-zinc-700 bg-black px-3 py-2 text-sm text-white focus:border-zinc-400 focus:outline-none" />
+                         class="w-full rounded-lg border border-[var(--color-border)] bg-white px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-border)] focus:outline-none" />
                 } @else {
-                  <span class="text-sm font-medium uppercase tracking-tight text-zinc-200 group-hover:text-white">{{ category.name }}</span>
+                  <span class="text-sm font-medium uppercase tracking-tight text-[var(--color-text)] group-hover:text-[var(--color-ink)]">{{ category.name }}</span>
                 }
               </td>
 
-              <td class="px-8 py-5">
+              <td class="px-8 py-5" data-label="Acciones">
                 <div class="flex items-center justify-end gap-2">
                   @if (editingId() === category.id) {
                     <button type="button" (click)="save()" [disabled]="!draftName().trim() || isSaving()"
-                            class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-black disabled:opacity-40">Guardar</button>
+                            class="rounded-lg bg-[#151515] px-4 py-2 text-xs font-bold text-white disabled:opacity-40">Guardar</button>
                     <button type="button" (click)="cancelEdit()"
-                            class="rounded-lg border border-zinc-700 px-4 py-2 text-xs text-zinc-300 hover:bg-zinc-900">Cancelar</button>
+                            class="rounded-lg border border-[var(--color-border)] px-4 py-2 text-xs text-[var(--color-text)] hover:bg-[var(--color-canvas)]">Cancelar</button>
                   } @else {
                     <button type="button" (click)="onEdit(category)" title="Editar categoría" [attr.aria-label]="'Editar ' + category.name"
-                            class="rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-zinc-500 transition-all hover:border-zinc-600 hover:text-white">
+                            class="rounded-xl border border-[var(--color-border)] bg-white p-2.5 text-[var(--color-muted)] transition-all hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]">
                       <i class="pi pi-pencil"></i>
                     </button>
                     <button type="button" (click)="onDelete(category)" title="Eliminar categoría" [attr.aria-label]="'Eliminar ' + category.name"
-                            class="rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-zinc-500 transition-all hover:border-red-900/50 hover:text-red-400">
+                            class="rounded-xl border border-[var(--color-border)] bg-white p-2.5 text-[var(--color-muted)] transition-all hover:border-red-300 hover:text-[var(--color-danger)]">
                       <i class="pi pi-trash"></i>
                     </button>
                   }
@@ -87,7 +87,7 @@
             </tr>
           } @empty {
             @if (!isLoading() && editingId() !== NEW) {
-              <tr><td colspan="3" class="px-8 py-10 text-center text-sm text-zinc-500">Aún no hay categorías</td></tr>
+              <tr><td colspan="3" class="px-8 py-10 text-center text-sm text-[var(--color-muted)]">Aún no hay categorías</td></tr>
             }
           }
         </tbody>
@@ -98,11 +98,11 @@
 
 @if (deleteTarget(); as target) {
   <div class="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4" role="alertdialog" aria-modal="true" aria-labelledby="delete-category-title">
-    <div class="w-full max-w-sm space-y-4 rounded-2xl border border-zinc-800 bg-zinc-950 p-6 text-center">
-      <h2 id="delete-category-title" class="text-lg font-semibold text-white">¿Eliminar "{{ target.name }}"?</h2>
-      <p class="text-sm text-zinc-400">Solo se puede eliminar si no tiene productos asociados.</p>
+    <div class="w-full max-w-sm space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-center">
+      <h2 id="delete-category-title" class="text-lg font-semibold text-[var(--color-ink)]">¿Eliminar "{{ target.name }}"?</h2>
+      <p class="text-sm text-[var(--color-muted)]">Solo se puede eliminar si no tiene productos asociados.</p>
       <div class="flex justify-center gap-3">
-        <button type="button" (click)="cancelDelete()" class="rounded-lg border border-zinc-700 px-5 py-2 text-sm text-zinc-300 hover:bg-zinc-900">Cancelar</button>
+        <button type="button" (click)="cancelDelete()" class="rounded-lg border border-[var(--color-border)] px-5 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-canvas)]">Cancelar</button>
         <button type="button" (click)="confirmDelete()" class="rounded-lg bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-500">Eliminar</button>
       </div>
     </div>

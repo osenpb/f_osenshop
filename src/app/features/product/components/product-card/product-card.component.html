@@ -1,16 +1,18 @@
 <article class="group flex h-full flex-col rounded-[var(--radius-lg)] bg-[var(--color-tile)] p-3 sm:p-4">
 
   <div class="relative">
-    <a [routerLink]="['/home/product/detail', product().id]" class="block overflow-hidden rounded-[var(--radius)] no-underline"
-       [attr.aria-label]="'Ver ' + product().name">
+    <a [routerLink]="['/home/product/detail', product().id]" class="block overflow-hidden rounded-[var(--radius)] no-underline">
       <div class="aspect-square">
         @if (product().imageUrl) {
-          <img [src]="product().imageUrl" [alt]="product().name" width="400" height="400"
+          <img [src]="product().imageUrl" [attr.srcset]="product().imageUrl | imageSrcset" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw"
+               [alt]="product().name" width="400" height="400"
                loading="lazy" decoding="async"
                class="h-full w-full object-contain mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-105"
                [class.opacity-50]="outOfStock()" />
         } @else {
-          <div class="flex h-full items-center justify-center text-sm text-[var(--color-muted)]">Sin imagen</div>
+          <div class="flex h-full items-center justify-center text-sm text-[var(--color-muted)]">
+            <span class="sr-only">{{ product().name }}.</span>Sin imagen
+          </div>
         }
       </div>
     </a>

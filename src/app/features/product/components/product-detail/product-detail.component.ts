@@ -7,10 +7,12 @@ import { ProductResponse } from '../../interfaces/product-response.interface';
 import { ProductService } from '../../../../services/product.service';
 import { AuthService } from '../../../../services/auth.service';
 import { CartService } from '../../../../services/cart.service';
+import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+
 
 @Component({
   selector: 'app-home-product-detail',
-  imports: [DecimalPipe, RouterLink],
+  imports: [ImageSrcsetPipe, DecimalPipe, RouterLink],
   templateUrl: './product-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

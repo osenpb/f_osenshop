@@ -67,6 +67,10 @@ test.describe('Checkout', () => {
     const next = page.getByRole('button', { name: 'Continuar al pago' });
     await expect(next).toBeDisabled();
 
+    await page.getByLabel('Número de documento').fill('12345678');
+    await page.getByLabel('Teléfono de contacto').fill('987654321');
+    await page.getByLabel('Correo para notificaciones').fill('ana@example.com');
+
     await page.getByLabel('Dirección de envío').fill('Av. 1');
     await expect(next).toBeDisabled();
 

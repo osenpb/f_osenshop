@@ -26,7 +26,8 @@
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
 
       <div class="aspect-square overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-tile)] p-6 sm:p-10">
-        <img [src]="p.imageUrl" [alt]="p.name" width="640" height="640" decoding="async"
+        <img [src]="p.imageUrl" [attr.srcset]="p.imageUrl | imageSrcset" sizes="(min-width: 1024px) 40vw, 90vw"
+             [alt]="p.name" width="640" height="640" decoding="async" fetchpriority="high"
              class="h-full w-full object-contain mix-blend-multiply" />
       </div>
 

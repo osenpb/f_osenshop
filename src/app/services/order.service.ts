@@ -8,6 +8,12 @@ import { PageResponse } from '../features/product/interfaces/page-response.inter
 import { OrderFormRequest } from '../interfaces/order/order-form-request.interface';
 
 
+/** Fechas ISO (yyyy-MM-dd), ambas inclusivas. */
+export interface OrderDateFilter {
+  createdFrom?: string | null;
+  createdTo?: string | null;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -16,10 +22,16 @@ export class OrderService {
   private readonly baseUrl = `${environment.apiUrl}/orders`;
   private http = inject(HttpClient);
 
-  getOrdersPage(page: number, size: number, status: OrderStatus | null) {
+  getOrdersPage(page: number, size: number, status: OrderStatus | null, filter: OrderDateFilter = {}) {
     const params: Record<string, string | number> = { page, size };
     if (status) params['status'] = status;
+    if (filter.createdFrom) params['createdFrom'] = filter.createdFrom;
+    if (filter.createdTo) params['createdTo'] = filter.createdTo;
     return this.http.get<PageResponse<OrderResponse>>(`${this.baseUrl}`, { params });
+  }
+
+  getOrder(id: number) {
+    return this.http.get<OrderResponse>(`${this.baseUrl}/${id}`);
   }
 
   getOrderStats() {

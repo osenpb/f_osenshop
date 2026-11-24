@@ -3,10 +3,12 @@ import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../../../services/cart.service';
 import { CartItemResponse } from '../../../../interfaces/cart/cart-item-response.interface';
+import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+
 
 @Component({
   selector: 'app-cart-item-list',
-  imports: [DecimalPipe, RouterLink],
+  imports: [ImageSrcsetPipe, DecimalPipe, RouterLink],
   templateUrl: './cart-item-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
