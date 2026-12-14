@@ -1,35 +1,47 @@
 # OsenShop
 
-A minimalist e-commerce built with Angular 21 and Tailwind CSS 4. Fast interactions, signal-based state and a reusable component architecture.
+**An online tech store that takes a shopper from browsing to a paid order, and gives the store owner one place to run it.**
 
-The backend API lives in [b_osenshop](https://github.com/osenpb/b_osenshop).
+Headphones, phones, keyboards and more, with card payments through Mercado Pago, prices in Peruvian soles and a Spanish interface.
 
-## Frontend Technologies
+![OsenShop storefront](docs/preview/01-inicio.png)
 
-- Angular 21 (standalone components, Signals, `rxResource`, `@if`/`@for` control flow)
-- TypeScript (strict mode)
-- Tailwind CSS 4
-- Chart.js with ng2-charts (loaded only in the admin panel)
-- Mercado Pago JS SDK (loaded only at payment time)
-- Karma + Jasmine for unit tests, Playwright for end-to-end tests
-- nginx (production image) with CSP and HSTS headers
+## For shoppers
 
-## Features
+- **Find the right product fast:** search, categories and a brands page.
+- **Decide with confidence:** each product shows its price and how many units are left.
+- **Check out in two steps:** contact and shipping details first, then payment.
+- **Know what happened to every order:** order history with details, including payments still under review.
 
-- admin – Dashboard with server stats, paginated product, category and order management with search and status filter
-- auth – Login and registration, with automatic session refresh and an expired-session notice
-- cart – Shopping cart
-- checkout – Checkout form and payment processing
-- home – Landing page (navigation bar, footer, categories, brands, about section)
-- order – User order history; payments under review redirect here with a notice
-- payment – Payment processing
-- product – Listing, product details and search
+| Product detail | Cart |
+|---|---|
+| ![Product detail](docs/preview/02-producto.png) | ![Shopping cart](docs/preview/03-carrito.png) |
 
-## The Process
+![Checkout form](docs/preview/04-checkout.png)
 
-I wanted something user-friendly and elegant, but with the real flow of an e-commerce. Started with a simple drag concept and added payment notifications and other UX elements to make the experience more comfortable for the user.
+## For the store owner
 
-## Architecture
+- **See how the business is doing:** revenue, average ticket, sales over 7, 30 or 90 days and orders by status, updated live.
+- **Fulfil orders:** filter by status and date, open the detail and move each order forward.
+- **Manage the catalog:** products, categories and stock levels, plus the user list.
+- **Work from a phone:** tables turn into cards on small screens.
+
+![Admin dashboard](docs/preview/05-admin-dashboard.png)
+
+| Order management | Product management |
+|---|---|
+| ![Order management](docs/preview/06-admin-ordenes.png) | ![Product management](docs/preview/07-admin-productos.png) |
+
+## Built to be trusted
+
+- Sessions renew on their own, and the shopper is told when one expires.
+- The server recalculates the amount to pay, so the browser cannot set the price.
+- Security headers (CSP, HSTS) ship with the production image.
+- Accessibility is checked automatically against WCAG 2.1 A and AA.
+
+## Under the hood
+
+Angular 21 (standalone components and Signals), TypeScript in strict mode, Tailwind CSS 4, Chart.js in the admin panel and nginx in production. The API lives in [b_osenshop](https://github.com/osenpb/b_osenshop).
 
     src/app
       |-core          guards, interceptors, utilities
@@ -37,16 +49,16 @@ I wanted something user-friendly and elegant, but with the real flow of an e-com
       |-interfaces
       |-services
 
-More detail (interceptor order, private routes, payment flow, security headers) in [`docs/frontend.md`](docs/frontend.md). Open work is tracked in [`TECHNICAL_DEBT.md`](TECHNICAL_DEBT.md).
+More detail in [`docs/frontend.md`](docs/frontend.md). Open work is tracked in [`TECHNICAL_DEBT.md`](TECHNICAL_DEBT.md).
 
-## Running the Project
+## Run it locally
 
-1. Clone this repository and the [backend](https://github.com/osenpb/b_osenshop)
+1. Clone this repository and the [backend](https://github.com/osenpb/b_osenshop), and start the backend
 2. Install dependencies: `npm install`
 3. Run the development server: `npm start`
-4. Open http://localhost:4200 in your browser
+4. Open http://localhost:4200
 
-## Tests
+The full stack (PostgreSQL, backend and this frontend served by nginx) starts with `docker compose up --build` from the folder that contains both repositories.
 
 ```sh
 npm test         # unit tests (Karma + Jasmine)
@@ -54,23 +66,3 @@ npm run e2e      # Playwright, against a mocked API
 ```
 
 CI runs unit tests, e2e tests and a dependency audit on every push and pull request.
-
-## Docker
-
-The full stack (PostgreSQL, backend and this frontend served by nginx) starts with `docker compose up --build` from the folder that contains both repositories.
-
-## Preview
-
-![Storefront home](docs/preview/01-inicio.png)
-
-| Product detail | Cart |
-|---|---|
-| ![Product detail](docs/preview/02-producto.png) | ![Shopping cart](docs/preview/03-carrito.png) |
-
-| Checkout | Admin dashboard |
-|---|---|
-| ![Checkout form](docs/preview/04-checkout.png) | ![Admin dashboard](docs/preview/05-admin-dashboard.png) |
-
-| Order management | Product management |
-|---|---|
-| ![Order management](docs/preview/06-admin-ordenes.png) | ![Product management](docs/preview/07-admin-productos.png) |
