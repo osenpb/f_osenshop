@@ -60,4 +60,17 @@ CI runs unit tests, e2e tests and a dependency audit on every push and pull requ
 The full stack (PostgreSQL, backend and this frontend served by nginx) starts with `docker compose up --build` from the folder that contains both repositories.
 
 ## Preview
-https://github.com/user-attachments/assets/fc1b9406-2b33-4213-851e-ab126e57165e
+
+![Storefront home](docs/preview/01-inicio.png)
+
+| Product detail | Cart |
+|---|---|
+| ![Product detail](docs/preview/02-producto.png) | ![Shopping cart](docs/preview/03-carrito.png) |
+
+| Checkout | Admin dashboard |
+|---|---|
+| ![Checkout form](docs/preview/04-checkout.png) | ![Admin dashboard](docs/preview/05-admin-dashboard.png) |
+
+| Order management | Product management |
+|---|---|
+| ![Order management](docs/preview/06-admin-ordenes.png) | ![Product management](docs/preview/07-admin-productos.png) |
