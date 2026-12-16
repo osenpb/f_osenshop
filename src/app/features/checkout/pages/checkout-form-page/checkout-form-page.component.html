@@ -1,7 +1,7 @@
 <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
   <header class="mb-8 text-center">
-    <h1 class="text-3xl font-bold">Completa tus datos</h1>
-    <p class="mt-1 text-sm text-[var(--color-muted)]">Paso 1 de 2 · Datos de contacto y envío</p>
+    <h1 class="text-3xl font-bold">{{ t().checkout.title }}</h1>
+    <p class="mt-1 text-sm text-[var(--color-muted)]">{{ t().checkout.step1 }}</p>
   </header>
 
   <div class="space-y-6">
@@ -9,10 +9,10 @@
   </div>
 
   <div class="flex flex-col-reverse items-center justify-between gap-4 pt-8 sm:flex-row">
-    <a routerLink="/cart" class="text-sm">← Volver al carrito</a>
+    <a routerLink="/cart" class="text-sm">{{ t().checkout.backToCart }}</a>
     <button type="button" (click)="onContinueToPayment()" [disabled]="!checkoutState.checkoutFormValid()"
             class="btn btn-primary w-full !px-8 !py-3 sm:w-auto">
-      Continuar al pago
+      {{ t().checkout.continue }}
     </button>
   </div>
 </section>

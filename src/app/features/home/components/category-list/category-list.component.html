@@ -1,29 +1,31 @@
 <div class="space-y-4">
 
   <section aria-labelledby="widget-price">
-    <h2 id="widget-price" class="widget-title">Filtrar por precio</h2>
+    <h2 id="widget-price" class="widget-title">{{ t().filters.byPrice }}</h2>
     <form class="space-y-3" (submit)="$event.preventDefault(); applyPrice()">
       <div class="grid grid-cols-2 gap-2">
         <label class="text-xs text-[var(--color-muted)]">
-          Mínimo
+          {{ t().filters.min }}
+
           <input type="number" min="0" inputmode="decimal" placeholder="S/ 0"
                  [value]="minPrice()" (input)="minPrice.set($any($event.target).value)"
                  class="field mt-1" />
         </label>
         <label class="text-xs text-[var(--color-muted)]">
-          Máximo
+          {{ t().filters.max }}
+
           <input type="number" min="0" inputmode="decimal" placeholder="S/ ∞"
                  [value]="maxPrice()" (input)="maxPrice.set($any($event.target).value)"
                  class="field mt-1" />
         </label>
       </div>
-      <button type="submit" class="btn btn-outline w-full">Filtrar</button>
+      <button type="submit" class="btn btn-outline w-full">{{ t().filters.apply }}</button>
     </form>
   </section>
 
   @if (hasActiveFilters()) {
     <button type="button" (click)="clearAll()" class="btn btn-outline w-full">
-      <i class="pi pi-filter-slash"></i> Quitar todos los filtros
+      <i class="pi pi-filter-slash"></i> {{ t().filters.clearAll }}
     </button>
   }
 </div>

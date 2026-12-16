@@ -4,7 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { AuthService } from '../../../../services/auth.service';
 import { CheckoutStateService } from '../../../../services/checkout-state.service';
-import { DOCUMENT_TYPE_LABELS, DocumentType, OrderFormRequest } from '../../../../interfaces/order/order-form-request.interface';
+import { DOCUMENT_TYPES, DocumentType, OrderFormRequest } from '../../../../interfaces/order/order-form-request.interface';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 function documentNumberValidator(control: AbstractControl): ValidationErrors | null {
   const type = control.parent?.get('documentType')?.value as DocumentType | undefined;
@@ -21,14 +22,15 @@ function documentNumberValidator(control: AbstractControl): ValidationErrors | n
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutComponent {
+  protected readonly t = inject(I18nService).t;
 
   private authService = inject(AuthService);
   private fb = inject(FormBuilder);
   readonly user = this.authService.user;
   private checkoutState = inject(CheckoutStateService);
 
-  readonly documentTypes = Object.keys(DOCUMENT_TYPE_LABELS) as DocumentType[];
-  readonly documentTypeLabels = DOCUMENT_TYPE_LABELS;
+  readonly documentTypes = DOCUMENT_TYPES;
+  
 
   private saved = this.checkoutState.orderForm();
 

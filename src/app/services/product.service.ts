@@ -7,6 +7,7 @@ import { ProductResponse } from '../features/product/interfaces/product-response
 import { CreateProductRequest } from '../features/product/interfaces/product-request.interface';
 import { UpdateProductRequest } from '../features/product/interfaces/update-product-request';
 import { PageInfo, PageResponse } from '../features/product/interfaces/page-response.interface';
+import { I18nService } from '../core/i18n/i18n.service';
 
 export type ProductSort = 'id,desc' | 'price,asc' | 'price,desc' | 'name,asc';
 
@@ -26,6 +27,7 @@ const EMPTY_PAGE: PageInfo = { number: 0, size: 0, totalElements: 0, totalPages:
   providedIn: 'root'
 })
 export class ProductService {
+  private readonly i18n = inject(I18nService);
 
   private readonly baseUrl = `${environment.apiUrl}/products`;
   private http = inject(HttpClient);
@@ -74,7 +76,7 @@ export class ProductService {
   readonly emptySearchMessage = computed<string | null>(() => {
     const data = this.productResource.value();
     if (!data || data.content.length > 0 || !this.hasActiveFilters()) return null;
-    return 'No se encontraron productos con esos filtros';
+    return this.i18n.t().product.noMatches;
   });
 
   // === ACCIONES SOBRE FILTROS (siempre vuelven a la primera pagina) ===

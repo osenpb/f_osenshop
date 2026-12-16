@@ -1,4 +1,4 @@
-<nav class="px-3 sm:px-5" aria-label="Categorías">
+<nav class="px-3 sm:px-5" [attr.aria-label]="t().filters.categories">
   @if (categoriesResource.isLoading()) {
     <div class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-hidden="true">
       @for (n of [1, 2, 3, 4]; track n) {
@@ -14,8 +14,8 @@
           <i class="pi pi-th-large text-xl text-white/70"></i>
           <span class="flex items-end justify-between gap-2">
             <span>
-              <span class="block text-lg font-bold leading-tight tracking-tight sm:text-xl">Todos los productos</span>
-              <span class="block text-xs text-white/60">Explora el catálogo completo</span>
+              <span class="block text-lg font-bold leading-tight tracking-tight sm:text-xl">{{ t().filters.allProducts }}</span>
+              <span class="block text-xs text-white/60">{{ t().filters.explore }}</span>
             </span>
             <i class="pi pi-arrow-right text-sm transition-transform group-hover:translate-x-1"></i>
           </span>
@@ -31,7 +31,7 @@
                   [class.ring-[var(--color-ink)]]="selectedCategoryId() === category.id">
             <i class="pi pi-tag text-xl text-[var(--color-muted)]"></i>
             <span class="flex items-end justify-between gap-2">
-              <span class="block text-lg font-bold leading-tight tracking-tight sm:text-xl">{{ category.name }}</span>
+              <span class="block text-lg font-bold leading-tight tracking-tight sm:text-xl">{{ catalog(category.name) }}</span>
               <i class="pi pi-arrow-right text-sm transition-transform group-hover:translate-x-1"></i>
             </span>
           </button>

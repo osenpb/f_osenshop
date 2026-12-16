@@ -1,28 +1,28 @@
-<aside class="card sticky top-24 h-fit space-y-4 p-6" aria-label="Resumen del pedido">
-  <h2 class="widget-title">Resumen del pedido</h2>
+<aside class="card sticky top-24 h-fit space-y-4 p-6" [attr.aria-label]="t().cart.summary">
+  <h2 class="widget-title">{{ t().cart.summary }}</h2>
 
   <div class="flex justify-between text-sm text-[var(--color-muted)]">
-    <span>Productos</span>
+    <span>{{ t().common.products }}</span>
     <span>{{ cartService.totalQuantity() }}</span>
   </div>
 
   <div class="flex justify-between text-sm text-[var(--color-muted)]">
-    <span>Subtotal</span>
+    <span>{{ t().common.subtotal }}</span>
     <span>S/ {{ cartService.total() | number:'1.2-2' }}</span>
   </div>
 
   <div class="flex justify-between border-t border-[var(--color-border)] pt-4 text-lg font-semibold text-[var(--color-ink)]">
-    <span>Total</span>
+    <span>{{ t().common.total }}</span>
     <span>S/ {{ cartService.total() | number:'1.2-2' }}</span>
   </div>
 
   <a routerLink="/checkout" class="btn btn-primary w-full no-underline !text-white"
      [class.pointer-events-none]="cartService.isMutating()"
      [class.opacity-60]="cartService.isMutating()">
-    Pagar ahora
+    {{ t().cart.payNow }}
   </a>
 
   <p class="text-center text-xs text-[var(--color-muted)]">
-    <i class="pi pi-lock mr-1"></i>Pago seguro con Mercado Pago
+    <i class="pi pi-lock mr-1"></i>{{ t().cart.securePayment }}
   </p>
 </aside>

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { ProductService } from '../../../../services/product.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-category-list',
@@ -8,6 +9,7 @@ import { ProductService } from '../../../../services/product.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoryListComponent {
+  protected readonly t = inject(I18nService).t;
 
   private productService = inject(ProductService);
 

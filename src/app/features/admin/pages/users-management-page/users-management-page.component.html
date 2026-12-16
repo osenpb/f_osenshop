@@ -4,14 +4,14 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
       <div>
         <h1 class="text-3xl font-bold tracking-tighter text-[var(--color-ink)]">
-          Gestión de <span class="text-[var(--color-muted)] font-light">Usuarios</span>
+          {{ t().adminUsers.title }} <span class="text-[var(--color-muted)] font-light">{{ t().adminUsers.titleAccent }}</span>
         </h1>
-        <p class="text-[var(--color-muted)] text-[10px] mt-1 uppercase tracking-[0.3em]">{{ totalUsers() }} cuentas registradas en OsenShop</p>
+        <p class="text-[var(--color-muted)] text-[10px] mt-1 uppercase tracking-[0.3em]">{{ t().adminUsers.registered(totalUsers()) }}</p>
       </div>
 
       <div>
-        <label class="sr-only" for="user-search">Buscar usuario</label>
-        <input id="user-search" type="search" placeholder="Buscar por nombre o correo"
+        <label class="sr-only" for="user-search">{{ t().adminUsers.searchLabel }}</label>
+        <input id="user-search" type="search" [placeholder]="t().adminUsers.searchPlaceholder"
                [value]="search()" (input)="search.set($any($event.target).value)"
                class="w-full md:w-72 rounded-full border border-[var(--color-border)] bg-[var(--color-canvas)] px-4 py-2 text-xs text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-border)] focus:outline-none" />
       </div>
@@ -19,8 +19,8 @@
 
     @if (error()) {
       <div class="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-[var(--color-danger)]" role="alert">
-        No pudimos cargar los usuarios.
-        <button type="button" (click)="reload()" class="ml-2 underline">Reintentar</button>
+        {{ t().adminUsers.loadError }}
+        <button type="button" (click)="reload()" class="ml-2 underline">{{ t().common.retry }}</button>
       </div>
     } @else {
       <div class="bg-white border border-[var(--color-border)] rounded-2xl overflow-hidden shadow-2xl">
@@ -28,9 +28,9 @@
           <table class="admin-table w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-[var(--color-border)] bg-[var(--color-canvas)]">
-                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)] font-bold">Usuario</th>
-                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)] font-bold">Correo</th>
-                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)] font-bold">Rol</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)] font-bold">{{ t().adminUsers.user }}</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)] font-bold">{{ t().adminUsers.email }}</th>
+                <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)] font-bold">{{ t().adminUsers.role }}</th>
                 <th class="px-8 py-5 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)] font-bold text-right">ID</th>
               </tr>
             </thead>
@@ -44,7 +44,7 @@
               } @else {
                 @for (user of users(); track user.id) {
                   <tr class="hover:bg-[var(--color-canvas)] transition-all">
-                    <td class="px-8 py-5" data-label="Usuario">
+                    <td class="px-8 py-5" [attr.data-label]="t().adminUsers.user">
                       <div class="flex items-center gap-3">
                         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[10px] font-bold text-[var(--color-text)]">
                           {{ initials(user.firstName, user.lastName) }}
@@ -52,8 +52,8 @@
                         <span class="text-xs font-medium text-[var(--color-ink)]">{{ user.firstName }} {{ user.lastName }}</span>
                       </div>
                     </td>
-                    <td class="px-8 py-5 text-xs text-[var(--color-muted)]" data-label="Correo">{{ user.email }}</td>
-                    <td class="px-8 py-5" data-label="Rol">
+                    <td class="px-8 py-5 text-xs text-[var(--color-muted)]" [attr.data-label]="t().adminUsers.email">{{ user.email }}</td>
+                    <td class="px-8 py-5" [attr.data-label]="t().adminUsers.role">
                       <span class="rounded-full border px-3 py-1 text-[10px] uppercase tracking-widest"
                             [class.border-sky-300]="user.role === 'ROLE_ADMIN'" [class.text-sky-700]="user.role === 'ROLE_ADMIN'"
                             [class.border-neutral-300]="user.role !== 'ROLE_ADMIN'" [class.text-neutral-600]="user.role !== 'ROLE_ADMIN'">
@@ -65,7 +65,7 @@
                 } @empty {
                   <tr>
                     <td colspan="4" class="px-8 py-12 text-center text-sm text-[var(--color-muted)]">
-                      {{ search() ? 'Ningún usuario coincide con la búsqueda.' : 'Todavía no hay usuarios registrados.' }}
+                      {{ search() ? t().adminUsers.noMatches : t().adminUsers.empty }}
                     </td>
                   </tr>
                 }

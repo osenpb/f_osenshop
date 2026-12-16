@@ -8,6 +8,7 @@ import { CartService } from '../../../services/cart.service';
 import { LoggingService } from '../../../services/logging.service';
 import { environment } from '../../../../environments/environment';
 import { MercadoPagoLoaderService } from '../../../services/mercadopago-loader.service';
+import { I18nService } from '../../../core/i18n/i18n.service';
 
 
 declare const MercadoPago: { new(publicKey: string, options: { locale: string }): MercadoPagoInstance; };
@@ -20,6 +21,8 @@ declare const MercadoPago: { new(publicKey: string, options: { locale: string })
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaymentComponent implements OnInit, OnDestroy {
+  private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
   @Output() ready = new EventEmitter<void>();
 
   private mp!: MercadoPagoInstance;
@@ -50,17 +53,17 @@ export class PaymentComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.mp = new MercadoPago(environment.mercadoPagoPublicKey, { locale: 'es-PE' });
+    this.mp = new MercadoPago(environment.mercadoPagoPublicKey, { locale: this.i18n.locale() });
 
     this.cardForm = this.mp.cardForm({
       amount: this.cartService.total().toFixed(2),
       iframe: true,
       form: {
         id: "form-checkout",
-        cardNumber: { id: "form-checkout__cardNumber", placeholder: "Número de tarjeta" },
+        cardNumber: { id: "form-checkout__cardNumber", placeholder: this.t().payment.cardNumber },
         expirationDate: { id: "form-checkout__expirationDate", placeholder: "MM/YY" },
         securityCode: { id: "form-checkout__securityCode", placeholder: "CVV" },
-        cardholderName: { id: "form-checkout__cardholderName", placeholder: "Nombre en la tarjeta" },
+        cardholderName: { id: "form-checkout__cardholderName", placeholder: this.t().payment.nameOnCard },
         issuer: { id: "form-checkout__issuer" },
         installments: { id: "form-checkout__installments" },
         identificationType: { id: "form-checkout__identificationType" },
@@ -94,7 +97,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
               issuer_id: data.issuerId,
               transaction_amount: this.cartService.total(),
               installments: Number(data.installments ?? 1),
-              description: 'Compra en OsenShop',
+              description: this.t().payment.purchaseDescription,
               payer: { email: data.cardholderEmail }
             }, () => this.isSubmitting.set(false));
 

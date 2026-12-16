@@ -5,6 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
 import { UserResponse } from '../../interfaces/auth/user-response.interface';
 import { Observable, catchError, finalize, shareReplay, switchMap, throwError } from 'rxjs';
+import { I18nService } from '../i18n/i18n.service';
 
 // Renovación en curso, compartida por todas las peticiones que reciban un 401 mientras tanto.
 // Si falla, el error llega a todas (antes las que esperaban se quedaban colgadas).
@@ -27,7 +28,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           catchError((refreshError) => {
             authService.logoutLocal();
             const router = injector.get(Router);
-            injector.get(NotificationService).error('Tu sesión expiró. Inicia sesión nuevamente.');
+            injector.get(NotificationService).error(injector.get(I18nService).t().auth.sessionExpired);
             router.navigate(['/auth/login'], { queryParams: { returnUrl: router.url } });
             return throwError(() => refreshError);
           }),

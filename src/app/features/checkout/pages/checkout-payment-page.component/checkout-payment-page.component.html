@@ -1,19 +1,19 @@
 <section class="mx-auto max-w-2xl px-4 py-10 sm:px-6">
   <header class="mb-8 text-center">
-    <h1 class="text-3xl font-bold">Método de pago</h1>
-    <p class="mt-1 text-sm text-[var(--color-muted)]">Paso 2 de 2 · Pago seguro con Mercado Pago</p>
+    <h1 class="text-3xl font-bold">{{ t().checkout.paymentTitle }}</h1>
+    <p class="mt-1 text-sm text-[var(--color-muted)]">{{ t().checkout.step2 }}</p>
   </header>
 
   <app-payment (ready)="onPaymentReady()" />
 
   <div class="flex flex-col-reverse items-center justify-between gap-4 pt-8 sm:flex-row">
-    <a routerLink="/checkout" class="text-sm">← Volver a los datos de envío</a>
+    <a routerLink="/checkout" class="text-sm">{{ t().checkout.backToShipping }}</a>
     <button type="button" (click)="onSubmit()" [disabled]="!isFormReady() || isSubmitting()"
             class="btn btn-primary w-full !px-8 !py-3 sm:w-auto">
       @if (isSubmitting()) {
-        <i class="pi pi-spin pi-spinner"></i> Procesando pago…
+        <i class="pi pi-spin pi-spinner"></i> {{ t().checkout.processing }}
       } @else {
-        Pagar ahora
+        {{ t().cart.payNow }}
       }
     </button>
   </div>

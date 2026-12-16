@@ -1,14 +1,14 @@
 <div class="card p-6" [formGroup]="form">
-  <h2 class="widget-title">1. Datos personales</h2>
+  <h2 class="widget-title">{{ t().checkout.personalData }}</h2>
 
   <div class="grid grid-cols-1 gap-5 text-sm md:grid-cols-2">
     @if (user()) {
       <div>
-        <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Nombre</p>
+        <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().common.name }}</p>
         <p class="text-base font-medium">{{ user()!.firstName }} {{ user()!.lastName }}</p>
       </div>
       <div>
-        <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Correo de la cuenta</p>
+        <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().checkout.accountEmail }}</p>
         <p class="text-base font-medium">{{ user()!.email }}</p>
       </div>
     } @else {
@@ -17,59 +17,59 @@
     }
 
     <div>
-      <label for="document-type" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Tipo de documento</label>
+      <label for="document-type" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().checkout.documentType }}</label>
       <select id="document-type" formControlName="documentType" class="field mt-1">
         @for (type of documentTypes; track type) {
-          <option [value]="type">{{ documentTypeLabels[type] }}</option>
+          <option [value]="type">{{ t().documentType[type] }}</option>
         }
       </select>
     </div>
 
     <div>
-      <label for="document-number" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Número de documento</label>
+      <label for="document-number" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().common.documentNumber }}</label>
       <input id="document-number" type="text" formControlName="documentNumber" inputmode="numeric" autocomplete="off"
              [attr.aria-invalid]="showError('documentNumber')" class="field mt-1" />
       @if (showError('documentNumber')) {
         <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">
-          {{ form.controls.documentType.value === 'DNI' ? 'El DNI debe tener 8 dígitos' : 'Ingresa entre 6 y 12 letras o números' }}
+          {{ form.controls.documentType.value === 'DNI' ? t().checkout.dniError : t().checkout.documentError }}
         </p>
       }
     </div>
 
     <div>
-      <label for="contact-phone" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Teléfono de contacto</label>
+      <label for="contact-phone" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().checkout.phone }}</label>
       <input id="contact-phone" type="tel" formControlName="contactPhone" autocomplete="tel" placeholder="987 654 321"
              [attr.aria-invalid]="showError('contactPhone')" class="field mt-1" />
       @if (showError('contactPhone')) {
-        <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">Ingresa un teléfono válido (7 a 15 dígitos)</p>
+        <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">{{ t().checkout.phoneError }}</p>
       }
     </div>
 
     <div>
-      <label for="notification-email" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Correo para notificaciones</label>
+      <label for="notification-email" class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().checkout.notificationEmail }}</label>
       <input id="notification-email" type="email" formControlName="notificationEmail" autocomplete="email"
              [attr.aria-invalid]="showError('notificationEmail')" class="field mt-1" />
       @if (showError('notificationEmail')) {
-        <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">Ingresa un correo válido</p>
+        <p class="mt-1 text-sm text-[var(--color-danger)]" role="alert">{{ t().common.invalidEmail }}</p>
       } @else {
-        <p class="mt-1 text-xs text-[var(--color-muted)]">Aquí te avisaremos del estado de tu pedido</p>
+        <p class="mt-1 text-xs text-[var(--color-muted)]">{{ t().checkout.notificationHint }}</p>
       }
     </div>
   </div>
 </div>
 
 <div class="card p-6" [formGroup]="form">
-  <h2 class="widget-title">2. Dirección de envío</h2>
+  <h2 class="widget-title">{{ t().checkout.shippingTitle }}</h2>
 
-  <label for="shipping-address" class="sr-only">Dirección de envío</label>
+  <label for="shipping-address" class="sr-only">{{ t().common.shippingAddress }}</label>
   <textarea id="shipping-address" formControlName="shippingAddress" rows="3"
-            placeholder="Calle, número, distrito, ciudad y referencias"
+            [placeholder]="t().checkout.addressPlaceholder"
             class="w-full resize-none rounded-md border border-[var(--color-border)] bg-white p-3 text-sm
                    placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"></textarea>
 
   @if (showError('shippingAddress')) {
     <p class="mt-2 text-sm text-[var(--color-danger)]" role="alert">
-      Ingresa una dirección de al menos 10 caracteres para el envío
+      {{ t().checkout.addressError }}
     </p>
   }
 </div>

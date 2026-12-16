@@ -5,31 +5,31 @@
       <div class="aspect-square">
         @if (product().imageUrl) {
           <img [src]="product().imageUrl" [attr.srcset]="product().imageUrl | imageSrcset" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw"
-               [alt]="product().name" width="400" height="400"
+               [alt]="catalog(product().name)" width="400" height="400"
                loading="lazy" decoding="async"
                class="h-full w-full object-contain mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-105"
                [class.opacity-50]="outOfStock()" />
         } @else {
           <div class="flex h-full items-center justify-center text-sm text-[var(--color-muted)]">
-            <span class="sr-only">{{ product().name }}.</span>Sin imagen
+            <span class="sr-only">{{ catalog(product().name) }}.</span>{{ t().product.noImage }}
           </div>
         }
       </div>
     </a>
 
     @if (outOfStock()) {
-      <span class="badge absolute right-0 top-0 bg-[var(--color-ink)] text-white">Agotado</span>
+      <span class="badge absolute right-0 top-0 bg-[var(--color-ink)] text-white">{{ t().common.outOfStock }}</span>
     } @else if (product().stock <= 3) {
-      <span class="badge absolute right-0 top-0 bg-white text-[var(--color-ink)]">Últimas {{ product().stock }}</span>
+      <span class="badge absolute right-0 top-0 bg-white text-[var(--color-ink)]">{{ t().product.lastUnits(product().stock) }}</span>
     }
   </div>
 
   <div class="mt-4 flex flex-1 flex-col px-1">
-    <p class="text-[0.6875rem] font-medium uppercase tracking-wider text-[var(--color-muted)]">{{ product().category.name }}</p>
+    <p class="text-[0.6875rem] font-medium uppercase tracking-wider text-[var(--color-muted)]">{{ catalog(product().category.name) }}</p>
     <div class="mt-1 flex items-start justify-between gap-3 border-b border-[var(--color-border)] pb-3">
       <h3 class="line-clamp-2 text-sm font-semibold leading-snug text-[var(--color-ink)]">
         <a [routerLink]="['/home/product/detail', product().id]" class="text-inherit no-underline hover:underline">
-          {{ product().name }}
+          {{ catalog(product().name) }}
         </a>
       </h3>
       <span class="shrink-0 text-sm font-medium text-[var(--color-ink)]">S/ {{ product().price | number:'1.2-2' }}</span>
@@ -38,15 +38,15 @@
 
   <div class="mt-4">
     @if (outOfStock()) {
-      <span class="btn w-full cursor-not-allowed bg-white text-[var(--color-muted)]" aria-disabled="true">Sin stock</span>
+      <span class="btn w-full cursor-not-allowed bg-white text-[var(--color-muted)]" aria-disabled="true">{{ t().product.noStock }}</span>
     } @else if (isAuthenticated()) {
       <button type="button" class="btn btn-primary w-full" (click)="addToCart()" [disabled]="isAdding()"
-              [attr.aria-label]="'Añadir ' + product().name + ' al carrito'">
+              [attr.aria-label]="t().product.addNamed(catalog(product().name))">
         <i class="pi" [class.pi-spin]="isAdding()" [class.pi-spinner]="isAdding()"></i>
-        {{ isAdding() ? 'Añadiendo…' : 'Añadir al carrito' }}
+        {{ isAdding() ? t().product.adding : t().product.addToCart }}
       </button>
     } @else {
-      <a routerLink="/auth/login" class="btn btn-primary w-full no-underline !text-white">Inicia sesión para comprar</a>
+      <a routerLink="/auth/login" class="btn btn-primary w-full no-underline !text-white">{{ t().product.signInToBuy }}</a>
     }
   </div>
 </article>

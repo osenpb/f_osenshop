@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { UserService } from '../../../../services/user.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-users-management-page',
@@ -8,6 +9,7 @@ import { UserService } from '../../../../services/user.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsersManagementPageComponent {
+  protected readonly t = inject(I18nService).t;
 
   private userService = inject(UserService);
 
@@ -27,7 +29,7 @@ export class UsersManagementPageComponent {
   totalUsers = computed(() => this.usersResource.value()?.length ?? 0);
 
   roleLabel(role: string) {
-    return role === 'ROLE_ADMIN' ? 'Administrador' : 'Cliente';
+    return role === 'ROLE_ADMIN' ? this.t().adminUsers.roleAdmin : this.t().adminUsers.roleCustomer;
   }
 
   initials(firstName: string, lastName: string) {

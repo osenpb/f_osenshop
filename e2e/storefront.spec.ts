@@ -78,3 +78,21 @@ test.describe('Checkout', () => {
     await expect(next).toBeEnabled();
   });
 });
+
+test.describe('Idioma', () => {
+  test('cambia a inglés y conserva la elección al recargar', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/home/index');
+
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+
+    await expect(page.getByRole('link', { name: 'Sign in' }).first()).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.reload();
+    await expect(page.getByRole('searchbox', { name: 'Search products' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'ES', exact: true }).click();
+    await expect(page.getByRole('searchbox', { name: 'Buscar productos' })).toBeVisible();
+  });
+});

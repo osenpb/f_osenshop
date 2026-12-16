@@ -1,11 +1,11 @@
 <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
   <header class="mb-8">
-    <h1 class="text-3xl font-bold">Mi carrito</h1>
-    <p class="mt-1 text-sm text-[var(--color-muted)]">Revisa tus productos antes de pagar</p>
+    <h1 class="text-3xl font-bold">{{ t().cart.title }}</h1>
+    <p class="mt-1 text-sm text-[var(--color-muted)]">{{ t().cart.subtitle }}</p>
   </header>
 
   @if (isLoading() && cartItems().length === 0) {
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3" aria-busy="true" aria-label="Cargando carrito">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3" aria-busy="true" [attr.aria-label]="t().cart.loading">
       <div class="space-y-4 lg:col-span-2">
         @for (n of [1, 2, 3]; track n) {
           <div class="skeleton h-28"></div>
@@ -15,13 +15,13 @@
     </div>
   } @else if (error()) {
     <div class="card border-[var(--color-danger)] p-6 text-center" role="alert">
-      <p class="text-[var(--color-danger)]">No pudimos cargar tu carrito. Inténtalo nuevamente.</p>
+      <p class="text-[var(--color-danger)]">{{ t().cart.loadError }}</p>
     </div>
   } @else if (cartItems().length === 0) {
     <div class="card flex flex-col items-center gap-4 py-16 text-center">
       <i class="pi pi-shopping-cart text-4xl text-[var(--color-muted)]"></i>
-      <p class="text-[var(--color-muted)]">Tu carrito está vacío</p>
-      <a routerLink="/home/index" class="btn btn-primary no-underline !text-white">Ir a la tienda</a>
+      <p class="text-[var(--color-muted)]">{{ t().cart.empty }}</p>
+      <a routerLink="/home/index" class="btn btn-primary no-underline !text-white">{{ t().common.goToStore }}</a>
     </div>
   } @else {
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">

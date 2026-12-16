@@ -3,11 +3,12 @@
 
   <div class="flex min-w-0 flex-1 flex-col">
     <header class="flex items-center gap-3 border-b border-[var(--color-border)] bg-white px-4 py-3 lg:hidden">
-      <button type="button" (click)="menuOpen.set(true)" aria-label="Abrir menú de administración"
+      <button type="button" (click)="menuOpen.set(true)" [attr.aria-label]="t().admin.openMenu"
               [attr.aria-expanded]="menuOpen()" class="rounded-lg p-2 text-[var(--color-ink)] hover:bg-[var(--color-canvas)]">
         <i class="pi pi-bars" aria-hidden="true"></i>
       </button>
-      <span class="text-sm font-semibold text-[var(--color-ink)]">Admin Panel</span>
+      <span class="text-sm font-semibold text-[var(--color-ink)]">{{ t().admin.panel }}</span>
+      <app-language-switcher class="ml-auto" />
     </header>
 
     <main class="flex-1 overflow-auto" id="admin-main">

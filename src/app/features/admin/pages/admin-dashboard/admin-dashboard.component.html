@@ -4,9 +4,9 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
         <h1 class="text-3xl font-bold tracking-tighter text-[var(--color-ink)]">
-          Dashboard <span class="text-[var(--color-muted)] font-light">Administrativo</span>
+          {{ t().dashboard.title }} <span class="text-[var(--color-muted)] font-light">{{ t().dashboard.titleAccent }}</span>
         </h1>
-        <p class="text-[var(--color-muted)] text-[10px] mt-1 uppercase tracking-[0.3em]">Panel de control OsenShop</p>
+        <p class="text-[var(--color-muted)] text-[10px] mt-1 uppercase tracking-[0.3em]">{{ t().dashboard.subtitle }}</p>
       </div>
       @if (live()) {
         <span class="inline-flex items-center gap-2 self-start rounded-full border border-[var(--color-border)] px-4 py-2 text-[10px] uppercase tracking-widest text-[var(--color-muted)] md:self-auto"
@@ -15,33 +15,33 @@
             <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60"></span>
             <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
           </span>
-          En vivo
+          {{ t().dashboard.live }}
         </span>
       } @else {
         <button type="button" (click)="reload()"
                 class="inline-flex items-center gap-2 self-start rounded-full border border-[var(--color-border)] bg-[var(--color-canvas)] px-4 py-2 text-[10px] uppercase tracking-widest text-[var(--color-text)] transition hover:border-[var(--color-ink)] md:self-auto">
           <span class="h-2 w-2 rounded-full bg-[var(--color-muted)]"></span>
-          Sin conexión · Actualizar
+          {{ t().dashboard.offline }}
         </button>
       }
     </div>
 
     @if (hasError()) {
       <div class="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-[var(--color-danger)]" role="alert">
-        No pudimos cargar las métricas.
-        <button type="button" (click)="reload()" class="ml-2 underline">Reintentar</button>
+        {{ t().dashboard.loadError }}
+        <button type="button" (click)="reload()" class="ml-2 underline">{{ t().common.retry }}</button>
       </div>
     }
 
-    <section aria-label="Resumen" class="grid grid-cols-2 gap-4 lg:grid-cols-5">
+    <section [attr.aria-label]="t().dashboard.summary" class="grid grid-cols-2 gap-4 lg:grid-cols-5">
       @let kpis = [
-        { label: 'Ingresos', icon: 'pi-wallet', isMoney: true, value: summary().revenue },
-        { label: 'Órdenes', icon: 'pi-shopping-cart', isMoney: false, value: summary().totalOrders },
-        { label: 'Ticket promedio', icon: 'pi-chart-line', isMoney: true, value: summary().averageTicket },
-        { label: 'Usuarios', icon: 'pi-users', isMoney: false, value: summary().totalUsers },
-        { label: 'Productos', icon: 'pi-box', isMoney: false, value: summary().totalProducts }
+        { label: t().dashboard.revenue, icon: 'pi-wallet', isMoney: true, value: summary().revenue },
+        { label: t().admin.orders, icon: 'pi-shopping-cart', isMoney: false, value: summary().totalOrders },
+        { label: t().dashboard.averageTicket, icon: 'pi-chart-line', isMoney: true, value: summary().averageTicket },
+        { label: t().admin.users, icon: 'pi-users', isMoney: false, value: summary().totalUsers },
+        { label: t().common.products, icon: 'pi-box', isMoney: false, value: summary().totalProducts }
       ];
-      @for (kpi of kpis; track kpi.label) {
+      @for (kpi of kpis; track kpi.icon) {
         <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
           <div class="flex items-center justify-between text-[var(--color-muted)]">
             <span class="text-[10px] uppercase tracking-[0.2em]">{{ kpi.label }}</span>
@@ -67,18 +67,18 @@
       <section class="rounded-2xl border border-[var(--color-border)] bg-white p-6 lg:col-span-2" aria-labelledby="sales-title">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 id="sales-title" class="text-sm font-bold uppercase tracking-widest text-[var(--color-ink)]">Ventas por periodo</h2>
+            <h2 id="sales-title" class="text-sm font-bold uppercase tracking-widest text-[var(--color-ink)]">{{ t().dashboard.salesByPeriod }}</h2>
             <p class="mt-1 text-xs text-[var(--color-muted)]">
-              {{ periodRevenue() | currency: 'PEN' : 'S/ ' : '1.2-2' }} en los últimos {{ days() }} días
+              {{ periodRevenue() | currency: 'PEN' : 'S/ ' : '1.2-2' }} {{ t().dashboard.inLastDays(days()) }}
             </p>
           </div>
-          <div class="flex gap-1 rounded-full border border-[var(--color-border)] p-1" role="group" aria-label="Periodo">
+          <div class="flex gap-1 rounded-full border border-[var(--color-border)] p-1" role="group" [attr.aria-label]="t().dashboard.period">
             @for (period of periods; track period) {
               <button type="button" (click)="setDays(period)" [attr.aria-pressed]="days() === period"
                       class="rounded-full px-3 py-1 text-[10px] uppercase tracking-widest transition"
                       [class.bg-neutral-900]="days() === period" [class.text-white]="days() === period"
                       [class.text-neutral-600]="days() !== period">
-                {{ period }} días
+                {{ t().dashboard.days(period) }}
               </button>
             }
           </div>
@@ -88,21 +88,21 @@
           <canvas baseChart [data]="salesChartData()" [options]="salesChartOptions" type="line"></canvas>
           @if (!isSalesLoading() && !hasSales()) {
             <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <p class="rounded-full bg-[var(--color-canvas)] px-4 py-2 text-xs text-[var(--color-muted)]">Sin ventas en este periodo</p>
+              <p class="rounded-full bg-[var(--color-canvas)] px-4 py-2 text-xs text-[var(--color-muted)]">{{ t().dashboard.noSales }}</p>
             </div>
           }
         </div>
       </section>
 
       <section class="rounded-2xl border border-[var(--color-border)] bg-white p-6" aria-labelledby="status-title">
-        <h2 id="status-title" class="mb-6 text-sm font-bold uppercase tracking-widest text-[var(--color-ink)]">Órdenes por estado</h2>
+        <h2 id="status-title" class="mb-6 text-sm font-bold uppercase tracking-widest text-[var(--color-ink)]">{{ t().dashboard.byStatus }}</h2>
 
         <div class="relative mx-auto h-48 w-48">
           <canvas baseChart [data]="statusChartData()" [options]="statusChartOptions" type="doughnut"></canvas>
           <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span class="text-3xl font-bold text-[var(--color-ink)]">{{ totalStatusOrders() }}</span>
             <span class="text-[10px] uppercase tracking-widest text-[var(--color-muted)]">
-              {{ totalStatusOrders() === 0 ? 'Sin órdenes' : 'Órdenes' }}
+              {{ totalStatusOrders() === 0 ? t().dashboard.noOrders : t().admin.orders }}
             </span>
           </div>
         </div>
@@ -112,7 +112,7 @@
             <li class="flex items-center justify-between text-xs">
               <span class="flex items-center gap-2 text-[var(--color-muted)]">
                 <span class="h-2 w-2 rounded-full" [style.background-color]="statusColors[item.status]"></span>
-                {{ statusLabels[item.status] }}
+                {{ t().orderStatus[item.status] }}
               </span>
               <span class="font-mono font-bold text-[var(--color-ink)]">{{ item.count }}</span>
             </li>
@@ -123,37 +123,37 @@
 
     <section class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white" aria-labelledby="recent-title">
       <div class="flex items-center justify-between border-b border-[var(--color-border)] px-6 py-5">
-        <h2 id="recent-title" class="text-sm font-bold uppercase tracking-widest text-[var(--color-ink)]">Órdenes recientes</h2>
-        <a routerLink="/admin/ordenes" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] transition hover:text-[var(--color-ink)]">Ver todas</a>
+        <h2 id="recent-title" class="text-sm font-bold uppercase tracking-widest text-[var(--color-ink)]">{{ t().dashboard.recent }}</h2>
+        <a routerLink="/admin/ordenes" class="text-[10px] uppercase tracking-widest text-[var(--color-muted)] transition hover:text-[var(--color-ink)]">{{ t().dashboard.seeAll }}</a>
       </div>
 
       @if (recentOrders().length === 0) {
-        <p class="px-6 py-10 text-center text-sm text-[var(--color-muted)]">Todavía no hay órdenes registradas.</p>
+        <p class="px-6 py-10 text-center text-sm text-[var(--color-muted)]">{{ t().dashboard.noRecent }}</p>
       } @else {
         <div class="overflow-x-auto">
           <table class="admin-table w-full border-collapse text-left">
             <thead>
               <tr class="bg-[var(--color-canvas)] text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)]">
-                <th class="px-6 py-4 font-bold">Orden</th>
-                <th class="px-6 py-4 font-bold">Fecha</th>
-                <th class="px-6 py-4 font-bold">Cliente</th>
-                <th class="px-6 py-4 font-bold">Estado</th>
-                <th class="px-6 py-4 text-right font-bold">Total</th>
+                <th class="px-6 py-4 font-bold">{{ t().common.order }}</th>
+                <th class="px-6 py-4 font-bold">{{ t().common.date }}</th>
+                <th class="px-6 py-4 font-bold">{{ t().common.customer }}</th>
+                <th class="px-6 py-4 font-bold">{{ t().common.status }}</th>
+                <th class="px-6 py-4 text-right font-bold">{{ t().common.total }}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--color-border)]">
               @for (order of recentOrders(); track order.id) {
                 <tr class="text-xs transition hover:bg-[var(--color-canvas)]">
-                  <td class="px-6 py-4 font-mono font-bold text-[var(--color-ink)]" data-label="Orden"><a [routerLink]="['/admin/ordenes', order.id]" class="no-underline hover:underline">#ORD-{{ order.id }}</a></td>
-                  <td class="px-6 py-4 text-[var(--color-text)]" data-label="Fecha">{{ order.createdAt | date: 'dd MMM, yyyy HH:mm' }}</td>
-                  <td class="px-6 py-4 text-[var(--color-muted)]" data-label="Cliente">UID: {{ order.userId }}</td>
-                  <td class="px-6 py-4" data-label="Estado">
+                  <td class="px-6 py-4 font-mono font-bold text-[var(--color-ink)]" [attr.data-label]="t().common.order"><a [routerLink]="['/admin/ordenes', order.id]" class="no-underline hover:underline">#ORD-{{ order.id }}</a></td>
+                  <td class="px-6 py-4 text-[var(--color-text)]" [attr.data-label]="t().common.date">{{ order.createdAt | date: 'dd MMM, yyyy HH:mm':undefined:locale() }}</td>
+                  <td class="px-6 py-4 text-[var(--color-muted)]" [attr.data-label]="t().common.customer">UID: {{ order.userId }}</td>
+                  <td class="px-6 py-4" [attr.data-label]="t().common.status">
                     <span class="inline-flex items-center gap-2 text-[var(--color-text)]">
                       <span class="h-2 w-2 rounded-full" [style.background-color]="statusColors[order.status]"></span>
-                      {{ statusLabels[order.status] }}
+                      {{ t().orderStatus[order.status] }}
                     </span>
                   </td>
-                  <td class="px-6 py-4 text-right font-bold text-[var(--color-ink)]" data-label="Total">{{ order.total | currency: 'PEN' : 'S/ ' : '1.2-2' }}</td>
+                  <td class="px-6 py-4 text-right font-bold text-[var(--color-ink)]" [attr.data-label]="t().common.total">{{ order.total | currency: 'PEN' : 'S/ ' : '1.2-2' }}</td>
                 </tr>
               }
             </tbody>

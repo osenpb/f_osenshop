@@ -9,8 +9,9 @@ import { rxResource } from '@angular/core/rxjs-interop';
 
 import { NotificationService } from '../../../../services/notification.service';
 import {
-  ORDER_STATUS_LABELS, ORDER_TRANSITIONS, OrderResponse, OrderStatus, orderStatusClass
+  ORDER_TRANSITIONS, OrderResponse, OrderStatus, orderStatusClass
 } from '../../../../interfaces/order/order-response.interface';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 interface OrderQuery {
   page: number;
@@ -26,6 +27,8 @@ interface OrderQuery {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderListComponent {
+  protected readonly t = inject(I18nService).t;
+  protected readonly locale = inject(I18nService).locale;
 
   private orderService = inject(OrderService);
   private notificationService = inject(NotificationService);
@@ -56,7 +59,7 @@ export class OrderListComponent {
 
   orders = computed(() => this.ordersResource.value()?.content ?? []);
   pageInfo = computed(() => this.ordersResource.value()?.page ?? { number: 0, size: 20, totalElements: 0, totalPages: 0 });
-  readonly statuses = Object.keys(ORDER_STATUS_LABELS) as OrderStatus[];
+  readonly statuses = Object.keys(ORDER_TRANSITIONS) as OrderStatus[];
 
   onStatusFilter(value: string) {
     this.statusFilter.set((value || null) as OrderStatus | null);
@@ -83,7 +86,7 @@ export class OrderListComponent {
   isLoading = this.ordersResource.isLoading;
   error = this.ordersResource.error;
 
-  readonly statusLabels = ORDER_STATUS_LABELS;
+  
   readonly statusClass = orderStatusClass;
 
   nextStatuses(order: OrderResponse): OrderStatus[] {
@@ -93,11 +96,11 @@ export class OrderListComponent {
   changeStatus(orderId: number, status: OrderStatus) {
     this.orderService.updateStatus(orderId, status).subscribe({
       next: () => {
-        this.notificationService.success(`Pedido actualizado a ${ORDER_STATUS_LABELS[status]}`);
+        this.notificationService.success(this.t().adminOrders.updated(this.t().orderStatus[status]));
         this.ordersResource.reload();
       },
       error: () => {
-        this.notificationService.error('Error al actualizar el estado del pedido. Por favor, inténtalo de nuevo.');
+        this.notificationService.error(this.t().adminOrders.updateError);
       }
     });
   }

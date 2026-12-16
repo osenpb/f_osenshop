@@ -8,7 +8,8 @@ import { BaseChartDirective } from 'ng2-charts';
 import { DashboardService } from '../../../../services/dashboard.service';
 import { OrderService } from '../../../../services/order.service';
 import { DashboardSummary, SalesPoint } from '../../../../interfaces/dashboard/dashboard.interface';
-import { ORDER_STATUS_LABELS, OrderStatus } from '../../../../interfaces/order/order-response.interface';
+import { OrderStatus } from '../../../../interfaces/order/order-response.interface';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 const STATUS_ORDER: OrderStatus[] = ['PENDING', 'PAID', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
 
@@ -29,12 +30,14 @@ const EMPTY_SUMMARY: DashboardSummary = { totalOrders: 0, revenue: 0, averageTic
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminDashboardComponent {
+  protected readonly t = inject(I18nService).t;
+  protected readonly locale = inject(I18nService).locale;
 
   private dashboardService = inject(DashboardService);
   private orderService = inject(OrderService);
 
   readonly periods = [7, 30, 90];
-  readonly statusLabels = ORDER_STATUS_LABELS;
+  
   readonly statusColors = STATUS_COLORS;
   readonly statuses = STATUS_ORDER;
 
@@ -99,10 +102,10 @@ export class AdminDashboardComponent {
   salesChartData = computed<ChartData<'line'>>(() => {
     const points = this.lastSales() ?? [];
     return {
-      labels: points.map(point => new Date(`${point.date}T00:00:00`).toLocaleDateString('es-PE', { day: '2-digit', month: 'short' })),
+      labels: points.map(point => new Date(`${point.date}T00:00:00`).toLocaleDateString(this.locale(), { day: '2-digit', month: 'short' })),
       datasets: [{
         data: points.map(point => point.revenue),
-        label: 'Ingresos',
+        label: this.t().dashboard.revenue,
         borderColor: '#42A5F5',
         backgroundColor: 'rgba(66, 165, 245, 0.15)',
         fill: true,
@@ -134,7 +137,7 @@ export class AdminDashboardComponent {
   };
 
   statusChartData = computed<ChartData<'doughnut'>>(() => ({
-    labels: this.statusCounts().map(item => ORDER_STATUS_LABELS[item.status]),
+    labels: this.statusCounts().map(item => this.t().orderStatus[item.status]),
     datasets: [{
       data: this.statusCounts().map(item => item.count),
       backgroundColor: this.statusCounts().map(item => STATUS_COLORS[item.status]),

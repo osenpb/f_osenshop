@@ -4,6 +4,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { CategoryService } from '../../../../services/category.service';
 import { NotificationService } from '../../../../services/notification.service';
 import { CategoryResponse } from '../../../product/interfaces/category-response.interface';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-admin-categories-list',
@@ -12,6 +13,8 @@ import { CategoryResponse } from '../../../product/interfaces/category-response.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoriesListComponent {
+  private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
 
   private categoryService = inject(CategoryService);
   private notifications = inject(NotificationService);
@@ -57,14 +60,14 @@ export class CategoriesListComponent {
 
     request$.subscribe({
       next: () => {
-        this.notifications.success(id === this.NEW ? 'Categoría creada' : 'Categoría actualizada');
+        this.notifications.success(id === this.NEW ? this.t().adminCategories.created : this.t().adminCategories.updated);
         this.isSaving.set(false);
         this.editingId.set(null);
         this.categoriesResource.reload();
       },
       error: (err: HttpErrorResponse) => {
         this.isSaving.set(false);
-        this.notifications.error(err.error?.message ?? 'No se pudo guardar la categoría');
+        this.notifications.error(this.i18n.serverMessage(err.error?.message, this.t().adminCategories.saveError));
       },
     });
   }
@@ -83,13 +86,13 @@ export class CategoriesListComponent {
 
     this.categoryService.deleteCategory(target.id).subscribe({
       next: () => {
-        this.notifications.success('Categoría eliminada');
+        this.notifications.success(this.t().adminCategories.deleted);
         this.deleteTarget.set(null);
         this.categoriesResource.reload();
       },
       error: (err: HttpErrorResponse) => {
         this.deleteTarget.set(null);
-        this.notifications.error(err.error?.message ?? 'No se pudo eliminar la categoría');
+        this.notifications.error(this.i18n.serverMessage(err.error?.message, this.t().adminCategories.deleteError));
       },
     });
   }

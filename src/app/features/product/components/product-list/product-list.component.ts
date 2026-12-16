@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { ProductService } from '../../../../services/product.service';
 import { smoothScrollToElement } from '../../../../shared/utils/smooth-scroll';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-home-product-list',
@@ -11,6 +12,7 @@ import { smoothScrollToElement } from '../../../../shared/utils/smooth-scroll';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListComponent {
+  protected readonly t = inject(I18nService).t;
 
   private productService = inject(ProductService);
 

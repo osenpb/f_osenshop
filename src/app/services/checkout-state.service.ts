@@ -7,9 +7,11 @@ import { CheckoutRequest } from '../interfaces/checkout/checkout-request.interfa
 import { OrderFormRequest } from '../interfaces/order/order-form-request.interface';
 import { LoggingService } from './logging.service';
 import { NotificationService } from './notification.service';
+import { I18nService } from '../core/i18n/i18n.service';
 
 @Injectable({ providedIn: 'root' })
 export class CheckoutStateService {
+  private readonly i18n = inject(I18nService);
 
   private cartService = inject(CartService);
   private paymentService = inject(PaymentService);
@@ -64,7 +66,7 @@ export class CheckoutStateService {
             this.loggingService.info('Pago confirmado', 'CheckoutStateService');
             this.onPaymentSuccess();
           } else {
-            this.notifications.info('Tu pago está en revisión. Te avisaremos en "Mis órdenes" cuando se confirme.');
+            this.notifications.info(this.i18n.t().checkout.underReview);
             this.router.navigate(['/order']);
           }
           if (onComplete) onComplete();
@@ -72,7 +74,7 @@ export class CheckoutStateService {
         error: (err) => {
           this.loggingService.error('Payment error', err, 'CheckoutStateService');
           this.cartService.cartResource.reload();
-          this.notifications.error(err?.error?.message ?? 'No se pudo procesar el pago. Inténtalo nuevamente.');
+          this.notifications.error(this.i18n.serverMessage(err?.error?.message, this.i18n.t().checkout.paymentError));
           if (onComplete) onComplete();
         }
       });

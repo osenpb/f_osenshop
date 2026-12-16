@@ -7,25 +7,25 @@
       <a [routerLink]="['/home/product/detail', item.productResponse.id]"
          class="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-[var(--color-canvas)]">
         <img [src]="item.productResponse.imageUrl" [attr.srcset]="item.productResponse.imageUrl | imageSrcset" sizes="80px"
-             [alt]="item.productResponse.name" width="80" height="80" loading="lazy" class="h-full w-full object-cover" />
+             [alt]="catalog(item.productResponse.name)" width="80" height="80" loading="lazy" class="h-full w-full object-cover" />
       </a>
 
       <div class="min-w-0 flex-1">
-        <h3 class="truncate text-sm font-semibold text-[var(--color-ink)]">{{ item.productResponse.name }}</h3>
-        <p class="text-xs text-[var(--color-muted)]">{{ item.productResponse.category.name }}</p>
+        <h3 class="truncate text-sm font-semibold text-[var(--color-ink)]">{{ catalog(item.productResponse.name) }}</h3>
+        <p class="text-xs text-[var(--color-muted)]">{{ catalog(item.productResponse.category.name) }}</p>
         <p class="mt-1 text-sm">S/ {{ item.productResponse.price | number:'1.2-2' }}</p>
       </div>
 
-      <div class="flex items-center rounded-md border border-[var(--color-border)]" role="group" aria-label="Cantidad">
+      <div class="flex items-center rounded-md border border-[var(--color-border)]" role="group" [attr.aria-label]="t().common.quantity">
         <button type="button" (click)="changeQuantity(item, -1)"
                 [disabled]="item.quantity <= 1 || cartService.isPending(item.productResponse.id)"
                 class="h-9 w-9 cursor-pointer text-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
-                aria-label="Disminuir cantidad">−</button>
+                [attr.aria-label]="t().common.decreaseQuantity">−</button>
         <span class="w-8 text-center text-sm font-medium" aria-live="polite">{{ item.quantity }}</span>
         <button type="button" (click)="changeQuantity(item, 1)"
                 [disabled]="item.quantity >= item.productResponse.stock || cartService.isPending(item.productResponse.id)"
                 class="h-9 w-9 cursor-pointer text-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
-                aria-label="Aumentar cantidad">+</button>
+                [attr.aria-label]="t().common.increaseQuantity">+</button>
       </div>
 
       <p class="w-24 text-right text-sm font-semibold text-[var(--color-ink)]">
@@ -35,7 +35,7 @@
       <button type="button" (click)="removeFromCart(item)"
               [disabled]="cartService.isPending(item.productResponse.id)"
               class="cursor-pointer rounded-md p-2 text-[var(--color-muted)] hover:text-[var(--color-danger)] disabled:opacity-40"
-              [attr.aria-label]="'Quitar ' + item.productResponse.name">
+              [attr.aria-label]="t().cart.removeNamed(catalog(item.productResponse.name))">
         <i class="pi pi-trash"></i>
       </button>
     </article>

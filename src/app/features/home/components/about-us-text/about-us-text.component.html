@@ -4,27 +4,24 @@
       <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-primary)] text-2xl font-bold text-white">O</span>
       <div>
         <h1 class="text-3xl font-bold">Osen<span class="font-light text-[var(--color-muted)]">Shop</span></h1>
-        <p class="text-sm text-[var(--color-muted)]">Más que una tienda, una visión.</p>
+        <p class="text-sm text-[var(--color-muted)]">{{ t().about.motto }}</p>
       </div>
     </header>
 
     <div class="max-w-prose space-y-4 text-sm leading-relaxed text-[var(--color-text)]">
       <p>
-        Hola, soy <strong>Osen</strong>, el creador detrás de este espacio. OsenShop nació de una pasión por el diseño
-        minimalista y la funcionalidad intuitiva. Las imágenes utilizadas buscan integrarse con el estilo que quiero mostrar.
+        {{ t().about.introBefore }} <strong>Osen</strong>{{ t().about.introAfter }}
       </p>
       <p>
-        Este e-commerce es mi proyecto personal para explorar el desarrollo fullstack con Angular y Spring Boot. Desde la
-        interfaz hasta la experiencia de compra y la gestión de productos, cada detalle está pensado para sacar el máximo
-        provecho de esta experiencia como desarrollador, y seguiré implementando mejoras con el tiempo.
+        {{ t().about.project }}
       </p>
-      <p>¡Gracias por leer hasta aquí!</p>
+      <p>{{ t().about.thanks }}</p>
     </div>
 
     <div class="flex flex-col gap-3 pt-2 sm:flex-row">
       <a href="https://oswaldo-perez-dev.netlify.app/" target="_blank" rel="noopener noreferrer"
-         class="btn btn-primary no-underline !text-white">Mi portafolio</a>
-      <a routerLink="/home/index" class="btn btn-outline no-underline">Explorar productos</a>
+         class="btn btn-primary no-underline !text-white">{{ t().about.portfolio }}</a>
+      <a routerLink="/home/index" class="btn btn-outline no-underline">{{ t().about.explore }}</a>
     </div>
   </article>
 </section>
