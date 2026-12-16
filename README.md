@@ -4,7 +4,9 @@
 
 Headphones, phones, keyboards and more, with card payments through Mercado Pago, prices in Peruvian soles and an interface in Spanish or English.
 
-![OsenShop storefront](docs/preview/01-inicio.png)
+[![OsenShop demo: browsing, checkout and admin panel](docs/preview/demo.webp)](docs/preview/demo.mp4)
+
+*Recorded against the real app with Mercado Pago test credentials. [Watch the full video](docs/preview/demo.mp4).*
 
 ## For shoppers
 

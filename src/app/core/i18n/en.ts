@@ -335,7 +335,7 @@ export const en: Dictionary = {
     updateError: 'The order status could not be updated. Please try again.',
   },
   adminProducts: {
-    title: 'Product',
+    title: 'Inventory',
     subtitle: 'OsenShop administration panel',
     searchPlaceholder: 'Search by name…',
     add: '+ Add product',
