@@ -1,19 +1,19 @@
 <section class="mx-auto max-w-[88rem] px-4 py-8 sm:px-6">
 
-  <nav aria-label="Ruta de navegación" class="mb-6 text-sm text-[var(--color-muted)]">
+  <nav [attr.aria-label]="t().product.breadcrumb" class="mb-6 text-sm text-[var(--color-muted)]">
     <ol class="flex flex-wrap items-center gap-2">
-      <li><a routerLink="/home/index" class="no-underline hover:underline">Tienda</a></li>
+      <li><a routerLink="/home/index" class="no-underline hover:underline">{{ t().nav.store }}</a></li>
       @if (product(); as p) {
         <li aria-hidden="true">/</li>
-        <li>{{ p.category.name }}</li>
+        <li>{{ catalog(p.category.name) }}</li>
         <li aria-hidden="true">/</li>
-        <li class="font-medium text-[var(--color-ink)]" aria-current="page">{{ p.name }}</li>
+        <li class="font-medium text-[var(--color-ink)]" aria-current="page">{{ catalog(p.name) }}</li>
       }
     </ol>
   </nav>
 
   @if (isLoading()) {
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-2" aria-busy="true" aria-label="Cargando producto">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-2" aria-busy="true" [attr.aria-label]="t().product.loading">
       <div class="skeleton aspect-square"></div>
       <div class="space-y-4 py-4">
         <div class="skeleton h-4 w-1/4"></div>
@@ -27,36 +27,36 @@
 
       <div class="aspect-square overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-tile)] p-6 sm:p-10">
         <img [src]="p.imageUrl" [attr.srcset]="p.imageUrl | imageSrcset" sizes="(min-width: 1024px) 40vw, 90vw"
-             [alt]="p.name" width="640" height="640" decoding="async" fetchpriority="high"
+             [alt]="catalog(p.name)" width="640" height="640" decoding="async" fetchpriority="high"
              class="h-full w-full object-contain mix-blend-multiply" />
       </div>
 
       <div class="flex flex-col">
         <div class="mb-3 flex flex-wrap items-center gap-3">
           <span class="badge bg-[var(--color-tile)] !px-3 !py-1.5 text-[var(--color-ink)]">
-            {{ p.category.name }}
+            {{ catalog(p.category.name) }}
           </span>
           @if (p.stock > 0) {
             <span class="flex items-center gap-1.5 text-xs font-medium text-[var(--color-success)]">
               <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-success)]"></span>
-              En stock ({{ p.stock }} disponibles)
+              {{ t().product.inStock(p.stock) }}
             </span>
           } @else {
-            <span class="text-xs font-medium text-[var(--color-danger)]">Agotado</span>
+            <span class="text-xs font-medium text-[var(--color-danger)]">{{ t().common.outOfStock }}</span>
           }
         </div>
 
-        <h1 class="display text-3xl sm:text-5xl">{{ p.name }}</h1>
+        <h1 class="display text-3xl sm:text-5xl">{{ catalog(p.name) }}</h1>
         <p class="mt-3 text-2xl font-semibold text-[var(--color-ink)]">S/ {{ p.price | number:'1.2-2' }}</p>
 
         <div class="my-6 border-t border-[var(--color-border)]"></div>
 
-        <h2 class="widget-title">Descripción</h2>
-        <p class="max-w-prose text-sm leading-relaxed text-[var(--color-muted)]">{{ p.description }}</p>
+        <h2 class="widget-title">{{ t().common.description }}</h2>
+        <p class="max-w-prose text-sm leading-relaxed text-[var(--color-muted)]">{{ catalog(p.description) }}</p>
 
         @if (p.stock > 0 && p.stock <= 10) {
           <div class="mt-6" role="status">
-            <p class="mb-2 text-sm font-medium text-[var(--color-ink)]">¡Date prisa, quedan solo {{ p.stock }} unidades!</p>
+            <p class="mb-2 text-sm font-medium text-[var(--color-ink)]">{{ t().product.hurry(p.stock) }}</p>
             <div class="h-1.5 overflow-hidden rounded-full bg-[var(--color-border)]">
               <div class="h-full rounded-full bg-[var(--color-ink)]" [style.width.%]="p.stock * 10"></div>
             </div>
@@ -65,52 +65,52 @@
 
         <div class="mt-8">
           @if (p.stock <= 0) {
-            <p class="text-sm text-[var(--color-muted)]">Este producto no está disponible por el momento.</p>
+            <p class="text-sm text-[var(--color-muted)]">{{ t().product.unavailable }}</p>
           } @else if (isAuthenticated()) {
             @if (productQuantityInCart() > 0) {
-              <p class="mb-3 text-sm text-[var(--color-muted)]">Ya tienes {{ productQuantityInCart() }} en tu carrito.</p>
+              <p class="mb-3 text-sm text-[var(--color-muted)]">{{ t().product.alreadyInCart(productQuantityInCart()) }}</p>
             }
             <div class="flex flex-wrap items-center gap-4">
-              <div class="flex items-center rounded-[var(--radius)] border border-[var(--color-border)]" role="group" aria-label="Cantidad">
-                <button type="button" (click)="decrease()" [disabled]="quantity() <= 1" aria-label="Disminuir cantidad"
+              <div class="flex items-center rounded-[var(--radius)] border border-[var(--color-border)]" role="group" [attr.aria-label]="t().common.quantity">
+                <button type="button" (click)="decrease()" [disabled]="quantity() <= 1" [attr.aria-label]="t().common.decreaseQuantity"
                         class="h-12 w-11 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">−</button>
                 <input #qty type="number" min="1" [max]="remainingStock()" [value]="quantity()"
-                       (input)="setQuantity(qty.valueAsNumber)" aria-label="Cantidad a agregar"
+                       (input)="setQuantity(qty.valueAsNumber)" [attr.aria-label]="t().product.quantityToAdd"
                        class="w-12 border-0 bg-transparent text-center text-sm font-semibold focus:outline-none" />
-                <button type="button" (click)="increase()" [disabled]="quantity() >= remainingStock()" aria-label="Aumentar cantidad"
+                <button type="button" (click)="increase()" [disabled]="quantity() >= remainingStock()" [attr.aria-label]="t().common.increaseQuantity"
                         class="h-12 w-11 cursor-pointer text-lg hover:text-[var(--color-primary)] disabled:opacity-40">+</button>
               </div>
 
               <button type="button" (click)="addToCart()" [disabled]="isAddingToCart() || !canAddSelectedQuantity()"
                       class="btn btn-primary btn-lg flex-1">
                 @if (isAddingToCart()) {
-                  <i class="pi pi-spin pi-spinner"></i> Agregando…
+                  <i class="pi pi-spin pi-spinner"></i> {{ t().product.addingDetail }}
                 } @else if (remainingStock() === 0) {
-                  Stock máximo en tu carrito
+                  {{ t().product.maxInCart }}
                 } @else {
-                  Agregar al carrito · S/ {{ p.price * quantity() | number:'1.2-2' }}
+                  {{ t().product.addDetail }} · S/ {{ p.price * quantity() | number:'1.2-2' }}
                 }
               </button>
             </div>
           } @else {
             <div class="rounded-[var(--radius)] bg-[var(--color-tile)] p-4 text-sm">
               <i class="pi pi-lock mr-2 text-[var(--color-muted)]"></i>
-              <a routerLink="/auth/login">Inicia sesión</a> para agregar este producto al carrito.
+              <a routerLink="/auth/login">{{ t().product.signInLink }}</a> {{ t().product.signInSuffix }}
             </div>
           }
         </div>
 
         <ul class="mt-8 grid grid-cols-1 gap-3 border-t border-[var(--color-border)] pt-6 text-sm text-[var(--color-muted)] sm:grid-cols-2">
-          <li class="flex items-center gap-3 rounded-[var(--radius)] bg-[var(--color-tile)] px-4 py-3"><i class="pi pi-truck"></i> Envío a todo el país</li>
-          <li class="flex items-center gap-3 rounded-[var(--radius)] bg-[var(--color-tile)] px-4 py-3"><i class="pi pi-shield"></i> Garantía de autenticidad</li>
+          <li class="flex items-center gap-3 rounded-[var(--radius)] bg-[var(--color-tile)] px-4 py-3"><i class="pi pi-truck"></i> {{ t().product.shipping }}</li>
+          <li class="flex items-center gap-3 rounded-[var(--radius)] bg-[var(--color-tile)] px-4 py-3"><i class="pi pi-shield"></i> {{ t().product.authenticity }}</li>
         </ul>
       </div>
     </div>
   } @else {
     <div class="card flex flex-col items-center gap-3 py-20 text-center">
       <i class="pi pi-exclamation-triangle text-3xl text-[var(--color-muted)]"></i>
-      <h2 class="text-lg font-semibold">Producto no encontrado</h2>
-      <a routerLink="/home/index" class="btn btn-outline no-underline">Volver a la tienda</a>
+      <h2 class="text-lg font-semibold">{{ t().product.notFound }}</h2>
+      <a routerLink="/home/index" class="btn btn-outline no-underline">{{ t().product.backToStore }}</a>
     </div>
   }
 </section>

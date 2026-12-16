@@ -8,6 +8,7 @@ import { ProductService } from '../../../../services/product.service';
 import { AuthService } from '../../../../services/auth.service';
 import { CartService } from '../../../../services/cart.service';
 import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 
 @Component({
@@ -17,6 +18,8 @@ import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductDetailComponent {
+  protected readonly catalog = inject(I18nService).catalog;
+  protected readonly t = inject(I18nService).t;
 
   private productService = inject(ProductService);
   private authService = inject(AuthService);
@@ -65,7 +68,7 @@ export class ProductDetailComponent {
     const product = this.product();
     if (!product || this.isAddingToCart() || !this.canAddSelectedQuantity()) return;
 
-    this.cartService.addToCart(product.id, this.quantity(), `${product.name} agregado al carrito`);
+    this.cartService.addToCart(product.id, this.quantity(), this.t().product.added(this.catalog(product.name)));
     this.quantity.set(1);
   }
 

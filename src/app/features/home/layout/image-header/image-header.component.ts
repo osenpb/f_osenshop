@@ -1,5 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, inject } from '@angular/core';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-home-image-header',
@@ -8,8 +9,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageHeaderComponent {
+  protected readonly t = inject(I18nService).t;
 
-  title = input<string>('Tienda');
+  title = input<string>('');
   subtitle = input<string>('');
 
   scrollToCatalog(): void {

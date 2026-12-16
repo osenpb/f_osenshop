@@ -7,6 +7,7 @@ import { RegisterRequest } from '../interfaces/auth/register-request.interface';
 import { LoginRequest } from '../interfaces/auth/login-request.interface';
 import { TokenResponse } from '../interfaces/auth/token-response.interface';
 import { LoggingService } from './logging.service';
+import { I18nService } from '../core/i18n/i18n.service';
 
 export type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
 
@@ -14,6 +15,7 @@ export type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
   providedIn: 'root'
 })
 export class AuthService {
+  private readonly i18n = inject(I18nService);
   private readonly baseUrl = `${environment.apiUrl}/auth`;
   private http = inject(HttpClient);
   private loggingService = inject(LoggingService);
@@ -44,10 +46,10 @@ export class AuthService {
         tap(user => this.setAuthentication(user)),
         catchError((error: HttpErrorResponse) => {
           const message = error.status === 401 || error.status === 403
-            ? 'Credenciales incorrectas'
+            ? this.i18n.t().auth.wrongCredentials
             : error.status === 429
-              ? 'Demasiados intentos, espera un momento'
-              : 'Error de conexión con el servidor';
+              ? this.i18n.t().auth.tooManyAttempts
+              : this.i18n.t().auth.connectionError;
           return throwError(() => new Error(message));
         })
       );
@@ -58,8 +60,8 @@ export class AuthService {
       .pipe(
         catchError((error: HttpErrorResponse) => {
           const message = error.status === 429
-            ? 'Demasiados intentos, espera un momento'
-            : error.error?.message ?? 'No se pudo completar el registro';
+            ? this.i18n.t().auth.tooManyAttempts
+            : this.i18n.serverMessage(error.error?.message, this.i18n.t().auth.registerError);
           return throwError(() => new Error(message));
         })
       );

@@ -5,32 +5,32 @@
       <div class="space-y-3 md:col-span-2">
         <h2 class="text-xl font-bold !text-white">Osen<span class="font-light text-white/60">Shop</span></h2>
         <p class="max-w-sm text-sm leading-relaxed text-white/70">
-          Tecnología seleccionada para quienes buscan diseño, calidad y rendimiento en cada detalle.
+          {{ t().footer.tagline }}
         </p>
       </div>
 
-      <nav aria-label="Tienda">
-        <h3 class="mb-4 text-sm font-semibold !text-white">Tienda</h3>
+      <nav [attr.aria-label]="t().nav.store">
+        <h3 class="mb-4 text-sm font-semibold !text-white">{{ t().nav.store }}</h3>
         <ul class="space-y-2 text-sm">
-          <li><a routerLink="/home/index" class="text-white/70 no-underline hover:text-white">Todos los productos</a></li>
-          <li><a routerLink="/home/brands" class="text-white/70 no-underline hover:text-white">Marcas</a></li>
-          <li><a routerLink="/home/about" class="text-white/70 no-underline hover:text-white">Nosotros</a></li>
+          <li><a routerLink="/home/index" class="text-white/70 no-underline hover:text-white">{{ t().footer.allProducts }}</a></li>
+          <li><a routerLink="/home/brands" class="text-white/70 no-underline hover:text-white">{{ t().nav.brands }}</a></li>
+          <li><a routerLink="/home/about" class="text-white/70 no-underline hover:text-white">{{ t().nav.about }}</a></li>
         </ul>
       </nav>
 
-      <nav aria-label="Cuenta">
-        <h3 class="mb-4 text-sm font-semibold !text-white">Mi cuenta</h3>
+      <nav [attr.aria-label]="t().footer.account">
+        <h3 class="mb-4 text-sm font-semibold !text-white">{{ t().footer.myAccount }}</h3>
         <ul class="space-y-2 text-sm">
-          <li><a routerLink="/order" class="text-white/70 no-underline hover:text-white">Mis órdenes</a></li>
-          <li><a routerLink="/cart" class="text-white/70 no-underline hover:text-white">Carrito</a></li>
-          <li><a routerLink="/auth/login" class="text-white/70 no-underline hover:text-white">Iniciar sesión</a></li>
+          <li><a routerLink="/order" class="text-white/70 no-underline hover:text-white">{{ t().common.myOrders }}</a></li>
+          <li><a routerLink="/cart" class="text-white/70 no-underline hover:text-white">{{ t().footer.cart }}</a></li>
+          <li><a routerLink="/auth/login" class="text-white/70 no-underline hover:text-white">{{ t().common.signIn }}</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-sm text-white/50 md:flex-row">
-      <span>© {{ currentYear }} OsenShop. Todos los derechos reservados.</span>
-      <span>Desarrollado por <span class="font-medium text-white/70">Osen</span></span>
+      <span>© {{ currentYear }} OsenShop. {{ t().footer.rights }}</span>
+      <span>{{ t().footer.developedBy }} <span class="font-medium text-white/70">Osen</span></span>
     </div>
   </div>
 </footer>

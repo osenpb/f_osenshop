@@ -1,43 +1,43 @@
 <section class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
   <a [routerLink]="backLink()" class="mb-6 inline-flex items-center gap-2 text-sm font-medium no-underline">
-    <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ backLabel() }}
+    <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ backLabel() ?? t().orders.backToMine }}
   </a>
 
   @if (isLoading()) {
-    <div class="space-y-4" aria-busy="true" aria-label="Cargando orden">
+    <div class="space-y-4" aria-busy="true" [attr.aria-label]="t().orders.loadingOne">
       <div class="skeleton h-24"></div>
       <div class="skeleton h-48"></div>
     </div>
   } @else if (notFound()) {
     <div class="card p-8 text-center" role="alert">
-      <p class="text-lg font-semibold text-[var(--color-ink)]">Orden no encontrada</p>
-      <p class="mt-1 text-sm text-[var(--color-muted)]">La orden no existe o no tienes acceso a ella.</p>
+      <p class="text-lg font-semibold text-[var(--color-ink)]">{{ t().orders.notFound }}</p>
+      <p class="mt-1 text-sm text-[var(--color-muted)]">{{ t().orders.notFoundText }}</p>
     </div>
   } @else if (error()) {
     <div class="card p-6 text-center text-[var(--color-danger)]" role="alert">
-      No pudimos cargar la orden. Inténtalo nuevamente.
+      {{ t().orders.loadOneError }}
     </div>
   } @else if (order(); as order) {
     <header class="mb-6 flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-bold">Orden #{{ order.id }}</h1>
-        <p class="mt-1 text-sm text-[var(--color-muted)]">{{ order.createdAt | date:'dd MMM yyyy, HH:mm' }}</p>
+        <h1 class="text-2xl font-bold">{{ t().orders.number(order.id) }}</h1>
+        <p class="mt-1 text-sm text-[var(--color-muted)]">{{ order.createdAt | date:'dd MMM yyyy, HH:mm':undefined:locale() }}</p>
       </div>
       <span class="rounded-full px-3 py-1 text-xs font-medium" [ngClass]="statusClass(order.status)">
-        {{ statusLabels[order.status] }}
+        {{ t().orderStatus[order.status] }}
       </span>
     </header>
 
     <div class="grid gap-4 md:grid-cols-[1fr_18rem]">
       <div class="card overflow-hidden">
-        <h2 class="border-b border-[var(--color-border)] bg-[var(--color-canvas)] px-5 py-3 text-sm">Productos</h2>
+        <h2 class="border-b border-[var(--color-border)] bg-[var(--color-canvas)] px-5 py-3 text-sm">{{ t().common.products }}</h2>
         <ul class="divide-y divide-[var(--color-border)] px-5">
           @for (item of order.orderItems; track item.id) {
             <li class="flex items-center gap-4 py-3">
-              <img [src]="item.productResponse.imageUrl" [attr.srcset]="item.productResponse.imageUrl | imageSrcset" sizes="56px" [alt]="item.productResponse.name"
+              <img [src]="item.productResponse.imageUrl" [attr.srcset]="item.productResponse.imageUrl | imageSrcset" sizes="56px" [alt]="catalog(item.productResponse.name)"
                    width="56" height="56" loading="lazy" class="h-14 w-14 rounded-md object-cover" />
               <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-medium">{{ item.productResponse.name }}</p>
+                <p class="truncate text-sm font-medium">{{ catalog(item.productResponse.name) }}</p>
                 <p class="text-xs text-[var(--color-muted)]">{{ item.quantity }} × S/ {{ item.price | number:'1.2-2' }}</p>
               </div>
               <p class="text-sm font-medium">S/ {{ item.price * item.quantity | number:'1.2-2' }}</p>
@@ -45,29 +45,29 @@
           }
         </ul>
         <dl class="space-y-1 border-t border-[var(--color-border)] px-5 py-4 text-sm">
-          <div class="flex justify-between"><dt class="text-[var(--color-muted)]">Subtotal</dt>
+          <div class="flex justify-between"><dt class="text-[var(--color-muted)]">{{ t().common.subtotal }}</dt>
             <dd>S/ {{ subtotal(order) | number:'1.2-2' }}</dd></div>
-          <div class="flex justify-between font-semibold text-[var(--color-ink)]"><dt>Total</dt>
+          <div class="flex justify-between font-semibold text-[var(--color-ink)]"><dt>{{ t().common.total }}</dt>
             <dd>S/ {{ order.total | number:'1.2-2' }}</dd></div>
         </dl>
       </div>
 
       <aside class="card h-fit p-5 text-sm">
-        <h2 class="mb-3 text-sm">Datos del pedido</h2>
+        <h2 class="mb-3 text-sm">{{ t().orders.data }}</h2>
         <dl class="space-y-3">
           @if (showCustomer()) {
-            <div><dt class="text-xs text-[var(--color-muted)]">Cliente</dt><dd>UID {{ order.userId }}</dd></div>
+            <div><dt class="text-xs text-[var(--color-muted)]">{{ t().common.customer }}</dt><dd>UID {{ order.userId }}</dd></div>
           }
-          <div><dt class="text-xs text-[var(--color-muted)]">Dirección de envío</dt><dd>{{ order.shippingAddress }}</dd></div>
+          <div><dt class="text-xs text-[var(--color-muted)]">{{ t().common.shippingAddress }}</dt><dd>{{ order.shippingAddress }}</dd></div>
           @if (order.contactPhone) {
-            <div><dt class="text-xs text-[var(--color-muted)]">Teléfono</dt><dd>{{ order.contactPhone }}</dd></div>
+            <div><dt class="text-xs text-[var(--color-muted)]">{{ t().orders.phone }}</dt><dd>{{ order.contactPhone }}</dd></div>
           }
           @if (order.documentNumber) {
-            <div><dt class="text-xs text-[var(--color-muted)]">Documento</dt>
+            <div><dt class="text-xs text-[var(--color-muted)]">{{ t().orders.document }}</dt>
               <dd>{{ order.documentType }} {{ order.documentNumber }}</dd></div>
           }
           @if (order.notificationEmail) {
-            <div><dt class="text-xs text-[var(--color-muted)]">Correo de notificación</dt>
+            <div><dt class="text-xs text-[var(--color-muted)]">{{ t().orders.notificationEmail }}</dt>
               <dd class="break-all">{{ order.notificationEmail }}</dd></div>
           }
         </dl>

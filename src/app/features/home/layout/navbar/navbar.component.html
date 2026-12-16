@@ -1,21 +1,21 @@
 <header class="sticky top-0 z-40 rounded-t-[var(--radius-sheet)] bg-white/90 backdrop-blur-md">
   <div class="mx-auto grid h-[var(--header-height)] max-w-[88rem] grid-cols-[auto_1fr_auto] items-center gap-6 px-4 sm:px-6">
 
-    <a routerLink="/home/index" class="flex items-center gap-2.5 no-underline" aria-label="OsenShop, ir al inicio">
+    <a routerLink="/home/index" class="flex items-center gap-2.5 no-underline" [attr.aria-label]="t().nav.homeLink">
       <img src="/img/logo_osenshop.jpg" alt="" width="36" height="36" class="h-9 w-9 rounded-full object-cover" />
       <span class="text-xl font-bold tracking-tight text-[var(--color-ink)]">
         Osen<span class="font-light text-[var(--color-muted)]">Shop</span>
       </span>
     </a>
 
-    <nav class="hidden justify-center lg:flex" aria-label="Principal">
+    <nav class="hidden justify-center lg:flex" [attr.aria-label]="t().nav.main">
       <ul class="flex items-center gap-8 text-sm font-medium">
         @for (link of links; track link.path) {
           <li>
             <a [routerLink]="link.path"
                routerLinkActive="!border-[var(--color-ink)]"
                class="border-b-2 border-transparent py-1.5 text-[var(--color-ink)] no-underline transition-colors hover:border-[var(--color-border)]">
-              {{ link.label }}
+              {{ t().nav[link.key] }}
             </a>
           </li>
         }
@@ -23,10 +23,11 @@
     </nav>
 
     <div class="col-start-3 flex items-center gap-1 sm:gap-2">
+      <app-language-switcher class="text-[var(--color-ink)]" />
       @if (isAuthenticated()) {
         <a routerLink="/cart"
            class="relative rounded-full p-2.5 text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-canvas)]"
-           [attr.aria-label]="'Carrito, ' + cartCount() + ' productos'">
+           [attr.aria-label]="t().nav.cart(cartCount())">
           <i class="pi pi-shopping-bag text-lg"></i>
           @if (cartCount() > 0) {
             <span class="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full
@@ -50,25 +51,25 @@
           @if (isUserMenuOpen()) {
             <div role="menu" class="card absolute right-0 mt-2 w-56 overflow-hidden p-1.5 shadow-[var(--shadow-md)]">
               @if (user()?.role === 'ROLE_ADMIN') {
-                <a role="menuitem" routerLink="/admin" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">Panel de administración</a>
+                <a role="menuitem" routerLink="/admin" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">{{ t().nav.adminPanel }}</a>
               }
-              <a role="menuitem" routerLink="/order" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">Mis órdenes</a>
+              <a role="menuitem" routerLink="/order" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text)] no-underline hover:bg-[var(--color-canvas)]">{{ t().common.myOrders }}</a>
               <button role="menuitem" type="button" (click)="logout()"
                       class="mt-1 block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-[var(--color-danger)] hover:bg-[var(--color-canvas)]">
-                Cerrar sesión
+                {{ t().common.signOut }}
               </button>
             </div>
           }
         </div>
       } @else {
-        <a routerLink="/auth/login" aria-label="Iniciar sesión"
+        <a routerLink="/auth/login" [attr.aria-label]="t().common.signIn"
            class="rounded-full p-2.5 text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-canvas)]">
           <i class="pi pi-user text-lg"></i>
         </a>
       }
 
       <button type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()"
-              aria-label="Abrir menú"
+              [attr.aria-label]="t().nav.openMenu"
               class="cursor-pointer rounded-full p-2.5 text-[var(--color-ink)] hover:bg-[var(--color-canvas)] lg:hidden">
         <i class="pi text-lg" [class.pi-bars]="!mobileMenuOpen()" [class.pi-times]="mobileMenuOpen()"></i>
       </button>
@@ -76,28 +77,28 @@
   </div>
 
   @if (mobileMenuOpen()) {
-    <nav class="border-t border-[var(--color-border)] bg-white px-4 py-3 lg:hidden" aria-label="Móvil">
+    <nav class="border-t border-[var(--color-border)] bg-white px-4 py-3 lg:hidden" [attr.aria-label]="t().nav.mobile">
       <ul class="space-y-1">
         @for (link of links; track link.path) {
           <li>
             <a [routerLink]="link.path" routerLinkActive="!bg-[var(--color-canvas)] !text-[var(--color-ink)]"
                class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">
-              {{ link.label }}
+              {{ t().nav[link.key] }}
             </a>
           </li>
         }
         @if (isAuthenticated()) {
           @if (user()?.role === 'ROLE_ADMIN') {
-            <li><a routerLink="/admin" class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">Administración</a></li>
+            <li><a routerLink="/admin" class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">{{ t().nav.admin }}</a></li>
           }
-          <li><a routerLink="/order" class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">Mis órdenes</a></li>
+          <li><a routerLink="/order" class="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-muted)] no-underline">{{ t().common.myOrders }}</a></li>
           <li>
             <button type="button" (click)="logout()" class="block w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-base font-medium text-[var(--color-danger)]">
-              Cerrar sesión
+              {{ t().common.signOut }}
             </button>
           </li>
         } @else {
-          <li><a routerLink="/auth/login" class="btn btn-primary mt-2 w-full no-underline !text-white">Iniciar sesión</a></li>
+          <li><a routerLink="/auth/login" class="btn btn-primary mt-2 w-full no-underline !text-white">{{ t().common.signIn }}</a></li>
         }
       </ul>
     </nav>

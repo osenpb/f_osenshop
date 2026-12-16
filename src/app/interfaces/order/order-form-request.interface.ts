@@ -1,10 +1,6 @@
 export type DocumentType = 'DNI' | 'CE' | 'PASSPORT';
 
-export const DOCUMENT_TYPE_LABELS: Record<DocumentType, string> = {
-  DNI: 'DNI',
-  CE: 'Carné de extranjería',
-  PASSPORT: 'Pasaporte',
-};
+export const DOCUMENT_TYPES: DocumentType[] = ['DNI', 'CE', 'PASSPORT'];
 
 export interface OrderFormRequest {
   shippingAddress: string;

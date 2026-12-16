@@ -2,7 +2,7 @@
 
 **An online tech store that takes a shopper from browsing to a paid order, and gives the store owner one place to run it.**
 
-Headphones, phones, keyboards and more, with card payments through Mercado Pago, prices in Peruvian soles and a Spanish interface.
+Headphones, phones, keyboards and more, with card payments through Mercado Pago, prices in Peruvian soles and an interface in Spanish or English.
 
 ![OsenShop storefront](docs/preview/01-inicio.png)
 
@@ -41,7 +41,10 @@ Headphones, phones, keyboards and more, with card payments through Mercado Pago,
 
 ## Under the hood
 
-Angular 21 (standalone components and Signals), TypeScript in strict mode, Tailwind CSS 4, Chart.js in the admin panel and nginx in production. The API lives in [b_osenshop](https://github.com/osenpb/b_osenshop).
+- **Frontend:** Angular 21 (standalone components and Signals), TypeScript in strict mode and Tailwind CSS 4, served by nginx in production.
+- **Payments:** Mercado Pago. Its card form tokenizes the card in the browser, so card data never reaches the OsenShop API, and its SDK loads only at payment time.
+- **Live dashboard:** server-sent events keep the admin figures up to date, with charts drawn by Chart.js.
+- **Backend:** Java 21 and Spring Boot with PostgreSQL, JWT sessions and signature-verified Mercado Pago webhooks, in [b_osenshop](https://github.com/osenpb/b_osenshop).
 
     src/app
       |-core          guards, interceptors, utilities

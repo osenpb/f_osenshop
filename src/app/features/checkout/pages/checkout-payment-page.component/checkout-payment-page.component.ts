@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { PaymentComponent } from "../../../payment/payment.component/payment.component";
 import { SuccessModalOrderComponent } from "../../components/success-modal-order.component/success-modal-order.component";
 import { CheckoutStateService } from '../../../../services/checkout-state.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-checkout-payment-page.component',
@@ -11,6 +12,7 @@ import { CheckoutStateService } from '../../../../services/checkout-state.servic
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutPaymentPageComponent {
+  protected readonly t = inject(I18nService).t;
   @ViewChild(PaymentComponent) paymentComponent!: PaymentComponent;
 
   checkoutState = inject(CheckoutStateService);

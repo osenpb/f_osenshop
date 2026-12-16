@@ -5,6 +5,7 @@ import { AuthService } from '../../../../services/auth.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-login-page.component',
@@ -13,6 +14,7 @@ import { HttpErrorResponse } from '@angular/common/http';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPageComponent {
+  protected readonly t = inject(I18nService).t;
 
   loading = signal(false);
 

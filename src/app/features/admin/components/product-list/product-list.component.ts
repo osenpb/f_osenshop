@@ -13,6 +13,7 @@ import { LoadingSpinnerComponent } from "../../../home/components/loading-spinne
 import { ProductResponse } from '../../../product/interfaces/product-response.interface';
 import { NotificationService } from '../../../../services/notification.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-admin-product-list',
@@ -21,6 +22,9 @@ import { HttpErrorResponse } from '@angular/common/http';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListComponent {
+  protected readonly catalog = inject(I18nService).catalog;
+  private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
 
   private productService = inject(ProductService);
   private notifications = inject(NotificationService);
@@ -82,13 +86,13 @@ export class ProductListComponent {
 
     this.productService.deleteProduct(target.id).subscribe({
       next: () => {
-        this.notifications.success(`"${target.name}" fue desactivado`);
+        this.notifications.success(this.t().adminProducts.deactivated(target.name));
         this.deleteTarget.set(null);
         this.productoResource.reload();
       },
       error: (err: HttpErrorResponse) => {
         this.deleteTarget.set(null);
-        this.notifications.error(err.error?.message ?? 'No se pudo eliminar el producto');
+        this.notifications.error(this.i18n.serverMessage(err.error?.message, this.t().adminProducts.deleteError));
       },
     });
   }

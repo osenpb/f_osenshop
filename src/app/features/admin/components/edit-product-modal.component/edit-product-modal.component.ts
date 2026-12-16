@@ -9,6 +9,7 @@ import { ProductResponse } from '../../../product/interfaces/product-response.in
 import { CategoryResponse } from '../../../product/interfaces/category-response.interface';
 import { CreateProductRequest } from '../../../product/interfaces/product-request.interface';
 import { UpdateProductRequest } from '../../../product/interfaces/update-product-request';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 
 @Component({
@@ -18,6 +19,8 @@ import { UpdateProductRequest } from '../../../product/interfaces/update-product
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditProductModalComponent {
+  private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
 
   private categoryService = inject(CategoryService);
   private fb = inject(FormBuilder);
@@ -135,7 +138,7 @@ export class EditProductModalComponent {
           },
           error: (err: HttpErrorResponse) => {
             this.isSaving.set(false);
-            this.notificationService.error(this.errorMessage(err, 'Error al crear el producto. Por favor, inténtalo de nuevo.'));
+            this.notificationService.error(this.errorMessage(err, this.t().productForm.createError));
           },
         });
     } else {
@@ -161,9 +164,9 @@ export class EditProductModalComponent {
           error: (err: HttpErrorResponse) => {
             this.isSaving.set(false);
             const conflict = err.status === 409
-              ? 'El producto fue modificado por otra persona. Cierra el formulario y vuelve a abrirlo.'
+              ? this.t().productForm.conflict
               : null;
-            this.notificationService.error(conflict ?? this.errorMessage(err, 'Error al actualizar el producto. Por favor, inténtalo de nuevo.'));
+            this.notificationService.error(conflict ?? this.errorMessage(err, this.t().productForm.updateError));
           },
         });
     }
@@ -172,7 +175,7 @@ export class EditProductModalComponent {
   private errorMessage(err: HttpErrorResponse, fallback: string): string {
     const detail = (err.error as { detail?: string; message?: string } | null)?.detail
       ?? (err.error as { message?: string } | null)?.message;
-    return typeof detail === 'string' && detail.length > 0 ? detail : fallback;
+    return this.i18n.serverMessage(typeof detail === 'string' && detail.length > 0 ? detail : null, fallback);
   }
 
   closeModal() {

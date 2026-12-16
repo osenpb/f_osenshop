@@ -1,4 +1,5 @@
 import { FormGroup } from '@angular/forms';
+import { Dictionary } from '../core/i18n/es';
 
 export class FormUtils {
 
@@ -8,7 +9,11 @@ export class FormUtils {
     return !!(control?.errors && control?.touched);
   }
 
-  static getFieldError(form: FormGroup, field: string): string | null {
+  static getFieldError(
+    form: FormGroup,
+    field: string,
+    messages: Dictionary['validation'],
+  ): string | null {
 
     const control = form.get(field);
 
@@ -21,14 +26,14 @@ export class FormUtils {
     for (const key of Object.keys(errors)) {
       switch (key) {
         case 'required':
-          return 'El campo es obligatorio';
+          return messages.required;
 
         case 'minlength':
           const minLengthError = errors['minlength'];
-          return `Mínimo de ${minLengthError.requiredLength} caracteres requeridos.`;
+          return messages.minLength(minLengthError.requiredLength);
 
         case 'email':
-          return 'El formato del correo electrónico es inválido.';
+          return messages.email;
       }
     }
 

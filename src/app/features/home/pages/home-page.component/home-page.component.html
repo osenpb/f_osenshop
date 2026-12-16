@@ -1,4 +1,4 @@
-<app-home-image-header title="Tecnología seleccionada" subtitle="Audífonos, celulares, teclados y más, con diseño y rendimiento en cada detalle." />
+<app-home-image-header [title]="t().home.heroTitle" [subtitle]="t().home.heroSubtitle" />
 
 <div class="py-3 sm:py-5">
   <app-category-tiles />
@@ -6,16 +6,16 @@
 
 <div id="catalogo" class="mx-auto max-w-[88rem] scroll-mt-20 px-4 pb-16 pt-10 sm:px-6">
   <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-    <h2 class="display text-3xl sm:text-5xl">Nuestros <span class="hl">productos</span></h2>
+    <h2 class="display text-3xl sm:text-5xl">{{ t().home.our }} <span class="hl">{{ t().home.productsWord }}</span></h2>
 
     <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--color-muted)]">
-      <span aria-live="polite">{{ totalElements() }} {{ totalElements() === 1 ? 'producto' : 'productos' }}</span>
+      <span aria-live="polite">{{ t().home.productCount(totalElements()) }}</span>
       <label class="flex items-center gap-2">
-        <span class="sr-only sm:not-sr-only">Ordenar por</span>
+        <span class="sr-only sm:not-sr-only">{{ t().home.sortBy }}</span>
         <select [value]="sort()" (change)="onSortChange($any($event.target).value)"
                 class="field !min-h-10 !w-auto !rounded-full !py-1.5">
           @for (option of sortOptions; track option.value) {
-            <option [value]="option.value">{{ option.label }}</option>
+            <option [value]="option.value">{{ t().home.sort[option.key] }}</option>
           }
         </select>
       </label>
@@ -23,7 +23,7 @@
   </div>
 
   <div class="grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr] lg:gap-10">
-    <aside class="space-y-4" aria-label="Filtros">
+    <aside class="space-y-4" [attr.aria-label]="t().home.filters">
       <app-product-search-by-word />
       <app-category-list />
     </aside>
@@ -33,9 +33,3 @@
     </section>
   </div>
 </div>
-
-@defer (on viewport) {
-  <app-home-newsletter-form />
-} @placeholder {
-  <div class="h-40"></div>
-}

@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
   <header class="space-y-1 text-center">
-    <h2 class="text-2xl font-semibold">Crear cuenta</h2>
-    <p class="text-sm text-[var(--color-muted)]">Regístrate para comprar en OsenShop</p>
+    <h2 class="text-2xl font-semibold">{{ t().auth.createAccount }}</h2>
+    <p class="text-sm text-[var(--color-muted)]">{{ t().auth.registerSubtitle }}</p>
   </header>
 
   @if (errorMessage()) {
@@ -12,51 +12,51 @@
 
   <div class="grid grid-cols-2 gap-3">
     <div class="space-y-1.5">
-      <label for="reg-first" class="text-sm font-medium">Nombre</label>
-      <input id="reg-first" type="text" formControlName="firstName" autocomplete="given-name" placeholder="Juan"
+      <label for="reg-first" class="text-sm font-medium">{{ t().common.name }}</label>
+      <input id="reg-first" type="text" formControlName="firstName" autocomplete="given-name" [placeholder]="t().auth.firstNamePlaceholder"
              class="field" />
       @if (formUtils.isValidField(form, 'firstName')) {
-        <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'firstName') }}</p>
+        <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'firstName', t().validation) }}</p>
       }
     </div>
     <div class="space-y-1.5">
-      <label for="reg-last" class="text-sm font-medium">Apellido</label>
-      <input id="reg-last" type="text" formControlName="lastName" autocomplete="family-name" placeholder="Pérez"
+      <label for="reg-last" class="text-sm font-medium">{{ t().auth.lastName }}</label>
+      <input id="reg-last" type="text" formControlName="lastName" autocomplete="family-name" [placeholder]="t().auth.lastNamePlaceholder"
              class="field" />
       @if (formUtils.isValidField(form, 'lastName')) {
-        <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'lastName') }}</p>
+        <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'lastName', t().validation) }}</p>
       }
     </div>
   </div>
 
   <div class="space-y-1.5">
-    <label for="reg-email" class="text-sm font-medium">Correo electrónico</label>
-    <input id="reg-email" type="email" formControlName="email" autocomplete="email" placeholder="correo@ejemplo.com"
+    <label for="reg-email" class="text-sm font-medium">{{ t().common.email }}</label>
+    <input id="reg-email" type="email" formControlName="email" autocomplete="email" [placeholder]="t().auth.registerEmailPlaceholder"
            class="field" />
     @if (formUtils.isValidField(form, 'email')) {
-      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'email') }}</p>
+      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'email', t().validation) }}</p>
     }
   </div>
 
   <div class="space-y-1.5">
-    <label for="reg-password" class="text-sm font-medium">Contraseña</label>
-    <input id="reg-password" type="password" formControlName="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres"
+    <label for="reg-password" class="text-sm font-medium">{{ t().common.password }}</label>
+    <input id="reg-password" type="password" formControlName="password" autocomplete="new-password" [placeholder]="t().auth.passwordPlaceholder"
            class="field" />
     @if (formUtils.isValidField(form, 'password')) {
-      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'password') }}</p>
+      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'password', t().validation) }}</p>
     }
   </div>
 
   <button type="submit" [disabled]="form.invalid || loading()" class="btn btn-primary btn-lg w-full">
     @if (loading()) {
-      <i class="pi pi-spin pi-spinner"></i> Creando cuenta…
+      <i class="pi pi-spin pi-spinner"></i> {{ t().auth.creating }}
     } @else {
-      Registrarme
+      {{ t().auth.register }}
     }
   </button>
 
   <p class="text-center text-sm text-[var(--color-muted)]">
-    ¿Ya tienes cuenta?
-    <a [routerLink]="['/auth/login']">Inicia sesión</a>
+    {{ t().auth.haveAccount }}
+    <a [routerLink]="['/auth/login']">{{ t().auth.signInLink }}</a>
   </p>
 </form>

@@ -8,10 +8,12 @@ import { CartResponse } from '../interfaces/cart/cart-response.interface';
 import { CartItemResponse } from '../interfaces/cart/cart-item-response.interface';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
+import { I18nService } from '../core/i18n/i18n.service';
 
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
+  private readonly i18n = inject(I18nService);
 
   private readonly baseUrl = `${environment.apiUrl}/cart`;
   private readonly http = inject(HttpClient);
@@ -55,14 +57,14 @@ export class CartService {
   // === ACTIONS ===
   /** Elimina un ítem del carrito por el id del ítem (CartItem), no por el del producto. */
   removeFromCart(cartItemId: number, productId: number) {
-    this.run(productId, this.http.delete(`${this.baseUrl}/remove/${cartItemId}`), 'No se pudo quitar el producto del carrito');
+    this.run(productId, this.http.delete(`${this.baseUrl}/remove/${cartItemId}`), this.i18n.t().cart.removeError);
   }
 
   addToCart(productId: number, quantity: number, successMessage?: string) {
     this.run(
       productId,
       this.http.post(`${this.baseUrl}/add`, { productId, quantity }),
-      'No se pudo agregar el producto al carrito',
+      this.i18n.t().cart.addError,
       successMessage
     );
   }
@@ -71,7 +73,7 @@ export class CartService {
     this.run(
       productId,
       this.http.post(`${this.baseUrl}/update`, null, { params: { itemId: cartItemId, quantity } }),
-      'No se pudo actualizar la cantidad'
+      this.i18n.t().cart.updateError
     );
   }
 
@@ -79,7 +81,7 @@ export class CartService {
     this.setPending(productId, true);
     request
       .pipe(
-        tap({ error: (err: HttpErrorResponse) => this.notifications.error(err.error?.message ?? errorMessage) }),
+        tap({ error: (err: HttpErrorResponse) => this.notifications.error(this.i18n.serverMessage(err.error?.message, errorMessage)) }),
         finalize(() => this.setPending(productId, false))
       )
       .subscribe({

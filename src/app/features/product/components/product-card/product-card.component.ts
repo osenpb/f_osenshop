@@ -5,6 +5,7 @@ import { ProductResponse } from '../../interfaces/product-response.interface';
 import { AuthService } from '../../../../services/auth.service';
 import { CartService } from '../../../../services/cart.service';
 import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 
 @Component({
@@ -14,6 +15,8 @@ import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductCardComponent {
+  protected readonly catalog = inject(I18nService).catalog;
+  protected readonly t = inject(I18nService).t;
 
   private authService = inject(AuthService);
   private cartService = inject(CartService);
@@ -25,6 +28,6 @@ export class ProductCardComponent {
   isAdding = computed(() => this.cartService.isPending(this.product().id));
 
   addToCart() {
-    this.cartService.addToCart(this.product().id, 1, `${this.product().name} agregado al carrito`);
+    this.cartService.addToCart(this.product().id, 1, this.t().product.added(this.catalog(this.product().name)));
   }
 }

@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
   <header class="space-y-1 text-center">
-    <h2 class="text-2xl font-semibold">Bienvenido</h2>
-    <p class="text-sm text-[var(--color-muted)]">Introduce tus credenciales para acceder</p>
+    <h2 class="text-2xl font-semibold">{{ t().auth.welcome }}</h2>
+    <p class="text-sm text-[var(--color-muted)]">{{ t().auth.loginSubtitle }}</p>
   </header>
 
   @if (errorMessage()) {
@@ -11,47 +11,48 @@
   }
 
   <div class="space-y-1.5">
-    <label for="login-email" class="text-sm font-medium">Correo electrónico</label>
-    <input id="login-email" type="email" formControlName="email" autocomplete="email" placeholder="nombre@ejemplo.com"
+    <label for="login-email" class="text-sm font-medium">{{ t().common.email }}</label>
+    <input id="login-email" type="email" formControlName="email" autocomplete="email" [placeholder]="t().auth.emailPlaceholder"
            class="field" />
     @if (formUtils.isValidField(form, 'email')) {
-      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'email') }}</p>
+      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'email', t().validation) }}</p>
     }
   </div>
 
   <div class="space-y-1.5">
-    <label for="login-password" class="text-sm font-medium">Contraseña</label>
+    <label for="login-password" class="text-sm font-medium">{{ t().common.password }}</label>
     <input id="login-password" type="password" formControlName="password" autocomplete="current-password" placeholder="••••••••"
            class="field" />
     @if (formUtils.isValidField(form, 'password')) {
-      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'password') }}</p>
+      <p class="text-sm text-[var(--color-danger)]" role="alert">{{ formUtils.getFieldError(form, 'password', t().validation) }}</p>
     }
   </div>
 
   <button type="submit" [disabled]="form.invalid || loading()" class="btn btn-primary btn-lg w-full">
     @if (loading()) {
-      <i class="pi pi-spin pi-spinner"></i> Procesando…
+      <i class="pi pi-spin pi-spinner"></i> {{ t().auth.processing }}
     } @else {
-      Entrar
+      {{ t().auth.enter }}
+
     }
   </button>
 
   <details class="rounded-md border border-[var(--color-border)] bg-[var(--color-canvas)] p-3 text-sm">
-    <summary class="cursor-pointer font-medium">Credenciales de prueba</summary>
+    <summary class="cursor-pointer font-medium">{{ t().auth.testCredentials }}</summary>
     <dl class="mt-3 space-y-2">
       <div>
-        <dt class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Usuario</dt>
+        <dt class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().auth.user }}</dt>
         <dd><code>usuario&#64;usuario.com / usuario12345</code></dd>
       </div>
       <div>
-        <dt class="text-xs uppercase tracking-wide text-[var(--color-muted)]">Administrador</dt>
+        <dt class="text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ t().auth.admin }}</dt>
         <dd><code>admin&#64;admin.com / admin12345</code></dd>
       </div>
     </dl>
   </details>
 
   <p class="text-center text-sm text-[var(--color-muted)]">
-    ¿Aún no tienes cuenta?
-    <a [routerLink]="['/auth/register']" class="underline">Regístrate aquí</a>
+    {{ t().auth.noAccount }}
+    <a [routerLink]="['/auth/register']" class="underline">{{ t().auth.registerHere }}</a>
   </p>
 </form>

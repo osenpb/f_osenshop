@@ -4,6 +4,7 @@ import { AuthService } from '../../../../services/auth.service';
 import { Router, RouterLink } from '@angular/router';
 import { FormUtils } from '../../../../helpers/utils';
 import { NotificationService } from '../../../../services/notification.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-register-page.component',
@@ -12,6 +13,7 @@ import { NotificationService } from '../../../../services/notification.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RegisterPageComponent {
+  protected readonly t = inject(I18nService).t;
 
   private fb = inject(FormBuilder)
   private authService = inject(AuthService);
@@ -39,7 +41,7 @@ export class RegisterPageComponent {
     this.authService.register(this.form.getRawValue()).subscribe({
       next: () => {
         this.loading.set(false);
-        this.notifications.success('Cuenta creada. Ya puedes iniciar sesión');
+        this.notifications.success(this.t().auth.created);
         this.router.navigate(['/auth/login']);
       },
       error: (err: Error) => {

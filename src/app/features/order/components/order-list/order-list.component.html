@@ -1,24 +1,24 @@
 <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
   <header class="mb-8">
-    <h1 class="text-3xl font-bold">Mis órdenes</h1>
-    <p class="mt-1 text-sm text-[var(--color-muted)]">Historial de tus compras en OsenShop</p>
+    <h1 class="text-3xl font-bold">{{ t().common.myOrders }}</h1>
+    <p class="mt-1 text-sm text-[var(--color-muted)]">{{ t().orders.history }}</p>
   </header>
 
   @if (isLoading()) {
-    <div class="space-y-4" aria-busy="true" aria-label="Cargando órdenes">
+    <div class="space-y-4" aria-busy="true" [attr.aria-label]="t().orders.loadingAll">
       @for (n of [1, 2, 3]; track n) {
         <div class="skeleton h-32"></div>
       }
     </div>
   } @else if (error()) {
     <div class="card p-6 text-center text-[var(--color-danger)]" role="alert">
-      No pudimos cargar tus órdenes. Inténtalo nuevamente.
+      {{ t().orders.loadAllError }}
     </div>
   } @else if (orders().length === 0) {
     <div class="card flex flex-col items-center gap-4 py-16 text-center">
       <i class="pi pi-box text-4xl text-[var(--color-muted)]"></i>
-      <p class="text-[var(--color-muted)]">Aún no tienes órdenes</p>
-      <a routerLink="/home/index" class="btn btn-primary no-underline !text-white">Ir a la tienda</a>
+      <p class="text-[var(--color-muted)]">{{ t().orders.empty }}</p>
+      <a routerLink="/home/index" class="btn btn-primary no-underline !text-white">{{ t().common.goToStore }}</a>
     </div>
   } @else {
     <ul class="space-y-4">
@@ -26,22 +26,22 @@
         <li class="card overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-canvas)] px-5 py-3">
             <div>
-              <a [routerLink]="['/order', order.id]" class="text-sm font-semibold text-[var(--color-ink)] no-underline hover:underline">Orden #{{ order.id }}</a>
-              <p class="text-xs text-[var(--color-muted)]">{{ order.createdAt | date:'dd MMM yyyy, HH:mm' }}</p>
+              <a [routerLink]="['/order', order.id]" class="text-sm font-semibold text-[var(--color-ink)] no-underline hover:underline">{{ t().orders.number(order.id) }}</a>
+              <p class="text-xs text-[var(--color-muted)]">{{ order.createdAt | date:'dd MMM yyyy, HH:mm':undefined:locale() }}</p>
             </div>
             <span class="rounded-full px-3 py-1 text-xs font-medium"
                   [ngClass]="statusClass(order.status)">
-              {{ statusLabels[order.status] }}
+              {{ t().orderStatus[order.status] }}
             </span>
           </div>
 
           <ul class="divide-y divide-[var(--color-border)] px-5">
             @for (item of order.orderItems; track item.id) {
               <li class="flex items-center gap-4 py-3">
-                <img [src]="item.productResponse.imageUrl" [attr.srcset]="item.productResponse.imageUrl | imageSrcset" sizes="48px" [alt]="item.productResponse.name"
+                <img [src]="item.productResponse.imageUrl" [attr.srcset]="item.productResponse.imageUrl | imageSrcset" sizes="48px" [alt]="catalog(item.productResponse.name)"
                      width="48" height="48" loading="lazy" class="h-12 w-12 rounded-md object-cover" />
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm font-medium">{{ item.productResponse.name }}</p>
+                  <p class="truncate text-sm font-medium">{{ catalog(item.productResponse.name) }}</p>
                   <p class="text-xs text-[var(--color-muted)]">{{ item.quantity }} × S/ {{ item.price | number:'1.2-2' }}</p>
                 </div>
                 <p class="text-sm font-medium">S/ {{ item.price * item.quantity | number:'1.2-2' }}</p>
@@ -51,8 +51,8 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] px-5 py-3 text-sm">
             <p class="text-[var(--color-muted)]"><i class="pi pi-map-marker mr-1"></i>{{ order.shippingAddress }}</p>
-            <p class="font-semibold text-[var(--color-ink)]">Total: S/ {{ order.total | number:'1.2-2' }}
-              <a [routerLink]="['/order', order.id]" class="ml-3 text-xs font-medium">Ver detalle</a></p>
+            <p class="font-semibold text-[var(--color-ink)]">{{ t().common.total }}: S/ {{ order.total | number:'1.2-2' }}
+              <a [routerLink]="['/order', order.id]" class="ml-3 text-xs font-medium">{{ t().common.viewDetail }}</a></p>
           </div>
         </li>
       }

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CheckoutStateService } from '../../../../services/checkout-state.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-order-success-modal',
@@ -41,6 +42,7 @@ import { CheckoutStateService } from '../../../../services/checkout-state.servic
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuccessModalOrderComponent implements OnInit, OnDestroy {
+  protected readonly t = inject(I18nService).t;
 
   private router = inject(Router);
   private checkoutState = inject(CheckoutStateService);

@@ -4,8 +4,9 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
 import { OrderService } from '../../../../services/order.service';
-import { ORDER_STATUS_LABELS, OrderResponse, orderStatusClass } from '../../../../interfaces/order/order-response.interface';
+import { OrderResponse, orderStatusClass } from '../../../../interfaces/order/order-response.interface';
 import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 
 @Component({
@@ -15,6 +16,9 @@ import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderListComponent {
+  protected readonly catalog = inject(I18nService).catalog;
+  protected readonly t = inject(I18nService).t;
+  protected readonly locale = inject(I18nService).locale;
 
   private orderService = inject(OrderService);
 
@@ -26,7 +30,7 @@ export class OrderListComponent {
   orders = computed(() => this.orderResource.value() ?? []);
   error = computed(() => this.orderResource.error());
 
-  readonly statusLabels = ORDER_STATUS_LABELS;
+  
 
   readonly statusClass = orderStatusClass;
 }

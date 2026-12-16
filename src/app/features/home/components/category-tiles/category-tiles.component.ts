@@ -3,6 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { CategoryService } from '../../../../services/category.service';
 import { ProductService } from '../../../../services/product.service';
 import { CategoryResponse } from '../../../product/interfaces/category-response.interface';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-category-tiles',
@@ -10,6 +11,8 @@ import { CategoryResponse } from '../../../product/interfaces/category-response.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoryTilesComponent {
+  protected readonly catalog = inject(I18nService).catalog;
+  protected readonly t = inject(I18nService).t;
 
   private categoryService = inject(CategoryService);
   private productService = inject(ProductService);

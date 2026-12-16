@@ -4,14 +4,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { AuthService } from '../../../../services/auth.service';
 import { CartService } from '../../../../services/cart.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { LanguageSwitcherComponent } from '../../../../shared/language-switcher/language-switcher.component';
 
 @Component({
   selector: 'app-home-layout-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, LanguageSwitcherComponent],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavBarComponent {
+  protected readonly t = inject(I18nService).t;
 
   private authService = inject(AuthService);
   private cartService = inject(CartService);
@@ -26,10 +29,10 @@ export class NavBarComponent {
   mobileMenuOpen = signal(false);
 
   readonly links = [
-    { label: 'Tienda', path: '/home/index' },
-    { label: 'Marcas', path: '/home/brands' },
-    { label: 'Nosotros', path: '/home/about' },
-  ];
+    { key: 'store', path: '/home/index' },
+    { key: 'brands', path: '/home/brands' },
+    { key: 'about', path: '/home/about' },
+  ] as const;
 
   constructor() {
     this.router.events

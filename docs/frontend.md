@@ -7,6 +7,19 @@
 - `features/`: una carpeta por área (home, product, cart, checkout, order, auth, admin, payment).
 - `styles.css`: tokens de diseño (`@theme`) y clases reutilizables: `btn`, `card`, `widget-title`, `skeleton`.
 
+## Idiomas
+
+La interfaz está en español (por defecto) e inglés. El selector ES/EN cambia el idioma sin recargar y guarda la
+elección en `localStorage` (`osenshop.lang`).
+
+- Los textos viven en `core/i18n/es.ts` y `core/i18n/en.ts`. `es.ts` define la forma: si falta una clave en `en.ts`,
+  no compila.
+- En plantillas se leen con `t()` (`readonly t = inject(I18nService).t`). Las fechas usan `locale()`.
+- Los mensajes de error del backend están en español: en inglés se muestra el texto propio (`serverMessage`).
+- Los productos y categorías de demo se traducen con `core/i18n/catalog-en.ts`. Lo que se cree o edite desde el panel
+  se muestra tal cual, y la búsqueda del backend sigue siendo sobre los textos en español.
+- Los placeholders de los campos de Mercado Pago toman el idioma activo al abrir la pantalla de pago.
+
 ## Interceptores (orden de ejecución)
 
 1. `credentialsInterceptor`: envía cookies y la cabecera `X-Requested-With`, que el backend exige como protección CSRF.
@@ -72,4 +85,3 @@ cual. Al añadir una imagen local nueva, ejecutar `npm run images` y versionar l
 
 - Imágenes de producto en un CDN con `srcset` y formatos modernos.
 - Restilizar el panel de administración con los tokens de `styles.css`.
-- Endpoint de suscripción para el newsletter.

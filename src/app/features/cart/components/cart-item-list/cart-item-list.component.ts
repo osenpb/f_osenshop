@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { CartService } from '../../../../services/cart.service';
 import { CartItemResponse } from '../../../../interfaces/cart/cart-item-response.interface';
 import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 
 @Component({
@@ -13,6 +14,8 @@ import { ImageSrcsetPipe } from '../../../../core/pipes/image-srcset.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CartItemListComponent {
+  protected readonly catalog = inject(I18nService).catalog;
+  protected readonly t = inject(I18nService).t;
 
   cartService = inject(CartService);
 

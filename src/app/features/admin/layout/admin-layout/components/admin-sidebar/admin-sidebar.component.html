@@ -26,11 +26,11 @@
              border-b border-white/10
              flex items-center justify-between"
     >
-      <span>Admin Panel</span>
+      <span>{{ t().admin.panel }}</span>
 
       <button
         type="button"
-        aria-label="Cerrar menú"
+        [attr.aria-label]="t().admin.closeMenu"
         class="lg:hidden text-neutral-400 hover:text-white"
         (click)="toggleSidebar()"
       >
@@ -39,12 +39,13 @@
     </div>
 
     <!-- Navigation -->
-    <nav aria-label="Administración" class="flex-1 px-3 py-4 text-sm overflow-y-auto space-y-6">
+    <nav [attr.aria-label]="t().admin.navigation" class="flex-1 px-3 py-4 text-sm overflow-y-auto space-y-6">
 
       <!-- HOME -->
       <section>
         <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
-          Home
+          {{ t().admin.home }}
+
         </p>
 
         <a
@@ -54,15 +55,15 @@
           class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
                  hover:bg-white/10 transition"
         >
-          <i class="pi pi-home" aria-hidden="true"></i>
-          Dashboard
+          <i class="pi pi-home" aria-hidden="true"></i> {{ t().admin.dashboard }}
         </a>
       </section>
 
       <!-- GESTIÓN -->
       <section>
         <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
-          Gestión
+          {{ t().admin.management }}
+
         </p>
 
         <a
@@ -72,8 +73,7 @@
           class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
                  hover:bg-white/10 transition"
         >
-          <i class="pi pi-users" aria-hidden="true"></i>
-          Usuarios
+          <i class="pi pi-users" aria-hidden="true"></i> {{ t().admin.users }}
         </a>
 
         <a
@@ -83,8 +83,7 @@
           class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
                  hover:bg-white/10 transition"
         >
-          <i class="pi pi-box" aria-hidden="true"></i>
-          Productos
+          <i class="pi pi-box" aria-hidden="true"></i> {{ t().common.products }}
         </a>
 
         <a
@@ -94,15 +93,14 @@
           class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
                  hover:bg-white/10 transition"
         >
-          <i class="pi pi-tags" aria-hidden="true"></i>
-          Categorías
+          <i class="pi pi-tags" aria-hidden="true"></i> {{ t().admin.categories }}
         </a>
       </section>
 
       <!-- ÓRDENES -->
       <section>
         <p class="px-3 mb-2 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
-          Órdenes
+          {{ t().admin.orders }}
         </p>
 
         <a
@@ -112,14 +110,14 @@
           class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-200 no-underline
                  hover:bg-white/10 transition"
         >
-          <i class="pi pi-shopping-cart" aria-hidden="true"></i>
-          Listado
+          <i class="pi pi-shopping-cart" aria-hidden="true"></i> {{ t().admin.list }}
         </a>
       </section>
 
     </nav>
 
     <!-- Footer -->
+    <app-language-switcher class="flex justify-center py-2" />
     <div class="px-3 py-4 border-t border-white/10">
       <button
       (click)="logout()"
@@ -128,8 +126,7 @@
                text-red-400 hover:bg-red-500/10 hover:text-red-300
                transition cursor-pointer"
       >
-        <i class="pi pi-sign-out" aria-hidden="true"></i>
-        Cerrar sesión
+        <i class="pi pi-sign-out" aria-hidden="true"></i> {{ t().common.signOut }}
       </button>
     </div>
 
